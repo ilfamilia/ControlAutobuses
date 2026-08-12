@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ControlAutobuses.AccesoDatos/ControlAutobuses.AccesoDatos.csproj" />
+  <Project Path="ControlAutobuses.Controladores/ControlAutobuses.Controladores.csproj" />
+  <Project Path="ControlAutobuses.Entidades/ControlAutobuses.Entidades.csproj" />
+  <Project Path="ControlAutobuses.LogicaNegocio/ControlAutobuses.LogicaNegocio.csproj" />
+  <Project Path="ControlAutobuses.Presentacion/ControlAutobuses.Presentacion.csproj" />
+</Solution>

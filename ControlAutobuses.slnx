@@ -1,7 +1,7 @@
 <Solution>
-  <Project Path="ControlAutobuses.AccesoDatos/ControlAutobuses.AccesoDatos.csproj" />
-  <Project Path="ControlAutobuses.Controladores/ControlAutobuses.Controladores.csproj" />
-  <Project Path="ControlAutobuses.Entidades/ControlAutobuses.Entidades.csproj" />
-  <Project Path="ControlAutobuses.LogicaNegocio/ControlAutobuses.LogicaNegocio.csproj" />
-  <Project Path="ControlAutobuses.Presentacion/ControlAutobuses.Presentacion.csproj" />
+  <Project Path="ControlAutobuses.AccesoDatos/ControlAutobuses.AccesoDatos.csproj" Id="8538bd0c-e3a9-4f17-9f1c-a9a6ab668890" />
+  <Project Path="ControlAutobuses.Controladores/ControlAutobuses.Controladores.csproj" Id="01903631-d32d-4c3f-8465-20c3ec24dca3" />
+  <Project Path="ControlAutobuses.Entidades/ControlAutobuses.Entidades.csproj" Id="314aa9e6-4005-41dd-aa5d-223b0a82c2e0" />
+  <Project Path="ControlAutobuses.LogicaNegocio/ControlAutobuses.LogicaNegocio.csproj" Id="ed91884f-2944-47e0-9f74-0b424e32f901" />
+  <Project Path="ControlAutobuses.Presentacion/ControlAutobuses.Presentacion.csproj" Id="cb747084-7728-4e42-9cd4-d599a16001e8" />
 </Solution>

@@ -47,6 +47,8 @@
     <Compile Include="Servicios\AsignacionServicio.cs" />
     <Compile Include="Servicios\AutobusServicio.cs" />
     <Compile Include="Servicios\ChoferServicio.cs" />
+    <Compile Include="Servicios\DashboardServicio.cs" />
+    <Compile Include="Servicios\HistorialAsignacionServicio.cs" />
     <Compile Include="Servicios\RolServicio.cs" />
     <Compile Include="Servicios\RutaServicio.cs" />
     <Compile Include="Servicios\UsuarioServicio.cs" />

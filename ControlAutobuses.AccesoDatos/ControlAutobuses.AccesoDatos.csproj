@@ -42,6 +42,14 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Contratos\IAsignacionRepositorio.cs" />
+    <Compile Include="Contratos\IAutobusRepositorio.cs" />
+    <Compile Include="Contratos\IChoferRepositorio.cs" />
+    <Compile Include="Contratos\IDashboardRepositorio.cs" />
+    <Compile Include="Contratos\IHistorialAsignacionRepositorio.cs" />
+    <Compile Include="Contratos\IRolRepositorio.cs" />
+    <Compile Include="Contratos\IRutaRepositorio.cs" />
+    <Compile Include="Contratos\IUsuarioRepositorio.cs" />
     <Compile Include="Infraestructura\BaseDatosConexion.cs" />
     <Compile Include="Mapeadores\AsignacionDetalleMapeador.cs" />
     <Compile Include="Mapeadores\AsignacionDisponibilidadMapeador.cs" />
@@ -74,8 +82,6 @@
       <Name>ControlAutobuses.Entidades</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Contratos\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

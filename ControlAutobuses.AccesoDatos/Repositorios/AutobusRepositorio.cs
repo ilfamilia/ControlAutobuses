@@ -2,13 +2,14 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using ControlAutobuses.AccesoDatos.Contratos;
 using ControlAutobuses.AccesoDatos.Infraestructura;
 using ControlAutobuses.AccesoDatos.Mapeadores;
 using ControlAutobuses.Entidades.Entidades;
 
 namespace ControlAutobuses.AccesoDatos.Repositorios
 {
-    public class AutobusRepositorio
+    public class AutobusRepositorio : IAutobusRepositorio
     {
         public int Insertar(Autobus autobus)
         {

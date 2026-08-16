@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using ControlAutobuses.AccesoDatos.Contratos;
 using ControlAutobuses.AccesoDatos.Infraestructura;
 using ControlAutobuses.AccesoDatos.Mapeadores;
 using ControlAutobuses.Entidades.DTOs;
@@ -8,6 +9,7 @@ using ControlAutobuses.Entidades.DTOs;
 namespace ControlAutobuses.AccesoDatos.Repositorios
 {
     public class HistorialAsignacionRepositorio
+    : IHistorialAsignacionRepositorio
     {
         public List<HistorialAsignacionDto> ListarPorAsignacion(
             int idAsignacion)

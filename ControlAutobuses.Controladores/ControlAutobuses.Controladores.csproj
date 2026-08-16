@@ -41,7 +41,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controladores\AsignacionControlador.cs" />
+    <Compile Include="Controladores\AutobusControlador.cs" />
+    <Compile Include="Controladores\ChoferControlador.cs" />
+    <Compile Include="Controladores\DashboardControlador.cs" />
+    <Compile Include="Controladores\HistorialAsignacionControlador.cs" />
+    <Compile Include="Controladores\RolControlador.cs" />
+    <Compile Include="Controladores\RutaControlador.cs" />
+    <Compile Include="Controladores\UsuarioControlador.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sesion\SesionUsuario.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ControlAutobuses.Entidades\ControlAutobuses.Entidades.csproj">

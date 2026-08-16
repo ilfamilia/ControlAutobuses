@@ -18,7 +18,7 @@ namespace ControlAutobuses.AccesoDatos.Contratos
 
         List<UsuarioListadoDto> Listar();
 
-        UsuarioAutenticacionDto ObtenerPorNombreUsuario(string nombreUsuario);
+        UsuarioCredencialesDto ObtenerPorNombreUsuario(string nombreUsuario);
 
         void ActualizarUltimoAcceso(int idUsuario);
     }

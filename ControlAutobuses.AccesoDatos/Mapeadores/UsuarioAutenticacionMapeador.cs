@@ -5,7 +5,7 @@ namespace ControlAutobuses.AccesoDatos.Mapeadores
 {
     public static class UsuarioAutenticacionMapeador
     {
-        public static UsuarioAutenticacionDto Mapear(SqlDataReader lector)
+        public static UsuarioCredencialesDto Mapear(SqlDataReader lector)
         {
             int ordinalIdUsuario = lector.GetOrdinal("IdUsuario");
             int ordinalNombreUsuario = lector.GetOrdinal("NombreUsuario");
@@ -15,7 +15,7 @@ namespace ControlAutobuses.AccesoDatos.Mapeadores
             int ordinalNombreRol = lector.GetOrdinal("NombreRol");
             int ordinalEstaActivo = lector.GetOrdinal("EstaActivo");
 
-            return new UsuarioAutenticacionDto
+            return new UsuarioCredencialesDto
             {
                 IdUsuario = lector.GetInt32(ordinalIdUsuario),
                 NombreUsuario = lector.GetString(ordinalNombreUsuario),

@@ -79,6 +79,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\ControlAutobuses.AccesoDatos\ControlAutobuses.AccesoDatos.csproj">
+      <Project>{8538bd0c-e3a9-4f17-9f1c-a9a6ab668890}</Project>
+      <Name>ControlAutobuses.AccesoDatos</Name>
+    </ProjectReference>
     <ProjectReference Include="..\ControlAutobuses.Controladores\ControlAutobuses.Controladores.csproj">
       <Project>{01903631-d32d-4c3f-8465-20c3ec24dca3}</Project>
       <Name>ControlAutobuses.Controladores</Name>
@@ -86,6 +90,10 @@
     <ProjectReference Include="..\ControlAutobuses.Entidades\ControlAutobuses.Entidades.csproj">
       <Project>{314aa9e6-4005-41dd-aa5d-223b0a82c2e0}</Project>
       <Name>ControlAutobuses.Entidades</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ControlAutobuses.LogicaNegocio\ControlAutobuses.LogicaNegocio.csproj">
+      <Project>{ed91884f-2944-47e0-9f74-0b424e32f901}</Project>
+      <Name>ControlAutobuses.LogicaNegocio</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

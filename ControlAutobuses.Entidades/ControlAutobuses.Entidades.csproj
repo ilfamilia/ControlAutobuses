@@ -50,6 +50,7 @@
     <Compile Include="DTOs\HistorialAsignacionDto.cs" />
     <Compile Include="DTOs\HistorialAsignacionRecienteDto.cs" />
     <Compile Include="DTOs\UsuarioAutenticacionDto.cs" />
+    <Compile Include="DTOs\UsuarioCredencialesDto.cs" />
     <Compile Include="DTOs\UsuarioListadoDto.cs" />
     <Compile Include="Entidades\Asignacion.cs" />
     <Compile Include="Entidades\Autobus.cs" />

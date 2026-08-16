@@ -143,7 +143,7 @@ namespace ControlAutobuses.AccesoDatos.Repositorios
             return usuarios;
         }
 
-        public UsuarioAutenticacionDto ObtenerPorNombreUsuario(string nombreUsuario)
+        public UsuarioCredencialesDto ObtenerPorNombreUsuario(string nombreUsuario)
         {
             using (SqlConnection conexion = BaseDatosConexion.CrearConexion())
             using (SqlCommand comando =

@@ -99,7 +99,7 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
                     "El nombre de usuario o la contraseña son incorrectos.");
             }
 
-            UsuarioAutenticacionDto usuario =
+            UsuarioCredencialesDto usuario =
                 _usuarioRepositorio.ObtenerPorNombreUsuario(
                     nombreUsuario);
 
@@ -121,7 +121,15 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
             _usuarioRepositorio.ActualizarUltimoAcceso(
                 usuario.IdUsuario);
 
-            return usuario;
+            return new UsuarioAutenticacionDto
+            {
+                IdUsuario = usuario.IdUsuario,
+                NombreUsuario = usuario.NombreUsuario,
+                NombreCompleto = usuario.NombreCompleto,
+                IdRol = usuario.IdRol,
+                NombreRol = usuario.NombreRol,
+                EstaActivo = usuario.EstaActivo
+            };
         }
 
         private static void ValidarUsuario(Usuario usuario)

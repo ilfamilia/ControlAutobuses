@@ -43,6 +43,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Infraestructura\BaseDatosConexion.cs" />
+    <Compile Include="Mapeadores\AsignacionDetalleMapeador.cs" />
+    <Compile Include="Mapeadores\AsignacionDisponibilidadMapeador.cs" />
+    <Compile Include="Mapeadores\AsignacionListadoMapeador.cs" />
     <Compile Include="Mapeadores\AutobusMapeador.cs" />
     <Compile Include="Mapeadores\ChoferMapeador.cs" />
     <Compile Include="Mapeadores\RolMapeador.cs" />
@@ -51,6 +54,7 @@
     <Compile Include="Mapeadores\UsuarioListadoMapeador.cs" />
     <Compile Include="Mapeadores\UsuarioMapeador.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositorios\AsignacionRepositorio.cs" />
     <Compile Include="Repositorios\AutobusRepositorio.cs" />
     <Compile Include="Repositorios\ChoferRepositorio.cs" />
     <Compile Include="Repositorios\RolRepositorio.cs" />

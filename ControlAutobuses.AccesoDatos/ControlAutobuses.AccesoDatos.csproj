@@ -48,6 +48,8 @@
     <Compile Include="Mapeadores\AsignacionListadoMapeador.cs" />
     <Compile Include="Mapeadores\AutobusMapeador.cs" />
     <Compile Include="Mapeadores\ChoferMapeador.cs" />
+    <Compile Include="Mapeadores\HistorialAsignacionMapeador.cs" />
+    <Compile Include="Mapeadores\HistorialAsignacionRecienteMapeador.cs" />
     <Compile Include="Mapeadores\RolMapeador.cs" />
     <Compile Include="Mapeadores\RutaMapeador.cs" />
     <Compile Include="Mapeadores\UsuarioAutenticacionMapeador.cs" />
@@ -57,6 +59,7 @@
     <Compile Include="Repositorios\AsignacionRepositorio.cs" />
     <Compile Include="Repositorios\AutobusRepositorio.cs" />
     <Compile Include="Repositorios\ChoferRepositorio.cs" />
+    <Compile Include="Repositorios\HistorialAsignacionRepositorio.cs" />
     <Compile Include="Repositorios\RolRepositorio.cs" />
     <Compile Include="Repositorios\RutaRepositorio.cs" />
     <Compile Include="Repositorios\UsuarioRepositorio.cs" />

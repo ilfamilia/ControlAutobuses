@@ -514,6 +514,7 @@ BEGIN
         U.NombreUsuario,
 
         A.FechaHoraInicio,
+		A.FechaHoraFin,
         A.Estado,
         A.Observaciones,
         A.FechaCreacion
@@ -585,7 +586,7 @@ BEGIN
         A.IdRuta,
         R.Codigo AS CodigoRuta,
         R.Nombre AS NombreRuta,
-
+		A.IdUsuario,
         U.NombreUsuario,
 
         A.FechaHoraInicio,
@@ -661,7 +662,7 @@ BEGIN
         A.IdRuta,
         R.Codigo AS CodigoRuta,
         R.Nombre AS NombreRuta,
-
+		A.IdUsuario,
         U.NombreUsuario,
 
         A.FechaHoraInicio,
@@ -737,7 +738,7 @@ BEGIN
         A.IdRuta,
         R.Codigo AS CodigoRuta,
         R.Nombre AS NombreRuta,
-
+		A.IdUsuario,
         U.NombreUsuario,
 
         A.FechaHoraInicio,

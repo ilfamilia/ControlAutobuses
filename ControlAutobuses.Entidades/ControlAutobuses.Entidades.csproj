@@ -41,6 +41,25 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DTOs\AsignacionDetalleDto.cs" />
+    <Compile Include="DTOs\AsignacionDisponibilidadDto.cs" />
+    <Compile Include="DTOs\AsignacionListadoDto.cs" />
+    <Compile Include="DTOs\DashboardAsignacionRecienteDto.cs" />
+    <Compile Include="DTOs\DashboardAutobusNoDisponibleDto.cs" />
+    <Compile Include="DTOs\DashboardContadoresDto.cs" />
+    <Compile Include="DTOs\HistorialAsignacionDto.cs" />
+    <Compile Include="DTOs\HistorialAsignacionRecienteDto.cs" />
+    <Compile Include="DTOs\UsuarioAutenticacionDto.cs" />
+    <Compile Include="DTOs\UsuarioListadoDto.cs" />
+    <Compile Include="Entidades\Asignacion.cs" />
+    <Compile Include="Entidades\Autobus.cs" />
+    <Compile Include="Entidades\Chofer.cs" />
+    <Compile Include="Entidades\HistorialAsignacion.cs" />
+    <Compile Include="Entidades\Rol.cs" />
+    <Compile Include="Entidades\Ruta.cs" />
+    <Compile Include="Entidades\Usuario.cs" />
+    <Compile Include="Enumeraciones\EstadoAsignacion.cs" />
+    <Compile Include="Enumeraciones\EstadoAutobus.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -44,8 +44,12 @@
   <ItemGroup>
     <Compile Include="Infraestructura\BaseDatosConexion.cs" />
     <Compile Include="Mapeadores\RolMapeador.cs" />
+    <Compile Include="Mapeadores\UsuarioAutenticacionMapeador.cs" />
+    <Compile Include="Mapeadores\UsuarioListadoMapeador.cs" />
+    <Compile Include="Mapeadores\UsuarioMapeador.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositorios\RolRepositorio.cs" />
+    <Compile Include="Repositorios\UsuarioRepositorio.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ControlAutobuses.Entidades\ControlAutobuses.Entidades.csproj">

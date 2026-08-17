@@ -83,6 +83,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Dialogos\dlgAutobus.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogos\dlgAutobus.Designer.cs">
+      <DependentUpon>dlgAutobus.cs</DependentUpon>
+    </Compile>
     <Compile Include="Dialogos\dlgCambioContrasenaObligatorio.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -100,6 +106,12 @@
     </Compile>
     <Compile Include="Dialogos\dlgChofer.Designer.cs">
       <DependentUpon>dlgChofer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogos\dlgEstadoOperativoAutobus.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogos\dlgEstadoOperativoAutobus.Designer.cs">
+      <DependentUpon>dlgEstadoOperativoAutobus.cs</DependentUpon>
     </Compile>
     <Compile Include="Dialogos\dlgFinalizarAsignacion.cs">
       <SubType>Form</SubType>
@@ -144,6 +156,12 @@
     </Compile>
     <Compile Include="Vistas\ucAsignaciones.Designer.cs">
       <DependentUpon>ucAsignaciones.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Vistas\ucAutobuses.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Vistas\ucAutobuses.Designer.cs">
+      <DependentUpon>ucAutobuses.cs</DependentUpon>
     </Compile>
     <Compile Include="Vistas\ucChoferes.cs">
       <SubType>UserControl</SubType>

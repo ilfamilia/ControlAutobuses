@@ -12,20 +12,37 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
     {
         private readonly IUsuarioRepositorio _usuarioRepositorio;
 
-        public UsuarioServicio(IUsuarioRepositorio usuarioRepositorio)
+        public UsuarioServicio(
+            IUsuarioRepositorio usuarioRepositorio)
         {
             _usuarioRepositorio = usuarioRepositorio
-                ?? throw new ArgumentNullException(nameof(usuarioRepositorio));
+                ?? throw new ArgumentNullException(
+                    nameof(usuarioRepositorio));
         }
 
-        public int Insertar(Usuario usuario, string contrasena)
+        public CredencialTemporalDto Insertar(
+            Usuario usuario)
         {
             ValidarUsuario(usuario);
-            ValidarContrasena(contrasena);
 
-            usuario.ContrasenaHash = ContrasenaHash.Generar(contrasena);
+            string contrasenaTemporal =
+                ContrasenaTemporal.Generar();
 
-            return _usuarioRepositorio.Insertar(usuario);
+            usuario.ContrasenaHash =
+                ContrasenaHash.Generar(
+                    contrasenaTemporal);
+
+            usuario.DebeCambiarContrasena = true;
+
+            int idUsuario =
+                _usuarioRepositorio.Insertar(usuario);
+
+            return new CredencialTemporalDto
+            {
+                IdUsuario = idUsuario,
+                ContrasenaTemporal =
+                    contrasenaTemporal
+            };
         }
 
         public void Actualizar(Usuario usuario)
@@ -53,26 +70,115 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
                 estaActivo);
         }
 
-        public void CambiarContrasena(
+        public void CambiarMiContrasena(
+            int idUsuario,
+            string contrasenaActual,
+            string nuevaContrasena)
+        {
+            ValidarIdUsuario(idUsuario);
+            ValidarContrasena(contrasenaActual);
+            ValidarContrasena(nuevaContrasena);
+
+            UsuarioCredencialesDto usuario =
+                ObtenerCredenciales(idUsuario);
+
+            if (usuario.DebeCambiarContrasena)
+            {
+                throw new ExcepcionNegocio(
+                    "Debe completar el cambio obligatorio de contraseña.");
+            }
+
+            if (!ContrasenaHash.Verificar(
+                contrasenaActual,
+                usuario.ContrasenaHash))
+            {
+                throw new ExcepcionNegocio(
+                    "La contraseña actual es incorrecta.");
+            }
+
+            if (ContrasenaHash.Verificar(
+                nuevaContrasena,
+                usuario.ContrasenaHash))
+            {
+                throw new ExcepcionNegocio(
+                    "La nueva contraseña debe ser diferente de la contraseña actual.");
+            }
+
+            string nuevoHash =
+                ContrasenaHash.Generar(
+                    nuevaContrasena);
+
+            _usuarioRepositorio.CambiarContrasena(
+                idUsuario,
+                nuevoHash);
+        }
+
+        public void CambiarContrasenaObligatoria(
             int idUsuario,
             string nuevaContrasena)
         {
             ValidarIdUsuario(idUsuario);
             ValidarContrasena(nuevaContrasena);
 
-            string hash =
-                ContrasenaHash.Generar(nuevaContrasena);
+            UsuarioCredencialesDto usuario =
+                ObtenerCredenciales(idUsuario);
+
+            if (!usuario.DebeCambiarContrasena)
+            {
+                throw new ExcepcionNegocio(
+                    "El usuario no tiene un cambio obligatorio de contraseña pendiente.");
+            }
+
+            if (ContrasenaHash.Verificar(
+                nuevaContrasena,
+                usuario.ContrasenaHash))
+            {
+                throw new ExcepcionNegocio(
+                    "La nueva contraseña debe ser diferente de la contraseña temporal.");
+            }
+
+            string nuevoHash =
+                ContrasenaHash.Generar(
+                    nuevaContrasena);
 
             _usuarioRepositorio.CambiarContrasena(
                 idUsuario,
-                hash);
+                nuevoHash);
         }
 
-        public UsuarioListadoDto ObtenerPorId(int idUsuario)
+        public CredencialTemporalDto RestablecerContrasena(
+            int idUsuario)
         {
             ValidarIdUsuario(idUsuario);
 
-            return _usuarioRepositorio.ObtenerPorId(idUsuario);
+            ObtenerCredenciales(idUsuario);
+
+            string contrasenaTemporal =
+                ContrasenaTemporal.Generar();
+
+            string hashTemporal =
+                ContrasenaHash.Generar(
+                    contrasenaTemporal);
+
+            _usuarioRepositorio.RestablecerContrasena(
+                idUsuario,
+                hashTemporal);
+
+            return new CredencialTemporalDto
+            {
+                IdUsuario = idUsuario,
+                ContrasenaTemporal =
+                    contrasenaTemporal
+            };
+        }
+
+        public UsuarioListadoDto ObtenerPorId(
+            int idUsuario)
+        {
+            ValidarIdUsuario(idUsuario);
+
+            return _usuarioRepositorio.ObtenerPorId(
+                idUsuario);
         }
 
         public List<UsuarioListadoDto> Listar()
@@ -84,7 +190,8 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
             string nombreUsuario,
             string contrasena)
         {
-            nombreUsuario = nombreUsuario?.Trim();
+            nombreUsuario =
+                nombreUsuario?.Trim();
 
             if (string.IsNullOrWhiteSpace(nombreUsuario) ||
                 string.IsNullOrEmpty(contrasena))
@@ -100,8 +207,9 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
             }
 
             UsuarioCredencialesDto usuario =
-                _usuarioRepositorio.ObtenerPorNombreUsuario(
-                    nombreUsuario);
+                _usuarioRepositorio
+                    .ObtenerPorNombreUsuario(
+                        nombreUsuario);
 
             if (usuario == null ||
                 !ContrasenaHash.Verificar(
@@ -118,21 +226,94 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
                     "El usuario se encuentra inactivo.");
             }
 
-            _usuarioRepositorio.ActualizarUltimoAcceso(
-                usuario.IdUsuario);
+            _usuarioRepositorio
+                .ActualizarUltimoAcceso(
+                    usuario.IdUsuario);
 
             return new UsuarioAutenticacionDto
             {
                 IdUsuario = usuario.IdUsuario,
-                NombreUsuario = usuario.NombreUsuario,
-                NombreCompleto = usuario.NombreCompleto,
+                NombreUsuario =
+                    usuario.NombreUsuario,
+                NombreCompleto =
+                    usuario.NombreCompleto,
                 IdRol = usuario.IdRol,
                 NombreRol = usuario.NombreRol,
-                EstaActivo = usuario.EstaActivo
+                EstaActivo = usuario.EstaActivo,
+                DebeCambiarContrasena =
+                    usuario.DebeCambiarContrasena
             };
         }
 
-        private static void ValidarUsuario(Usuario usuario)
+        public bool ExisteAlgunUsuario()
+        {
+            return _usuarioRepositorio.ExisteAlgunUsuario();
+        }
+
+        public CredencialTemporalDto CrearAdministradorInicial(
+            string nombreUsuario,
+            string nombreCompleto)
+        {
+            nombreUsuario = nombreUsuario?.Trim();
+            nombreCompleto = nombreCompleto?.Trim();
+
+            ValidarDatosAdministradorInicial(
+                nombreUsuario,
+                nombreCompleto);
+
+            if (_usuarioRepositorio.ExisteAlgunUsuario())
+            {
+                throw new ExcepcionNegocio(
+                    "La configuración inicial ya fue completada.");
+            }
+
+            string contrasenaTemporal =
+                ContrasenaTemporal.Generar();
+
+            string contrasenaHash =
+                ContrasenaHash.Generar(
+                    contrasenaTemporal);
+
+            Usuario usuario = new Usuario
+            {
+                NombreUsuario = nombreUsuario,
+                NombreCompleto = nombreCompleto,
+                ContrasenaHash = contrasenaHash,
+                EstaActivo = true,
+                DebeCambiarContrasena = true
+            };
+
+            int idUsuario =
+                _usuarioRepositorio
+                    .CrearAdministradorInicial(usuario);
+
+            return new CredencialTemporalDto
+            {
+                IdUsuario = idUsuario,
+                ContrasenaTemporal =
+                    contrasenaTemporal
+            };
+        }
+
+        private UsuarioCredencialesDto ObtenerCredenciales(
+            int idUsuario)
+        {
+            UsuarioCredencialesDto usuario =
+                _usuarioRepositorio
+                    .ObtenerCredencialesPorId(
+                        idUsuario);
+
+            if (usuario == null)
+            {
+                throw new ExcepcionNegocio(
+                    "El usuario especificado no existe.");
+            }
+
+            return usuario;
+        }
+
+        private static void ValidarUsuario(
+            Usuario usuario)
         {
             if (usuario == null)
             {
@@ -179,10 +360,39 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
             }
         }
 
+        private static void ValidarDatosAdministradorInicial(
+            string nombreUsuario,
+            string nombreCompleto)
+        {
+            if (string.IsNullOrWhiteSpace(nombreUsuario))
+            {
+                throw new ExcepcionNegocio(
+                    "El nombre de usuario es obligatorio.");
+            }
+
+            if (nombreUsuario.Length > 50)
+            {
+                throw new ExcepcionNegocio(
+                    "El nombre de usuario no puede exceder los 50 caracteres.");
+            }
+
+            if (string.IsNullOrWhiteSpace(nombreCompleto))
+            {
+                throw new ExcepcionNegocio(
+                    "El nombre completo es obligatorio.");
+            }
+
+            if (nombreCompleto.Length > 120)
+            {
+                throw new ExcepcionNegocio(
+                    "El nombre completo no puede exceder los 120 caracteres.");
+            }
+        }
+
         private static void ValidarContrasena(
             string contrasena)
         {
-            if (string.IsNullOrEmpty(contrasena))
+            if (string.IsNullOrWhiteSpace(contrasena))
             {
                 throw new ExcepcionNegocio(
                     "La contraseña es obligatoria.");
@@ -201,7 +411,8 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
             }
         }
 
-        private static void ValidarIdUsuario(int idUsuario)
+        private static void ValidarIdUsuario(
+            int idUsuario)
         {
             if (idUsuario <= 0)
             {

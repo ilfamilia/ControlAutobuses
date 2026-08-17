@@ -14,21 +14,29 @@ namespace ControlAutobuses.AccesoDatos.Repositorios
         public int Insertar(Usuario usuario)
         {
             using (SqlConnection conexion = BaseDatosConexion.CrearConexion())
-            using (SqlCommand comando = new SqlCommand("sp_Usuario_Insertar", conexion))
+            using (SqlCommand comando =
+                new SqlCommand("sp_Usuario_Insertar", conexion))
             {
                 comando.CommandType = CommandType.StoredProcedure;
 
-                comando.Parameters.Add("@NombreUsuario", SqlDbType.NVarChar, 50)
-                    .Value = usuario.NombreUsuario;
+                comando.Parameters.Add(
+                    "@NombreUsuario",
+                    SqlDbType.NVarChar,
+                    50).Value = usuario.NombreUsuario;
 
-                comando.Parameters.Add("@ContrasenaHash", SqlDbType.VarChar, 255)
-                    .Value = usuario.ContrasenaHash;
+                comando.Parameters.Add(
+                    "@ContrasenaHash",
+                    SqlDbType.VarChar,
+                    255).Value = usuario.ContrasenaHash;
 
-                comando.Parameters.Add("@NombreCompleto", SqlDbType.NVarChar, 120)
-                    .Value = usuario.NombreCompleto;
+                comando.Parameters.Add(
+                    "@NombreCompleto",
+                    SqlDbType.NVarChar,
+                    120).Value = usuario.NombreCompleto;
 
-                comando.Parameters.Add("@IdRol", SqlDbType.Int)
-                    .Value = usuario.IdRol;
+                comando.Parameters.Add(
+                    "@IdRol",
+                    SqlDbType.Int).Value = usuario.IdRol;
 
                 conexion.Open();
 
@@ -39,57 +47,101 @@ namespace ControlAutobuses.AccesoDatos.Repositorios
         public void Actualizar(Usuario usuario)
         {
             using (SqlConnection conexion = BaseDatosConexion.CrearConexion())
-            using (SqlCommand comando = new SqlCommand("sp_Usuario_Actualizar", conexion))
+            using (SqlCommand comando =
+                new SqlCommand("sp_Usuario_Actualizar", conexion))
             {
                 comando.CommandType = CommandType.StoredProcedure;
 
-                comando.Parameters.Add("@IdUsuario", SqlDbType.Int)
-                    .Value = usuario.IdUsuario;
+                comando.Parameters.Add(
+                    "@IdUsuario",
+                    SqlDbType.Int).Value = usuario.IdUsuario;
 
-                comando.Parameters.Add("@NombreUsuario", SqlDbType.NVarChar, 50)
-                    .Value = usuario.NombreUsuario;
+                comando.Parameters.Add(
+                    "@NombreUsuario",
+                    SqlDbType.NVarChar,
+                    50).Value = usuario.NombreUsuario;
 
-                comando.Parameters.Add("@NombreCompleto", SqlDbType.NVarChar, 120)
-                    .Value = usuario.NombreCompleto;
+                comando.Parameters.Add(
+                    "@NombreCompleto",
+                    SqlDbType.NVarChar,
+                    120).Value = usuario.NombreCompleto;
 
-                comando.Parameters.Add("@IdRol", SqlDbType.Int)
-                    .Value = usuario.IdRol;
+                comando.Parameters.Add(
+                    "@IdRol",
+                    SqlDbType.Int).Value = usuario.IdRol;
 
                 conexion.Open();
                 comando.ExecuteNonQuery();
             }
         }
 
-        public void CambiarEstado(int idUsuario, bool estaActivo)
+        public void CambiarEstado(
+            int idUsuario,
+            bool estaActivo)
         {
             using (SqlConnection conexion = BaseDatosConexion.CrearConexion())
-            using (SqlCommand comando = new SqlCommand("sp_Usuario_CambiarEstado", conexion))
+            using (SqlCommand comando =
+                new SqlCommand("sp_Usuario_CambiarEstado", conexion))
             {
                 comando.CommandType = CommandType.StoredProcedure;
 
-                comando.Parameters.Add("@IdUsuario", SqlDbType.Int)
-                    .Value = idUsuario;
+                comando.Parameters.Add(
+                    "@IdUsuario",
+                    SqlDbType.Int).Value = idUsuario;
 
-                comando.Parameters.Add("@EstaActivo", SqlDbType.Bit)
-                    .Value = estaActivo;
+                comando.Parameters.Add(
+                    "@EstaActivo",
+                    SqlDbType.Bit).Value = estaActivo;
 
                 conexion.Open();
                 comando.ExecuteNonQuery();
             }
         }
 
-        public void CambiarContrasena(int idUsuario, string contrasenaHash)
+        public void CambiarContrasena(
+            int idUsuario,
+            string contrasenaHash)
         {
             using (SqlConnection conexion = BaseDatosConexion.CrearConexion())
-            using (SqlCommand comando = new SqlCommand("sp_Usuario_CambiarContrasena", conexion))
+            using (SqlCommand comando =
+                new SqlCommand("sp_Usuario_CambiarContrasena", conexion))
             {
                 comando.CommandType = CommandType.StoredProcedure;
 
-                comando.Parameters.Add("@IdUsuario", SqlDbType.Int)
-                    .Value = idUsuario;
+                comando.Parameters.Add(
+                    "@IdUsuario",
+                    SqlDbType.Int).Value = idUsuario;
 
-                comando.Parameters.Add("@ContrasenaHash", SqlDbType.VarChar, 255)
-                    .Value = contrasenaHash;
+                comando.Parameters.Add(
+                    "@ContrasenaHash",
+                    SqlDbType.VarChar,
+                    255).Value = contrasenaHash;
+
+                conexion.Open();
+                comando.ExecuteNonQuery();
+            }
+        }
+
+        public void RestablecerContrasena(
+            int idUsuario,
+            string contrasenaHash)
+        {
+            using (SqlConnection conexion = BaseDatosConexion.CrearConexion())
+            using (SqlCommand comando =
+                new SqlCommand(
+                    "sp_Usuario_RestablecerContrasena",
+                    conexion))
+            {
+                comando.CommandType = CommandType.StoredProcedure;
+
+                comando.Parameters.Add(
+                    "@IdUsuario",
+                    SqlDbType.Int).Value = idUsuario;
+
+                comando.Parameters.Add(
+                    "@ContrasenaHash",
+                    SqlDbType.VarChar,
+                    255).Value = contrasenaHash;
 
                 conexion.Open();
                 comando.ExecuteNonQuery();
@@ -99,12 +151,14 @@ namespace ControlAutobuses.AccesoDatos.Repositorios
         public UsuarioListadoDto ObtenerPorId(int idUsuario)
         {
             using (SqlConnection conexion = BaseDatosConexion.CrearConexion())
-            using (SqlCommand comando = new SqlCommand("sp_Usuario_ObtenerPorId", conexion))
+            using (SqlCommand comando =
+                new SqlCommand("sp_Usuario_ObtenerPorId", conexion))
             {
                 comando.CommandType = CommandType.StoredProcedure;
 
-                comando.Parameters.Add("@IdUsuario", SqlDbType.Int)
-                    .Value = idUsuario;
+                comando.Parameters.Add(
+                    "@IdUsuario",
+                    SqlDbType.Int).Value = idUsuario;
 
                 conexion.Open();
 
@@ -122,10 +176,12 @@ namespace ControlAutobuses.AccesoDatos.Repositorios
 
         public List<UsuarioListadoDto> Listar()
         {
-            List<UsuarioListadoDto> usuarios = new List<UsuarioListadoDto>();
+            List<UsuarioListadoDto> usuarios =
+                new List<UsuarioListadoDto>();
 
             using (SqlConnection conexion = BaseDatosConexion.CrearConexion())
-            using (SqlCommand comando = new SqlCommand("sp_Usuario_Listar", conexion))
+            using (SqlCommand comando =
+                new SqlCommand("sp_Usuario_Listar", conexion))
             {
                 comando.CommandType = CommandType.StoredProcedure;
 
@@ -135,7 +191,8 @@ namespace ControlAutobuses.AccesoDatos.Repositorios
                 {
                     while (lector.Read())
                     {
-                        usuarios.Add(UsuarioListadoMapeador.Mapear(lector));
+                        usuarios.Add(
+                            UsuarioListadoMapeador.Mapear(lector));
                     }
                 }
             }
@@ -143,16 +200,21 @@ namespace ControlAutobuses.AccesoDatos.Repositorios
             return usuarios;
         }
 
-        public UsuarioCredencialesDto ObtenerPorNombreUsuario(string nombreUsuario)
+        public UsuarioCredencialesDto ObtenerPorNombreUsuario(
+            string nombreUsuario)
         {
             using (SqlConnection conexion = BaseDatosConexion.CrearConexion())
             using (SqlCommand comando =
-                new SqlCommand("sp_Usuario_ObtenerPorNombreUsuario", conexion))
+                new SqlCommand(
+                    "sp_Usuario_ObtenerPorNombreUsuario",
+                    conexion))
             {
                 comando.CommandType = CommandType.StoredProcedure;
 
-                comando.Parameters.Add("@NombreUsuario", SqlDbType.NVarChar, 50)
-                    .Value = nombreUsuario;
+                comando.Parameters.Add(
+                    "@NombreUsuario",
+                    SqlDbType.NVarChar,
+                    50).Value = nombreUsuario;
 
                 conexion.Open();
 
@@ -160,7 +222,38 @@ namespace ControlAutobuses.AccesoDatos.Repositorios
                 {
                     if (lector.Read())
                     {
-                        return UsuarioAutenticacionMapeador.Mapear(lector);
+                        return UsuarioAutenticacionMapeador.Mapear(
+                            lector);
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        public UsuarioCredencialesDto ObtenerCredencialesPorId(
+            int idUsuario)
+        {
+            using (SqlConnection conexion = BaseDatosConexion.CrearConexion())
+            using (SqlCommand comando =
+                new SqlCommand(
+                    "sp_Usuario_ObtenerCredencialesPorId",
+                    conexion))
+            {
+                comando.CommandType = CommandType.StoredProcedure;
+
+                comando.Parameters.Add(
+                    "@IdUsuario",
+                    SqlDbType.Int).Value = idUsuario;
+
+                conexion.Open();
+
+                using (SqlDataReader lector = comando.ExecuteReader())
+                {
+                    if (lector.Read())
+                    {
+                        return UsuarioAutenticacionMapeador.Mapear(
+                            lector);
                     }
                 }
             }
@@ -172,15 +265,66 @@ namespace ControlAutobuses.AccesoDatos.Repositorios
         {
             using (SqlConnection conexion = BaseDatosConexion.CrearConexion())
             using (SqlCommand comando =
-                new SqlCommand("sp_Usuario_ActualizarUltimoAcceso", conexion))
+                new SqlCommand(
+                    "sp_Usuario_ActualizarUltimoAcceso",
+                    conexion))
             {
                 comando.CommandType = CommandType.StoredProcedure;
 
-                comando.Parameters.Add("@IdUsuario", SqlDbType.Int)
-                    .Value = idUsuario;
+                comando.Parameters.Add(
+                    "@IdUsuario",
+                    SqlDbType.Int).Value = idUsuario;
 
                 conexion.Open();
                 comando.ExecuteNonQuery();
+            }
+        }
+
+        public bool ExisteAlgunUsuario()
+        {
+            using (SqlConnection conexion = BaseDatosConexion.CrearConexion())
+            using (SqlCommand comando =
+                new SqlCommand(
+                    "sp_Usuario_ExisteAlguno",
+                    conexion))
+            {
+                comando.CommandType = CommandType.StoredProcedure;
+
+                conexion.Open();
+
+                return (bool)comando.ExecuteScalar();
+            }
+        }
+
+        public int CrearAdministradorInicial(
+            Usuario usuario)
+        {
+            using (SqlConnection conexion = BaseDatosConexion.CrearConexion())
+            using (SqlCommand comando =
+                new SqlCommand(
+                    "sp_Usuario_CrearAdministradorInicial",
+                    conexion))
+            {
+                comando.CommandType = CommandType.StoredProcedure;
+
+                comando.Parameters.Add(
+                    "@NombreUsuario",
+                    SqlDbType.NVarChar,
+                    50).Value = usuario.NombreUsuario;
+
+                comando.Parameters.Add(
+                    "@ContrasenaHash",
+                    SqlDbType.VarChar,
+                    255).Value = usuario.ContrasenaHash;
+
+                comando.Parameters.Add(
+                    "@NombreCompleto",
+                    SqlDbType.NVarChar,
+                    120).Value = usuario.NombreCompleto;
+
+                conexion.Open();
+
+                return (int)comando.ExecuteScalar();
             }
         }
     }

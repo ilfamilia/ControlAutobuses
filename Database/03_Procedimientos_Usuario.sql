@@ -10,10 +10,14 @@ GO
    2. sp_Usuario_Actualizar
    3. sp_Usuario_CambiarEstado
    4. sp_Usuario_CambiarContrasena
-   5. sp_Usuario_ObtenerPorId
-   6. sp_Usuario_Listar
-   7. sp_Usuario_ObtenerPorNombreUsuario
-   8. sp_Usuario_ActualizarUltimoAcceso
+   5. sp_Usuario_RestablecerContrasena
+   6. sp_Usuario_ObtenerPorId
+   7. sp_Usuario_Listar
+   8. sp_Usuario_ObtenerPorNombreUsuario
+   9. sp_Usuario_ObtenerCredencialesPorId
+   10. sp_Usuario_ActualizarUltimoAcceso
+   11. sp_Usuario_ExisteAlguno
+   12. sp_Usuario_CrearAdministradorInicial
    ============================================================ */
 
 
@@ -109,14 +113,16 @@ BEGIN
         NombreUsuario,
         ContrasenaHash,
         NombreCompleto,
-        IdRol
+        IdRol,
+        DebeCambiarContrasena
     )
     VALUES
     (
         LTRIM(RTRIM(@NombreUsuario)),
         @ContrasenaHash,
         LTRIM(RTRIM(@NombreCompleto)),
-        @IdRol
+        @IdRol,
+        1
     );
 
 
@@ -343,7 +349,9 @@ BEGIN
 
 
     UPDATE dbo.Usuario
-    SET ContrasenaHash = @ContrasenaHash
+    SET
+        ContrasenaHash = @ContrasenaHash,
+        DebeCambiarContrasena = 0
     WHERE IdUsuario = @IdUsuario;
 END;
 GO
@@ -351,7 +359,66 @@ GO
 
 
 /* ============================================================
-   5. sp_Usuario_ObtenerPorId
+   5. sp_Usuario_RestablecerContrasena
+   ============================================================ */
+
+IF OBJECT_ID(N'dbo.sp_Usuario_RestablecerContrasena', N'P') IS NULL
+BEGIN
+    EXEC
+    (
+        'CREATE PROCEDURE dbo.sp_Usuario_RestablecerContrasena
+         AS
+         BEGIN
+             SET NOCOUNT ON;
+         END'
+    );
+
+    PRINT 'Procedimiento sp_Usuario_RestablecerContrasena creado.';
+END
+ELSE
+BEGIN
+    PRINT 'El procedimiento sp_Usuario_RestablecerContrasena ya existe. Sera actualizado.';
+END;
+GO
+
+
+ALTER PROCEDURE dbo.sp_Usuario_RestablecerContrasena
+    @IdUsuario INT,
+    @ContrasenaHash VARCHAR(255)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+
+    IF NOT EXISTS
+    (
+        SELECT 1
+        FROM dbo.Usuario
+        WHERE IdUsuario = @IdUsuario
+    )
+    BEGIN
+        THROW 50015, 'El usuario especificado no existe.', 1;
+    END;
+
+
+    IF NULLIF(LTRIM(RTRIM(@ContrasenaHash)), '') IS NULL
+    BEGIN
+        THROW 50016, 'El hash de la contrasena temporal es obligatorio.', 1;
+    END;
+
+
+    UPDATE dbo.Usuario
+    SET
+        ContrasenaHash = @ContrasenaHash,
+        DebeCambiarContrasena = 1
+    WHERE IdUsuario = @IdUsuario;
+END;
+GO
+
+
+
+/* ============================================================
+   6. sp_Usuario_ObtenerPorId
    ============================================================ */
 
 IF OBJECT_ID(N'dbo.sp_Usuario_ObtenerPorId', N'P') IS NULL
@@ -387,6 +454,7 @@ BEGIN
         U.IdRol,
         R.Nombre AS NombreRol,
         U.EstaActivo,
+        U.DebeCambiarContrasena,
         U.FechaCreacion,
         U.FechaUltimoAcceso
     FROM dbo.Usuario AS U
@@ -399,7 +467,7 @@ GO
 
 
 /* ============================================================
-   6. sp_Usuario_Listar
+   7. sp_Usuario_Listar
    ============================================================ */
 
 IF OBJECT_ID(N'dbo.sp_Usuario_Listar', N'P') IS NULL
@@ -434,6 +502,7 @@ BEGIN
         U.IdRol,
         R.Nombre AS NombreRol,
         U.EstaActivo,
+        U.DebeCambiarContrasena,
         U.FechaCreacion,
         U.FechaUltimoAcceso
     FROM dbo.Usuario AS U
@@ -448,7 +517,7 @@ GO
 
 
 /* ============================================================
-   7. sp_Usuario_ObtenerPorNombreUsuario
+   8. sp_Usuario_ObtenerPorNombreUsuario
 
    IMPORTANTE:
    Este procedimiento es específicamente para autenticación.
@@ -490,7 +559,8 @@ BEGIN
         U.NombreCompleto,
         U.IdRol,
         R.Nombre AS NombreRol,
-        U.EstaActivo
+        U.EstaActivo,
+        U.DebeCambiarContrasena
     FROM dbo.Usuario AS U
     INNER JOIN dbo.Rol AS R
         ON R.IdRol = U.IdRol
@@ -501,7 +571,62 @@ GO
 
 
 /* ============================================================
-   8. sp_Usuario_ActualizarUltimoAcceso
+   9. sp_Usuario_ObtenerCredencialesPorId
+
+   IMPORTANTE:
+   Este procedimiento es exclusivamente para operaciones internas
+   de seguridad que necesitan verificar las credenciales del usuario.
+   Por eso sí retorna ContrasenaHash.
+
+   Presentacion y Controladores NO deben recibir este campo.
+   ============================================================ */
+
+IF OBJECT_ID(N'dbo.sp_Usuario_ObtenerCredencialesPorId', N'P') IS NULL
+BEGIN
+    EXEC
+    (
+        'CREATE PROCEDURE dbo.sp_Usuario_ObtenerCredencialesPorId
+         AS
+         BEGIN
+             SET NOCOUNT ON;
+         END'
+    );
+
+    PRINT 'Procedimiento sp_Usuario_ObtenerCredencialesPorId creado.';
+END
+ELSE
+BEGIN
+    PRINT 'El procedimiento sp_Usuario_ObtenerCredencialesPorId ya existe. Sera actualizado.';
+END;
+GO
+
+
+ALTER PROCEDURE dbo.sp_Usuario_ObtenerCredencialesPorId
+    @IdUsuario INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT
+        U.IdUsuario,
+        U.NombreUsuario,
+        U.ContrasenaHash,
+        U.NombreCompleto,
+        U.IdRol,
+        R.Nombre AS NombreRol,
+        U.EstaActivo,
+        U.DebeCambiarContrasena
+    FROM dbo.Usuario AS U
+    INNER JOIN dbo.Rol AS R
+        ON R.IdRol = U.IdRol
+    WHERE U.IdUsuario = @IdUsuario;
+END;
+GO
+
+
+
+/* ============================================================
+   10. sp_Usuario_ActualizarUltimoAcceso
    ============================================================ */
 
 IF OBJECT_ID(N'dbo.sp_Usuario_ActualizarUltimoAcceso', N'P') IS NULL
@@ -545,6 +670,164 @@ BEGIN
     UPDATE dbo.Usuario
     SET FechaUltimoAcceso = SYSDATETIME()
     WHERE IdUsuario = @IdUsuario;
+END;
+GO
+
+
+
+/* ============================================================
+   11. sp_Usuario_ExisteAlguno
+   ============================================================ */
+
+IF OBJECT_ID(N'dbo.sp_Usuario_ExisteAlguno', N'P') IS NULL
+BEGIN
+    EXEC
+    (
+        'CREATE PROCEDURE dbo.sp_Usuario_ExisteAlguno
+         AS
+         BEGIN
+             SET NOCOUNT ON;
+         END'
+    );
+
+    PRINT 'Procedimiento sp_Usuario_ExisteAlguno creado.';
+END
+ELSE
+BEGIN
+    PRINT 'El procedimiento sp_Usuario_ExisteAlguno ya existe. Sera actualizado.';
+END;
+GO
+
+
+ALTER PROCEDURE dbo.sp_Usuario_ExisteAlguno
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT CAST
+    (
+        CASE
+            WHEN EXISTS
+            (
+                SELECT 1
+                FROM dbo.Usuario
+            )
+            THEN 1
+            ELSE 0
+        END
+        AS BIT
+    ) AS Existe;
+END;
+GO
+
+
+
+/* ============================================================
+   12. sp_Usuario_CrearAdministradorInicial
+
+   IMPORTANTE:
+   Este procedimiento solo permite crear el primer usuario del
+   sistema y asigna el rol Administrador por nombre.
+   ============================================================ */
+
+IF OBJECT_ID(N'dbo.sp_Usuario_CrearAdministradorInicial', N'P') IS NULL
+BEGIN
+    EXEC
+    (
+        'CREATE PROCEDURE dbo.sp_Usuario_CrearAdministradorInicial
+         AS
+         BEGIN
+             SET NOCOUNT ON;
+         END'
+    );
+
+    PRINT 'Procedimiento sp_Usuario_CrearAdministradorInicial creado.';
+END
+ELSE
+BEGIN
+    PRINT 'El procedimiento sp_Usuario_CrearAdministradorInicial ya existe. Sera actualizado.';
+END;
+GO
+
+
+ALTER PROCEDURE dbo.sp_Usuario_CrearAdministradorInicial
+    @NombreUsuario NVARCHAR(50),
+    @ContrasenaHash VARCHAR(255),
+    @NombreCompleto NVARCHAR(120)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    IF NULLIF(LTRIM(RTRIM(@NombreUsuario)), N'') IS NULL
+    BEGIN
+        THROW 50017, 'El nombre de usuario es obligatorio.', 1;
+    END;
+
+    IF NULLIF(LTRIM(RTRIM(@ContrasenaHash)), '') IS NULL
+    BEGIN
+        THROW 50018, 'El hash de la contrasena es obligatorio.', 1;
+    END;
+
+    IF NULLIF(LTRIM(RTRIM(@NombreCompleto)), N'') IS NULL
+    BEGIN
+        THROW 50019, 'El nombre completo es obligatorio.', 1;
+    END;
+
+    DECLARE @IdRolAdministrador INT;
+
+    SELECT @IdRolAdministrador = IdRol
+    FROM dbo.Rol
+    WHERE Nombre = N'Administrador';
+
+    IF @IdRolAdministrador IS NULL
+    BEGIN
+        THROW 50020, 'El rol Administrador no existe.', 1;
+    END;
+
+    BEGIN TRY
+        BEGIN TRANSACTION;
+
+        IF EXISTS
+        (
+            SELECT 1
+            FROM dbo.Usuario WITH (TABLOCKX, HOLDLOCK)
+        )
+        BEGIN
+            THROW 50021, 'La configuracion inicial ya fue completada.', 1;
+        END;
+
+        INSERT INTO dbo.Usuario
+        (
+            NombreUsuario,
+            ContrasenaHash,
+            NombreCompleto,
+            IdRol,
+            DebeCambiarContrasena
+        )
+        VALUES
+        (
+            LTRIM(RTRIM(@NombreUsuario)),
+            @ContrasenaHash,
+            LTRIM(RTRIM(@NombreCompleto)),
+            @IdRolAdministrador,
+            1
+        );
+
+        DECLARE @IdUsuario INT = CAST(SCOPE_IDENTITY() AS INT);
+
+        COMMIT TRANSACTION;
+
+        SELECT @IdUsuario AS IdUsuario;
+    END TRY
+    BEGIN CATCH
+        IF XACT_STATE() <> 0
+        BEGIN
+            ROLLBACK TRANSACTION;
+        END;
+
+        THROW;
+    END CATCH;
 END;
 GO
 

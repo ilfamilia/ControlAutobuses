@@ -313,6 +313,10 @@ BEGIN
             CONSTRAINT DF_Usuario_EstaActivo
             DEFAULT (1),
 
+        DebeCambiarContrasena BIT NOT NULL
+            CONSTRAINT DF_Usuario_DebeCambiarContrasena
+            DEFAULT (1),
+
         FechaCreacion DATETIME2(0) NOT NULL
             CONSTRAINT DF_Usuario_FechaCreacion
             DEFAULT (SYSDATETIME()),
@@ -752,7 +756,7 @@ BEGIN
     VALUES
     (
         N'Administrador',
-        N'Usuario con permisos para administrar choferes, autobuses y rutas.'
+        N'Usuario con permisos para administrar usuarios, recursos y operaciones del sistema.'
     );
 
     PRINT 'Rol Administrador insertado.';
@@ -780,7 +784,7 @@ BEGIN
     VALUES
     (
         N'Operador',
-        N'Usuario encargado de gestionar las asignaciones operativas.'
+        N'Usuario encargado de gestionar la operacion diaria, las asignaciones y el estado operativo de la flota.'
     );
 
     PRINT 'Rol Operador insertado.';

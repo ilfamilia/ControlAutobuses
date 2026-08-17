@@ -1,4 +1,5 @@
-﻿using ControlAutobuses.Controladores.Sesion;
+﻿using ControlAutobuses.Controladores.Seguridad;
+using ControlAutobuses.Controladores.Sesion;
 using ControlAutobuses.Entidades.DTOs;
 using ControlAutobuses.Entidades.Entidades;
 using ControlAutobuses.LogicaNegocio.Servicios;
@@ -11,29 +12,51 @@ namespace ControlAutobuses.Controladores.Controladores
     {
         private readonly UsuarioServicio _usuarioServicio;
         private readonly SesionUsuario _sesionUsuario;
+        private readonly AutorizacionUsuario _autorizacion;
 
         public UsuarioControlador(
             UsuarioServicio usuarioServicio,
-            SesionUsuario sesionUsuario)
+            SesionUsuario sesionUsuario,
+            AutorizacionUsuario autorizacion)
         {
             _usuarioServicio = usuarioServicio
-                ?? throw new ArgumentNullException(nameof(usuarioServicio));
+                ?? throw new ArgumentNullException(
+                    nameof(usuarioServicio));
 
             _sesionUsuario = sesionUsuario
-                ?? throw new ArgumentNullException(nameof(sesionUsuario));
+                ?? throw new ArgumentNullException(
+                    nameof(sesionUsuario));
+
+            _autorizacion = autorizacion
+                ?? throw new ArgumentNullException(
+                    nameof(autorizacion));
         }
 
-        public int Insertar(
-            Usuario usuario,
-            string contrasena)
+        public CredencialTemporalDto Insertar(
+            Usuario usuario)
         {
-            return _usuarioServicio.Insertar(
-                usuario,
-                contrasena);
+            _autorizacion.ExigirPermiso(
+                Permiso.AdministrarUsuarios);
+
+            return _usuarioServicio.Insertar(usuario);
         }
 
-        public void Actualizar(Usuario usuario)
+        public void Actualizar(
+            Usuario usuario)
         {
+            _autorizacion.ExigirPermiso(
+                Permiso.AdministrarUsuarios);
+
+            if (usuario != null &&
+                usuario.IdUsuario ==
+                _sesionUsuario.UsuarioActual.IdUsuario &&
+                usuario.IdRol !=
+                _sesionUsuario.UsuarioActual.IdRol)
+            {
+                throw new UnauthorizedAccessException(
+                    "No puede cambiar su propio rol.");
+            }
+
             _usuarioServicio.Actualizar(usuario);
         }
 
@@ -41,28 +64,92 @@ namespace ControlAutobuses.Controladores.Controladores
             int idUsuario,
             bool estaActivo)
         {
+            _autorizacion.ExigirPermiso(
+                Permiso.AdministrarUsuarios);
+
+            if (idUsuario ==
+                _sesionUsuario.UsuarioActual.IdUsuario)
+            {
+                throw new UnauthorizedAccessException(
+                    "No puede cambiar el estado de su propia cuenta.");
+            }
+
             _usuarioServicio.CambiarEstado(
                 idUsuario,
                 estaActivo);
         }
 
-        public void CambiarContrasena(
-            int idUsuario,
+        public void CambiarMiContrasena(
+            string contrasenaActual,
             string nuevaContrasena)
         {
-            _usuarioServicio.CambiarContrasena(
-                idUsuario,
+            ValidarSesionActiva();
+
+            _usuarioServicio.CambiarMiContrasena(
+                _sesionUsuario.UsuarioActual.IdUsuario,
+                contrasenaActual,
                 nuevaContrasena);
         }
 
-        public UsuarioListadoDto ObtenerPorId(int idUsuario)
+        public void CambiarContrasenaObligatoria(
+            string nuevaContrasena)
         {
-            return _usuarioServicio.ObtenerPorId(idUsuario);
+            ValidarSesionActiva();
+
+            _usuarioServicio.CambiarContrasenaObligatoria(
+                _sesionUsuario.UsuarioActual.IdUsuario,
+                nuevaContrasena);
+
+            _sesionUsuario.CompletarCambioContrasena();
+        }
+
+        public CredencialTemporalDto RestablecerContrasena(
+            int idUsuario)
+        {
+            _autorizacion.ExigirPermiso(
+                Permiso.AdministrarUsuarios);
+
+            if (idUsuario ==
+                _sesionUsuario.UsuarioActual.IdUsuario)
+            {
+                throw new UnauthorizedAccessException(
+                    "No puede restablecer la contraseña de su propia cuenta.");
+            }
+
+            return _usuarioServicio.RestablecerContrasena(
+                idUsuario);
+        }
+
+        public UsuarioListadoDto ObtenerPorId(
+            int idUsuario)
+        {
+            _autorizacion.ExigirPermiso(
+                Permiso.AdministrarUsuarios);
+
+            return _usuarioServicio.ObtenerPorId(
+                idUsuario);
         }
 
         public List<UsuarioListadoDto> Listar()
         {
+            _autorizacion.ExigirPermiso(
+                Permiso.AdministrarUsuarios);
+
             return _usuarioServicio.Listar();
+        }
+
+        public bool ExisteAlgunUsuario()
+        {
+            return _usuarioServicio.ExisteAlgunUsuario();
+        }
+
+        public CredencialTemporalDto CrearAdministradorInicial(
+            string nombreUsuario,
+            string nombreCompleto)
+        {
+            return _usuarioServicio.CrearAdministradorInicial(
+                nombreUsuario,
+                nombreCompleto);
         }
 
         public UsuarioAutenticacionDto Autenticar(
@@ -82,6 +169,15 @@ namespace ControlAutobuses.Controladores.Controladores
         public void CerrarSesion()
         {
             _sesionUsuario.Cerrar();
+        }
+
+        private void ValidarSesionActiva()
+        {
+            if (!_sesionUsuario.HaySesionActiva)
+            {
+                throw new InvalidOperationException(
+                    "No existe una sesión de usuario activa.");
+            }
         }
     }
 }

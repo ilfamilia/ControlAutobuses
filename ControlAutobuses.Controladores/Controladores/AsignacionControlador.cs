@@ -1,4 +1,5 @@
-﻿using ControlAutobuses.Controladores.Sesion;
+﻿using ControlAutobuses.Controladores.Seguridad;
+using ControlAutobuses.Controladores.Sesion;
 using ControlAutobuses.Entidades.DTOs;
 using ControlAutobuses.Entidades.Entidades;
 using ControlAutobuses.LogicaNegocio.Servicios;
@@ -11,20 +12,27 @@ namespace ControlAutobuses.Controladores.Controladores
     {
         private readonly AsignacionServicio _asignacionServicio;
         private readonly SesionUsuario _sesionUsuario;
+        private readonly AutorizacionUsuario _autorizacion;
 
         public AsignacionControlador(
             AsignacionServicio asignacionServicio,
-            SesionUsuario sesionUsuario)
+            SesionUsuario sesionUsuario,
+            AutorizacionUsuario autorizacion)
         {
             _asignacionServicio = asignacionServicio
                 ?? throw new ArgumentNullException(nameof(asignacionServicio));
 
             _sesionUsuario = sesionUsuario
                 ?? throw new ArgumentNullException(nameof(sesionUsuario));
+
+            _autorizacion = autorizacion
+                ?? throw new ArgumentNullException(nameof(autorizacion));
         }
 
         public int Insertar(Asignacion asignacion)
         {
+            _autorizacion.ExigirPermiso(Permiso.CrearAsignacion);
+
             if (asignacion == null)
             {
                 return _asignacionServicio.Insertar(asignacion);
@@ -37,31 +45,43 @@ namespace ControlAutobuses.Controladores.Controladores
 
         public AsignacionDetalleDto ObtenerPorId(int idAsignacion)
         {
+            _autorizacion.ExigirPermiso(Permiso.VerAsignaciones);
+
             return _asignacionServicio.ObtenerPorId(idAsignacion);
         }
 
         public List<AsignacionListadoDto> Listar()
         {
+            _autorizacion.ExigirPermiso(Permiso.VerAsignaciones);
+
             return _asignacionServicio.Listar();
         }
 
         public List<AsignacionListadoDto> ListarActivas()
         {
+            _autorizacion.ExigirPermiso(Permiso.VerAsignaciones);
+
             return _asignacionServicio.ListarActivas();
         }
 
         public List<AsignacionListadoDto> ListarPorChofer(int idChofer)
         {
+            _autorizacion.ExigirPermiso(Permiso.VerAsignaciones);
+
             return _asignacionServicio.ListarPorChofer(idChofer);
         }
 
         public List<AsignacionListadoDto> ListarPorAutobus(int idAutobus)
         {
+            _autorizacion.ExigirPermiso(Permiso.VerAsignaciones);
+
             return _asignacionServicio.ListarPorAutobus(idAutobus);
         }
 
         public List<AsignacionListadoDto> ListarPorRuta(int idRuta)
         {
+            _autorizacion.ExigirPermiso(Permiso.VerAsignaciones);
+
             return _asignacionServicio.ListarPorRuta(idRuta);
         }
 
@@ -69,6 +89,8 @@ namespace ControlAutobuses.Controladores.Controladores
             int idAsignacion,
             string observacion)
         {
+            _autorizacion.ExigirPermiso(Permiso.FinalizarAsignacion);
+
             int idUsuario = ObtenerIdUsuarioActual();
 
             _asignacionServicio.Finalizar(
@@ -81,6 +103,8 @@ namespace ControlAutobuses.Controladores.Controladores
             int idAsignacion,
             string observacion)
         {
+            _autorizacion.ExigirPermiso(Permiso.CancelarAsignacion);
+
             int idUsuario = ObtenerIdUsuarioActual();
 
             _asignacionServicio.Cancelar(
@@ -94,6 +118,8 @@ namespace ControlAutobuses.Controladores.Controladores
             int idAutobus,
             int idRuta)
         {
+            _autorizacion.ExigirPermiso(Permiso.CrearAsignacion);
+
             return _asignacionServicio.ValidarDisponibilidad(
                 idChofer,
                 idAutobus,

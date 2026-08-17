@@ -8,5 +8,6 @@
         public int IdRol { get; set; }
         public string NombreRol { get; set; }
         public bool EstaActivo { get; set; }
+        public bool DebeCambiarContrasena { get; set; }
     }
 }

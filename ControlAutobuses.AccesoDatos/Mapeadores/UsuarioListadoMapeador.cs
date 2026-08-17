@@ -13,8 +13,11 @@ namespace ControlAutobuses.AccesoDatos.Mapeadores
             int ordinalIdRol = lector.GetOrdinal("IdRol");
             int ordinalNombreRol = lector.GetOrdinal("NombreRol");
             int ordinalEstaActivo = lector.GetOrdinal("EstaActivo");
+            int ordinalDebeCambiarContrasena =
+                lector.GetOrdinal("DebeCambiarContrasena");
             int ordinalFechaCreacion = lector.GetOrdinal("FechaCreacion");
-            int ordinalFechaUltimoAcceso = lector.GetOrdinal("FechaUltimoAcceso");
+            int ordinalFechaUltimoAcceso =
+                lector.GetOrdinal("FechaUltimoAcceso");
 
             return new UsuarioListadoDto
             {
@@ -24,6 +27,8 @@ namespace ControlAutobuses.AccesoDatos.Mapeadores
                 IdRol = lector.GetInt32(ordinalIdRol),
                 NombreRol = lector.GetString(ordinalNombreRol),
                 EstaActivo = lector.GetBoolean(ordinalEstaActivo),
+                DebeCambiarContrasena =
+                    lector.GetBoolean(ordinalDebeCambiarContrasena),
                 FechaCreacion = lector.GetDateTime(ordinalFechaCreacion),
                 FechaUltimoAcceso = lector.IsDBNull(ordinalFechaUltimoAcceso)
                     ? (System.DateTime?)null

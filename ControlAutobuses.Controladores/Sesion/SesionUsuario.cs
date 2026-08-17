@@ -25,6 +25,17 @@ namespace ControlAutobuses.Controladores.Sesion
             UsuarioActual = usuario;
         }
 
+        public void CompletarCambioContrasena()
+        {
+            if (UsuarioActual == null)
+            {
+                throw new InvalidOperationException(
+                    "No existe una sesión de usuario activa.");
+            }
+
+            UsuarioActual.DebeCambiarContrasena = false;
+        }
+
         public void Cerrar()
         {
             UsuarioActual = null;

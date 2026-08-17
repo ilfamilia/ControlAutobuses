@@ -14,6 +14,8 @@ namespace ControlAutobuses.AccesoDatos.Mapeadores
             int ordinalIdRol = lector.GetOrdinal("IdRol");
             int ordinalNombreRol = lector.GetOrdinal("NombreRol");
             int ordinalEstaActivo = lector.GetOrdinal("EstaActivo");
+            int ordinalDebeCambiarContrasena =
+                lector.GetOrdinal("DebeCambiarContrasena");
 
             return new UsuarioCredencialesDto
             {
@@ -23,7 +25,9 @@ namespace ControlAutobuses.AccesoDatos.Mapeadores
                 NombreCompleto = lector.GetString(ordinalNombreCompleto),
                 IdRol = lector.GetInt32(ordinalIdRol),
                 NombreRol = lector.GetString(ordinalNombreRol),
-                EstaActivo = lector.GetBoolean(ordinalEstaActivo)
+                EstaActivo = lector.GetBoolean(ordinalEstaActivo),
+                DebeCambiarContrasena =
+                    lector.GetBoolean(ordinalDebeCambiarContrasena)
             };
         }
     }

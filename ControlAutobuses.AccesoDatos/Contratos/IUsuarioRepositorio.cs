@@ -14,12 +14,20 @@ namespace ControlAutobuses.AccesoDatos.Contratos
 
         void CambiarContrasena(int idUsuario, string contrasenaHash);
 
+        void RestablecerContrasena(int idUsuario, string contrasenaHash);
+
         UsuarioListadoDto ObtenerPorId(int idUsuario);
 
         List<UsuarioListadoDto> Listar();
 
         UsuarioCredencialesDto ObtenerPorNombreUsuario(string nombreUsuario);
 
+        UsuarioCredencialesDto ObtenerCredencialesPorId(int idUsuario);
+
         void ActualizarUltimoAcceso(int idUsuario);
+
+        bool ExisteAlgunUsuario();
+
+        int CrearAdministradorInicial(Usuario usuario);
     }
 }

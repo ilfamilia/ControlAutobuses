@@ -50,6 +50,8 @@
     <Compile Include="Controladores\RutaControlador.cs" />
     <Compile Include="Controladores\UsuarioControlador.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Seguridad\AutorizacionUsuario.cs" />
+    <Compile Include="Seguridad\Permiso.cs" />
     <Compile Include="Sesion\SesionUsuario.cs" />
   </ItemGroup>
   <ItemGroup>

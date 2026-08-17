@@ -10,6 +10,7 @@ namespace ControlAutobuses.Entidades.DTOs
         public int IdRol { get; set; }
         public string NombreRol { get; set; }
         public bool EstaActivo { get; set; }
+        public bool DebeCambiarContrasena { get; set; }
         public DateTime FechaCreacion { get; set; }
         public DateTime? FechaUltimoAcceso { get; set; }
     }

@@ -88,6 +88,9 @@ namespace ControlAutobuses.Presentacion.Vistas
         {
             btnNuevaAsignacion.Click +=
                 btnNuevaAsignacion_Click;
+
+            btnFinalizar.Click +=
+                btnFinalizar_Click;
         }
 
         private void ucAsignaciones_Load(
@@ -121,6 +124,13 @@ namespace ControlAutobuses.Presentacion.Vistas
             EventArgs e)
         {
             AbrirNuevaAsignacion();
+        }
+
+        private void btnFinalizar_Click(
+            object sender,
+            EventArgs e)
+        {
+            AbrirFinalizarAsignacion();
         }
 
         private void txtBuscar_TextChanged(
@@ -165,6 +175,44 @@ namespace ControlAutobuses.Presentacion.Vistas
                     _choferControlador,
                     _autobusControlador,
                     _rutaControlador))
+            {
+                if (dialogo.ShowDialog(
+                        FindForm()) ==
+                    DialogResult.OK)
+                {
+                    CargarAsignaciones();
+                }
+            }
+        }
+
+        private void AbrirFinalizarAsignacion()
+        {
+            AsignacionListadoDto asignacion =
+                ObtenerAsignacionSeleccionada();
+
+            if (asignacion == null)
+            {
+                MostrarError(
+                    "Debes seleccionar una asignación.");
+
+                return;
+            }
+
+            if (!string.Equals(
+                    asignacion.Estado,
+                    "Activa",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                MostrarError(
+                    "Solo las asignaciones activas pueden finalizarse.");
+
+                return;
+            }
+
+            using (dlgFinalizarAsignacion dialogo =
+                new dlgFinalizarAsignacion(
+                    _asignacionControlador,
+                    asignacion.IdAsignacion))
             {
                 if (dialogo.ShowDialog(
                         FindForm()) ==
@@ -885,12 +933,8 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             dgvAsignaciones.MultiSelect = false;
             dgvAsignaciones.ReadOnly = true;
-
-            dgvAsignaciones.RowHeadersVisible =
-                false;
-
-            dgvAsignaciones.RowTemplate.Height =
-                46;
+            dgvAsignaciones.RowHeadersVisible = false;
+            dgvAsignaciones.RowTemplate.Height = 46;
 
             dgvAsignaciones.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;

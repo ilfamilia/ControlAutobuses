@@ -16,8 +16,10 @@ namespace ControlAutobuses.Presentacion.Formularios
         private readonly UsuarioControlador _usuarioControlador;
         private readonly AutorizacionUsuario _autorizacion;
         private readonly DashboardControlador _dashboardControlador;
+        private readonly AsignacionControlador _asignacionControlador;
 
         private ucDashboard _vistaDashboard;
+        private ucAsignaciones _vistaAsignaciones;
 
         private bool _cerrarAplicacion;
 
@@ -31,7 +33,8 @@ namespace ControlAutobuses.Presentacion.Formularios
             SesionUsuario sesionUsuario,
             UsuarioControlador usuarioControlador,
             AutorizacionUsuario autorizacion,
-            DashboardControlador dashboardControlador)
+            DashboardControlador dashboardControlador,
+            AsignacionControlador asignacionControlador)
             : this()
         {
             _sesionUsuario = sesionUsuario
@@ -49,6 +52,10 @@ namespace ControlAutobuses.Presentacion.Formularios
             _dashboardControlador = dashboardControlador
                 ?? throw new ArgumentNullException(
                     nameof(dashboardControlador));
+
+            _asignacionControlador = asignacionControlador
+                ?? throw new ArgumentNullException(
+                    nameof(asignacionControlador));
 
             InicializarSesion();
         }
@@ -296,10 +303,7 @@ namespace ControlAutobuses.Presentacion.Formularios
             object sender,
             EventArgs e)
         {
-            MostrarModuloPendiente(
-                btnAsignaciones,
-                "Asignaciones",
-                "Gestión de asignaciones de choferes, autobuses y rutas.");
+            MostrarAsignaciones();
         }
 
         private void btnChoferes_Click(
@@ -360,9 +364,35 @@ namespace ControlAutobuses.Presentacion.Formularios
                     DockStyle.Fill;
             }
 
-            CargarVista(_vistaDashboard);
+            CargarVista(
+                _vistaDashboard);
 
             _vistaDashboard.Recargar();
+        }
+
+        private void MostrarAsignaciones()
+        {
+            SeleccionarModulo(
+                btnAsignaciones,
+                "Asignaciones",
+                "Gestión de asignaciones de choferes, autobuses y rutas.");
+
+            if (_vistaAsignaciones == null ||
+                _vistaAsignaciones.IsDisposed)
+            {
+                _vistaAsignaciones =
+                    new ucAsignaciones(
+                        _asignacionControlador,
+                        _autorizacion);
+
+                _vistaAsignaciones.Dock =
+                    DockStyle.Fill;
+            }
+
+            CargarVista(
+                _vistaAsignaciones);
+
+            _vistaAsignaciones.Recargar();
         }
 
         private void MostrarModuloPendiente(
@@ -387,7 +417,10 @@ namespace ControlAutobuses.Presentacion.Formularios
                     11F);
 
             mensaje.ForeColor =
-                Color.FromArgb(123, 146, 166);
+                Color.FromArgb(
+                    123,
+                    146,
+                    166);
 
             mensaje.Text =
                 "El contenido de este módulo se implementará en el siguiente bloque.";
@@ -395,7 +428,8 @@ namespace ControlAutobuses.Presentacion.Formularios
             mensaje.TextAlign =
                 ContentAlignment.MiddleCenter;
 
-            CargarVista(mensaje);
+            CargarVista(
+                mensaje);
         }
 
         private void CargarVista(
@@ -408,7 +442,8 @@ namespace ControlAutobuses.Presentacion.Formularios
             vista.Dock =
                 DockStyle.Fill;
 
-            pnlContenido.Controls.Add(vista);
+            pnlContenido.Controls.Add(
+                vista);
 
             pnlContenido.ResumeLayout();
 
@@ -423,14 +458,23 @@ namespace ControlAutobuses.Presentacion.Formularios
             RestablecerBotonesNavegacion();
 
             botonSeleccionado.StateCommon.Back.Color1 =
-                Color.FromArgb(252, 163, 17);
+                Color.FromArgb(
+                    252,
+                    163,
+                    17);
 
             botonSeleccionado.StateCommon.Back.Color2 =
-                Color.FromArgb(252, 163, 17);
+                Color.FromArgb(
+                    252,
+                    163,
+                    17);
 
             botonSeleccionado.StateCommon.Content
                 .ShortText.Color1 =
-                Color.FromArgb(13, 13, 13);
+                Color.FromArgb(
+                    13,
+                    13,
+                    13);
 
             lblTituloVista.Text =
                 titulo;
@@ -454,10 +498,16 @@ namespace ControlAutobuses.Presentacion.Formularios
             foreach (KryptonButton boton in botones)
             {
                 boton.StateCommon.Back.Color1 =
-                    Color.FromArgb(20, 33, 61);
+                    Color.FromArgb(
+                        20,
+                        33,
+                        61);
 
                 boton.StateCommon.Back.Color2 =
-                    Color.FromArgb(20, 33, 61);
+                    Color.FromArgb(
+                        20,
+                        33,
+                        61);
 
                 boton.StateCommon.Content
                     .ShortText.Color1 =

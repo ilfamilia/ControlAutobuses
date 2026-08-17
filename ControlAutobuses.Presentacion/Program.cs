@@ -50,6 +50,20 @@ namespace ControlAutobuses.Presentacion
                     dashboardServicio,
                     autorizacionUsuario);
 
+            // Asignaciones
+            AsignacionRepositorio asignacionRepositorio =
+                new AsignacionRepositorio();
+
+            AsignacionServicio asignacionServicio =
+                new AsignacionServicio(
+                    asignacionRepositorio);
+
+            AsignacionControlador asignacionControlador =
+                new AsignacionControlador(
+                    asignacionServicio,
+                    sesionUsuario,
+                    autorizacionUsuario);
+
             // Configuración inicial
             if (!usuarioControlador.ExisteAlgunUsuario())
             {
@@ -83,7 +97,8 @@ namespace ControlAutobuses.Presentacion
                         sesionUsuario,
                         usuarioControlador,
                         autorizacionUsuario,
-                        dashboardControlador))
+                        dashboardControlador,
+                        asignacionControlador))
                 {
                     DialogResult resultado =
                         principal.ShowDialog();

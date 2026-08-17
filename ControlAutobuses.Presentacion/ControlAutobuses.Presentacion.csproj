@@ -109,6 +109,12 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Vistas\ucAsignaciones.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Vistas\ucAsignaciones.Designer.cs">
+      <DependentUpon>ucAsignaciones.cs</DependentUpon>
+    </Compile>
     <Compile Include="Vistas\ucDashboard.cs">
       <SubType>UserControl</SubType>
     </Compile>

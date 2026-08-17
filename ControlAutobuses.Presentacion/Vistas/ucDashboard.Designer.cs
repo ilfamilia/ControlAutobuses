@@ -963,10 +963,6 @@
             this.Size =
                 new System.Drawing.Size(1000, 600);
 
-            this.Load +=
-                new System.EventHandler(
-                    this.ucDashboard_Load);
-
             this.SizeChanged +=
                 new System.EventHandler(
                     this.ucDashboard_SizeChanged);

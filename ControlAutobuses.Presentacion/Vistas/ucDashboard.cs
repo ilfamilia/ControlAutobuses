@@ -32,18 +32,6 @@ namespace ControlAutobuses.Presentacion.Vistas
                     nameof(dashboardControlador));
         }
 
-        private void ucDashboard_Load(
-            object sender,
-            EventArgs e)
-        {
-            if (_dashboardControlador == null)
-            {
-                return;
-            }
-
-            CargarDashboard();
-        }
-
         private void btnActualizar_Click(
             object sender,
             EventArgs e)
@@ -98,7 +86,7 @@ namespace ControlAutobuses.Presentacion.Vistas
             {
                 MostrarError(ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No se pudo cargar la información del dashboard.");

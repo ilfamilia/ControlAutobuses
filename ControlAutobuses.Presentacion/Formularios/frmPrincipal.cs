@@ -29,6 +29,7 @@ namespace ControlAutobuses.Presentacion.Formularios
         private ucAsignaciones _vistaAsignaciones;
         private ucChoferes _vistaChoferes;
         private ucAutobuses _vistaAutobuses;
+        private ucRutas _vistaRutas;
 
         private bool _cerrarAplicacion;
 
@@ -387,10 +388,7 @@ namespace ControlAutobuses.Presentacion.Formularios
             object sender,
             EventArgs e)
         {
-            MostrarModuloPendiente(
-                btnRutas,
-                "Rutas",
-                "Consulta y administración de las rutas disponibles.");
+            MostrarRutas();
         }
 
         private void btnUsuarios_Click(
@@ -504,6 +502,31 @@ namespace ControlAutobuses.Presentacion.Formularios
                 _vistaAutobuses);
 
             _vistaAutobuses.Recargar();
+        }
+
+        private void MostrarRutas()
+        {
+            SeleccionarModulo(
+                btnRutas,
+                "Rutas",
+                "Consulta y administración de las rutas disponibles.");
+
+            if (_vistaRutas == null ||
+                _vistaRutas.IsDisposed)
+            {
+                _vistaRutas =
+                    new ucRutas(
+                        _rutaControlador,
+                        _autorizacion);
+
+                _vistaRutas.Dock =
+                    DockStyle.Fill;
+            }
+
+            CargarVista(
+                _vistaRutas);
+
+            _vistaRutas.Recargar();
         }
 
         private void MostrarModuloPendiente(

@@ -29,7 +29,8 @@ namespace ControlAutobuses.Presentacion
                 new UsuarioRepositorio();
 
             UsuarioServicio usuarioServicio =
-                new UsuarioServicio(usuarioRepositorio);
+                new UsuarioServicio(
+                    usuarioRepositorio);
 
             UsuarioControlador usuarioControlador =
                 new UsuarioControlador(
@@ -103,6 +104,22 @@ namespace ControlAutobuses.Presentacion
                     sesionUsuario,
                     autorizacionUsuario);
 
+            // Historial de asignaciones
+            HistorialAsignacionRepositorio
+                historialAsignacionRepositorio =
+                    new HistorialAsignacionRepositorio();
+
+            HistorialAsignacionServicio
+                historialAsignacionServicio =
+                    new HistorialAsignacionServicio(
+                        historialAsignacionRepositorio);
+
+            HistorialAsignacionControlador
+                historialAsignacionControlador =
+                    new HistorialAsignacionControlador(
+                        historialAsignacionServicio,
+                        autorizacionUsuario);
+
             // Configuración inicial
             if (!usuarioControlador.ExisteAlgunUsuario())
             {
@@ -139,6 +156,7 @@ namespace ControlAutobuses.Presentacion
                         autorizacionUsuario,
                         dashboardControlador,
                         asignacionControlador,
+                        historialAsignacionControlador,
                         choferControlador,
                         autobusControlador,
                         rutaControlador))

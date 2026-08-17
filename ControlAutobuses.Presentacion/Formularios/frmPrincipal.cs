@@ -18,6 +18,9 @@ namespace ControlAutobuses.Presentacion.Formularios
 
         private readonly DashboardControlador _dashboardControlador;
         private readonly AsignacionControlador _asignacionControlador;
+        private readonly HistorialAsignacionControlador
+            _historialAsignacionControlador;
+
         private readonly ChoferControlador _choferControlador;
         private readonly AutobusControlador _autobusControlador;
         private readonly RutaControlador _rutaControlador;
@@ -39,40 +42,54 @@ namespace ControlAutobuses.Presentacion.Formularios
             AutorizacionUsuario autorizacion,
             DashboardControlador dashboardControlador,
             AsignacionControlador asignacionControlador,
+            HistorialAsignacionControlador historialAsignacionControlador,
             ChoferControlador choferControlador,
             AutobusControlador autobusControlador,
             RutaControlador rutaControlador)
             : this()
         {
-            _sesionUsuario = sesionUsuario
+            _sesionUsuario =
+                sesionUsuario
                 ?? throw new ArgumentNullException(
                     nameof(sesionUsuario));
 
-            _usuarioControlador = usuarioControlador
+            _usuarioControlador =
+                usuarioControlador
                 ?? throw new ArgumentNullException(
                     nameof(usuarioControlador));
 
-            _autorizacion = autorizacion
+            _autorizacion =
+                autorizacion
                 ?? throw new ArgumentNullException(
                     nameof(autorizacion));
 
-            _dashboardControlador = dashboardControlador
+            _dashboardControlador =
+                dashboardControlador
                 ?? throw new ArgumentNullException(
                     nameof(dashboardControlador));
 
-            _asignacionControlador = asignacionControlador
+            _asignacionControlador =
+                asignacionControlador
                 ?? throw new ArgumentNullException(
                     nameof(asignacionControlador));
 
-            _choferControlador = choferControlador
+            _historialAsignacionControlador =
+                historialAsignacionControlador
+                ?? throw new ArgumentNullException(
+                    nameof(historialAsignacionControlador));
+
+            _choferControlador =
+                choferControlador
                 ?? throw new ArgumentNullException(
                     nameof(choferControlador));
 
-            _autobusControlador = autobusControlador
+            _autobusControlador =
+                autobusControlador
                 ?? throw new ArgumentNullException(
                     nameof(autobusControlador));
 
-            _rutaControlador = rutaControlador
+            _rutaControlador =
+                rutaControlador
                 ?? throw new ArgumentNullException(
                     nameof(rutaControlador));
 
@@ -153,16 +170,26 @@ namespace ControlAutobuses.Presentacion.Formularios
 
             foreach (KryptonButton boton in botones)
             {
-                boton.Cursor = Cursors.Hand;
+                boton.Cursor =
+                    Cursors.Hand;
 
                 boton.StateCommon.Back.Color1 =
-                    Color.FromArgb(20, 33, 61);
+                    Color.FromArgb(
+                        20,
+                        33,
+                        61);
 
                 boton.StateCommon.Back.Color2 =
-                    Color.FromArgb(20, 33, 61);
+                    Color.FromArgb(
+                        20,
+                        33,
+                        61);
 
-                boton.StateCommon.Border.Rounding = 8F;
-                boton.StateCommon.Border.Width = 0;
+                boton.StateCommon.Border.Rounding =
+                    8F;
+
+                boton.StateCommon.Border.Width =
+                    0;
 
                 boton.StateCommon.Content
                     .ShortText.Color1 =
@@ -180,18 +207,31 @@ namespace ControlAutobuses.Presentacion.Formularios
                     PaletteRelativeAlign.Near;
 
                 boton.StateCommon.Content.Padding =
-                    new Padding(12, 0, 0, 0);
+                    new Padding(
+                        12,
+                        0,
+                        0,
+                        0);
 
                 boton.StateTracking.Back.Color1 =
-                    Color.FromArgb(64, 91, 115);
+                    Color.FromArgb(
+                        64,
+                        91,
+                        115);
 
                 boton.StateTracking.Back.Color2 =
-                    Color.FromArgb(64, 91, 115);
+                    Color.FromArgb(
+                        64,
+                        91,
+                        115);
             }
 
             btnCerrarSesion.StateCommon.Content
                 .ShortText.Color1 =
-                Color.FromArgb(197, 208, 217);
+                Color.FromArgb(
+                    197,
+                    208,
+                    217);
         }
 
         private void frmPrincipal_Load(
@@ -221,7 +261,8 @@ namespace ControlAutobuses.Presentacion.Formularios
             object sender,
             MouseEventArgs e)
         {
-            if (e.Button != MouseButtons.Left)
+            if (e.Button !=
+                MouseButtons.Left)
             {
                 return;
             }
@@ -239,7 +280,8 @@ namespace ControlAutobuses.Presentacion.Formularios
             object sender,
             MouseEventArgs e)
         {
-            if (e.Button == MouseButtons.Left)
+            if (e.Button ==
+                MouseButtons.Left)
             {
                 AlternarMaximizado();
             }
@@ -302,7 +344,8 @@ namespace ControlAutobuses.Presentacion.Formularios
         {
             _usuarioControlador.CerrarSesion();
 
-            _cerrarAplicacion = false;
+            _cerrarAplicacion =
+                false;
 
             DialogResult =
                 DialogResult.Retry;
@@ -401,6 +444,7 @@ namespace ControlAutobuses.Presentacion.Formularios
                 _vistaAsignaciones =
                     new ucAsignaciones(
                         _asignacionControlador,
+                        _historialAsignacionControlador,
                         _autorizacion,
                         _choferControlador,
                         _autobusControlador,
@@ -449,7 +493,8 @@ namespace ControlAutobuses.Presentacion.Formularios
             mensaje.TextAlign =
                 ContentAlignment.MiddleCenter;
 
-            CargarVista(mensaje);
+            CargarVista(
+                mensaje);
         }
 
         private void CargarVista(
@@ -539,25 +584,32 @@ namespace ControlAutobuses.Presentacion.Formularios
             FormClosingEventArgs e)
         {
             if (!_cerrarAplicacion &&
-                DialogResult != DialogResult.Retry)
+                DialogResult !=
+                DialogResult.Retry)
             {
-                _cerrarAplicacion = true;
+                _cerrarAplicacion =
+                    true;
             }
 
             base.OnFormClosing(e);
         }
 
-        private const int WM_NCLBUTTONDOWN = 0x00A1;
-        private const int HT_CAPTION = 0x0002;
+        private const int WM_NCLBUTTONDOWN =
+            0x00A1;
+
+        private const int HT_CAPTION =
+            0x0002;
 
         [DllImport("user32.dll")]
-        private static extern bool ReleaseCapture();
+        private static extern bool
+            ReleaseCapture();
 
         [DllImport("user32.dll")]
-        private static extern IntPtr SendMessage(
-            IntPtr hWnd,
-            int msg,
-            int wParam,
-            int lParam);
+        private static extern IntPtr
+            SendMessage(
+                IntPtr hWnd,
+                int msg,
+                int wParam,
+                int lParam);
     }
 }

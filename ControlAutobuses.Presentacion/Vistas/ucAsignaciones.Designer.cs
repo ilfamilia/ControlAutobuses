@@ -21,6 +21,7 @@
             this.cmbEstado = new System.Windows.Forms.ComboBox();
             this.btnActualizar = new Krypton.Toolkit.KryptonButton();
             this.btnNuevaAsignacion = new Krypton.Toolkit.KryptonButton();
+            this.btnHistorial = new Krypton.Toolkit.KryptonButton();
             this.lblUltimaActualizacion = new System.Windows.Forms.Label();
             this.lblError = new System.Windows.Forms.Label();
             this.tlpPrincipal = new System.Windows.Forms.TableLayoutPanel();
@@ -78,13 +79,24 @@
             this.flpHerramientas.Controls.Add(this.cmbEstado);
             this.flpHerramientas.Controls.Add(this.btnActualizar);
             this.flpHerramientas.Controls.Add(this.btnNuevaAsignacion);
+            this.flpHerramientas.Controls.Add(this.btnHistorial);
             this.flpHerramientas.Controls.Add(this.lblUltimaActualizacion);
             this.flpHerramientas.Dock = System.Windows.Forms.DockStyle.Top;
             this.flpHerramientas.Location = new System.Drawing.Point(24, 24);
             this.flpHerramientas.Name = "flpHerramientas";
+
             this.flpHerramientas.Padding =
-                new System.Windows.Forms.Padding(0, 0, 0, 12);
-            this.flpHerramientas.Size = new System.Drawing.Size(1052, 56);
+                new System.Windows.Forms.Padding(
+                    0,
+                    0,
+                    0,
+                    12);
+
+            this.flpHerramientas.Size =
+                new System.Drawing.Size(
+                    1052,
+                    56);
+
             this.flpHerramientas.TabIndex = 0;
             this.flpHerramientas.WrapContents = true;
 
@@ -95,13 +107,24 @@
                     10F);
 
             this.txtBuscar.Location =
-                new System.Drawing.Point(0, 3);
+                new System.Drawing.Point(
+                    0,
+                    3);
 
             this.txtBuscar.Margin =
-                new System.Windows.Forms.Padding(0, 3, 12, 3);
+                new System.Windows.Forms.Padding(
+                    0,
+                    3,
+                    12,
+                    3);
 
             this.txtBuscar.Name = "txtBuscar";
-            this.txtBuscar.Size = new System.Drawing.Size(290, 30);
+
+            this.txtBuscar.Size =
+                new System.Drawing.Size(
+                    290,
+                    30);
+
             this.txtBuscar.TabIndex = 0;
 
             this.txtBuscar.TextChanged +=
@@ -118,13 +141,26 @@
                     10F);
 
             this.cmbEstado.FormattingEnabled = true;
-            this.cmbEstado.Location = new System.Drawing.Point(302, 3);
+
+            this.cmbEstado.Location =
+                new System.Drawing.Point(
+                    302,
+                    3);
 
             this.cmbEstado.Margin =
-                new System.Windows.Forms.Padding(0, 3, 12, 3);
+                new System.Windows.Forms.Padding(
+                    0,
+                    3,
+                    12,
+                    3);
 
             this.cmbEstado.Name = "cmbEstado";
-            this.cmbEstado.Size = new System.Drawing.Size(145, 31);
+
+            this.cmbEstado.Size =
+                new System.Drawing.Size(
+                    145,
+                    31);
+
             this.cmbEstado.TabIndex = 1;
 
             this.cmbEstado.SelectedIndexChanged +=
@@ -133,15 +169,30 @@
 
             // btnActualizar
             this.btnActualizar.Location =
-                new System.Drawing.Point(459, 0);
+                new System.Drawing.Point(
+                    459,
+                    0);
 
             this.btnActualizar.Margin =
-                new System.Windows.Forms.Padding(0, 0, 12, 0);
+                new System.Windows.Forms.Padding(
+                    0,
+                    0,
+                    12,
+                    0);
 
-            this.btnActualizar.Name = "btnActualizar";
-            this.btnActualizar.Size = new System.Drawing.Size(110, 40);
-            this.btnActualizar.TabIndex = 2;
-            this.btnActualizar.Values.Text = "Actualizar";
+            this.btnActualizar.Name =
+                "btnActualizar";
+
+            this.btnActualizar.Size =
+                new System.Drawing.Size(
+                    110,
+                    40);
+
+            this.btnActualizar.TabIndex =
+                2;
+
+            this.btnActualizar.Values.Text =
+                "Actualizar";
 
             this.btnActualizar.Click +=
                 new System.EventHandler(
@@ -149,15 +200,57 @@
 
             // btnNuevaAsignacion
             this.btnNuevaAsignacion.Location =
-                new System.Drawing.Point(581, 0);
+                new System.Drawing.Point(
+                    581,
+                    0);
 
             this.btnNuevaAsignacion.Margin =
-                new System.Windows.Forms.Padding(0, 0, 12, 0);
+                new System.Windows.Forms.Padding(
+                    0,
+                    0,
+                    12,
+                    0);
 
-            this.btnNuevaAsignacion.Name = "btnNuevaAsignacion";
-            this.btnNuevaAsignacion.Size = new System.Drawing.Size(150, 40);
-            this.btnNuevaAsignacion.TabIndex = 3;
-            this.btnNuevaAsignacion.Values.Text = "Nueva asignación";
+            this.btnNuevaAsignacion.Name =
+                "btnNuevaAsignacion";
+
+            this.btnNuevaAsignacion.Size =
+                new System.Drawing.Size(
+                    150,
+                    40);
+
+            this.btnNuevaAsignacion.TabIndex =
+                3;
+
+            this.btnNuevaAsignacion.Values.Text =
+                "Nueva asignación";
+
+            // btnHistorial
+            this.btnHistorial.Location =
+                new System.Drawing.Point(
+                    743,
+                    0);
+
+            this.btnHistorial.Margin =
+                new System.Windows.Forms.Padding(
+                    0,
+                    0,
+                    12,
+                    0);
+
+            this.btnHistorial.Name =
+                "btnHistorial";
+
+            this.btnHistorial.Size =
+                new System.Drawing.Size(
+                    110,
+                    40);
+
+            this.btnHistorial.TabIndex =
+                4;
+
+            this.btnHistorial.Values.Text =
+                "Historial";
 
             // lblUltimaActualizacion
             this.lblUltimaActualizacion.Font =
@@ -172,16 +265,21 @@
                     166);
 
             this.lblUltimaActualizacion.Location =
-                new System.Drawing.Point(743, 0);
+                new System.Drawing.Point(
+                    865,
+                    0);
 
             this.lblUltimaActualizacion.Margin =
-                new System.Windows.Forms.Padding(0);
+                new System.Windows.Forms.Padding(
+                    0);
 
             this.lblUltimaActualizacion.Name =
                 "lblUltimaActualizacion";
 
             this.lblUltimaActualizacion.Size =
-                new System.Drawing.Size(150, 40);
+                new System.Drawing.Size(
+                    150,
+                    40);
 
             this.lblUltimaActualizacion.Text =
                 "Sin actualizar";
@@ -205,21 +303,34 @@
                     40);
 
             this.lblError.Location =
-                new System.Drawing.Point(24, 80);
+                new System.Drawing.Point(
+                    24,
+                    80);
 
-            this.lblError.Name = "lblError";
+            this.lblError.Name =
+                "lblError";
 
             this.lblError.Padding =
-                new System.Windows.Forms.Padding(8, 6, 8, 6);
+                new System.Windows.Forms.Padding(
+                    8,
+                    6,
+                    8,
+                    6);
 
             this.lblError.Size =
-                new System.Drawing.Size(1052, 36);
+                new System.Drawing.Size(
+                    1052,
+                    36);
 
-            this.lblError.Text = "Error";
-            this.lblError.Visible = false;
+            this.lblError.Text =
+                "Error";
+
+            this.lblError.Visible =
+                false;
 
             // tlpPrincipal
-            this.tlpPrincipal.ColumnCount = 2;
+            this.tlpPrincipal.ColumnCount =
+                2;
 
             this.tlpPrincipal.ColumnStyles.Add(
                 new System.Windows.Forms.ColumnStyle(
@@ -245,10 +356,15 @@
                 System.Windows.Forms.DockStyle.Fill;
 
             this.tlpPrincipal.Location =
-                new System.Drawing.Point(24, 116);
+                new System.Drawing.Point(
+                    24,
+                    116);
 
-            this.tlpPrincipal.Name = "tlpPrincipal";
-            this.tlpPrincipal.RowCount = 1;
+            this.tlpPrincipal.Name =
+                "tlpPrincipal";
+
+            this.tlpPrincipal.RowCount =
+                1;
 
             this.tlpPrincipal.RowStyles.Add(
                 new System.Windows.Forms.RowStyle(
@@ -256,54 +372,95 @@
                     100F));
 
             this.tlpPrincipal.Size =
-                new System.Drawing.Size(1052, 560);
+                new System.Drawing.Size(
+                    1052,
+                    560);
 
-            this.tlpPrincipal.TabIndex = 2;
+            this.tlpPrincipal.TabIndex =
+                2;
 
             // pnlTabla
-            this.pnlTabla.BackColor = System.Drawing.Color.White;
-            this.pnlTabla.Controls.Add(this.dgvAsignaciones);
-            this.pnlTabla.Controls.Add(this.pnlEstadoVacio);
-            this.pnlTabla.Controls.Add(this.lblTituloListado);
-            this.pnlTabla.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlTabla.BackColor =
+                System.Drawing.Color.White;
+
+            this.pnlTabla.Controls.Add(
+                this.dgvAsignaciones);
+
+            this.pnlTabla.Controls.Add(
+                this.pnlEstadoVacio);
+
+            this.pnlTabla.Controls.Add(
+                this.lblTituloListado);
+
+            this.pnlTabla.Dock =
+                System.Windows.Forms.DockStyle.Fill;
 
             this.pnlTabla.Margin =
-                new System.Windows.Forms.Padding(0, 0, 9, 0);
+                new System.Windows.Forms.Padding(
+                    0,
+                    0,
+                    9,
+                    0);
 
-            this.pnlTabla.Name = "pnlTabla";
+            this.pnlTabla.Name =
+                "pnlTabla";
 
             this.pnlTabla.Padding =
-                new System.Windows.Forms.Padding(18);
+                new System.Windows.Forms.Padding(
+                    18);
 
-            this.pnlTabla.TabIndex = 0;
+            this.pnlTabla.TabIndex =
+                0;
 
             // dgvAsignaciones
             this.dgvAsignaciones.Dock =
                 System.Windows.Forms.DockStyle.Fill;
 
             this.dgvAsignaciones.Location =
-                new System.Drawing.Point(18, 54);
+                new System.Drawing.Point(
+                    18,
+                    54);
 
             this.dgvAsignaciones.Name =
                 "dgvAsignaciones";
 
             this.dgvAsignaciones.Size =
-                new System.Drawing.Size(680, 488);
+                new System.Drawing.Size(
+                    680,
+                    488);
 
-            this.dgvAsignaciones.TabIndex = 1;
+            this.dgvAsignaciones.TabIndex =
+                1;
 
             this.dgvAsignaciones.SelectionChanged +=
                 new System.EventHandler(
                     this.dgvAsignaciones_SelectionChanged);
 
             // pnlEstadoVacio
-            this.pnlEstadoVacio.Controls.Add(this.lblEstadoVacio);
-            this.pnlEstadoVacio.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlEstadoVacio.Location = new System.Drawing.Point(18, 54);
-            this.pnlEstadoVacio.Name = "pnlEstadoVacio";
-            this.pnlEstadoVacio.Size = new System.Drawing.Size(680, 488);
-            this.pnlEstadoVacio.TabIndex = 2;
-            this.pnlEstadoVacio.Visible = false;
+            this.pnlEstadoVacio.Controls.Add(
+                this.lblEstadoVacio);
+
+            this.pnlEstadoVacio.Dock =
+                System.Windows.Forms.DockStyle.Fill;
+
+            this.pnlEstadoVacio.Location =
+                new System.Drawing.Point(
+                    18,
+                    54);
+
+            this.pnlEstadoVacio.Name =
+                "pnlEstadoVacio";
+
+            this.pnlEstadoVacio.Size =
+                new System.Drawing.Size(
+                    680,
+                    488);
+
+            this.pnlEstadoVacio.TabIndex =
+                2;
+
+            this.pnlEstadoVacio.Visible =
+                false;
 
             // lblEstadoVacio
             this.lblEstadoVacio.Dock =
@@ -321,13 +478,17 @@
                     166);
 
             this.lblEstadoVacio.Location =
-                new System.Drawing.Point(0, 0);
+                new System.Drawing.Point(
+                    0,
+                    0);
 
             this.lblEstadoVacio.Name =
                 "lblEstadoVacio";
 
             this.lblEstadoVacio.Size =
-                new System.Drawing.Size(680, 488);
+                new System.Drawing.Size(
+                    680,
+                    488);
 
             this.lblEstadoVacio.Text =
                 "No se encontraron asignaciones.";
@@ -352,63 +513,129 @@
                     13);
 
             this.lblTituloListado.Location =
-                new System.Drawing.Point(18, 18);
+                new System.Drawing.Point(
+                    18,
+                    18);
 
             this.lblTituloListado.Name =
                 "lblTituloListado";
 
             this.lblTituloListado.Size =
-                new System.Drawing.Size(680, 36);
+                new System.Drawing.Size(
+                    680,
+                    36);
 
             this.lblTituloListado.Text =
                 "Asignaciones";
 
             // pnlDetalle
-            this.pnlDetalle.AutoScroll = true;
-            this.pnlDetalle.BackColor = System.Drawing.Color.White;
+            this.pnlDetalle.AutoScroll =
+                true;
 
-            this.pnlDetalle.Controls.Add(this.flpAcciones);
-            this.pnlDetalle.Controls.Add(this.txtObservaciones);
-            this.pnlDetalle.Controls.Add(this.lblObservaciones);
-            this.pnlDetalle.Controls.Add(this.lblValorEstado);
-            this.pnlDetalle.Controls.Add(this.lblEstado);
-            this.pnlDetalle.Controls.Add(this.lblValorFin);
-            this.pnlDetalle.Controls.Add(this.lblFin);
-            this.pnlDetalle.Controls.Add(this.lblValorInicio);
-            this.pnlDetalle.Controls.Add(this.lblInicio);
-            this.pnlDetalle.Controls.Add(this.lblValorUsuario);
-            this.pnlDetalle.Controls.Add(this.lblUsuario);
-            this.pnlDetalle.Controls.Add(this.lblValorTrayecto);
-            this.pnlDetalle.Controls.Add(this.lblTrayecto);
-            this.pnlDetalle.Controls.Add(this.lblValorRuta);
-            this.pnlDetalle.Controls.Add(this.lblRuta);
-            this.pnlDetalle.Controls.Add(this.lblValorPlaca);
-            this.pnlDetalle.Controls.Add(this.lblPlaca);
-            this.pnlDetalle.Controls.Add(this.lblValorAutobus);
-            this.pnlDetalle.Controls.Add(this.lblAutobus);
-            this.pnlDetalle.Controls.Add(this.lblValorLicencia);
-            this.pnlDetalle.Controls.Add(this.lblLicencia);
-            this.pnlDetalle.Controls.Add(this.lblValorCedula);
-            this.pnlDetalle.Controls.Add(this.lblCedula);
-            this.pnlDetalle.Controls.Add(this.lblValorChofer);
-            this.pnlDetalle.Controls.Add(this.lblChofer);
-            this.pnlDetalle.Controls.Add(this.lblTituloDetalle);
+            this.pnlDetalle.BackColor =
+                System.Drawing.Color.White;
+
+            this.pnlDetalle.Controls.Add(
+                this.flpAcciones);
+
+            this.pnlDetalle.Controls.Add(
+                this.txtObservaciones);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblObservaciones);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblValorEstado);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblEstado);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblValorFin);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblFin);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblValorInicio);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblInicio);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblValorUsuario);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblUsuario);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblValorTrayecto);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblTrayecto);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblValorRuta);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblRuta);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblValorPlaca);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblPlaca);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblValorAutobus);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblAutobus);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblValorLicencia);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblLicencia);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblValorCedula);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblCedula);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblValorChofer);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblChofer);
+
+            this.pnlDetalle.Controls.Add(
+                this.lblTituloDetalle);
 
             this.pnlDetalle.Dock =
                 System.Windows.Forms.DockStyle.Fill;
 
             this.pnlDetalle.Margin =
-                new System.Windows.Forms.Padding(9, 0, 0, 0);
+                new System.Windows.Forms.Padding(
+                    9,
+                    0,
+                    0,
+                    0);
 
-            this.pnlDetalle.Name = "pnlDetalle";
+            this.pnlDetalle.Name =
+                "pnlDetalle";
 
             this.pnlDetalle.Padding =
-                new System.Windows.Forms.Padding(20);
+                new System.Windows.Forms.Padding(
+                    20);
 
-            this.pnlDetalle.TabIndex = 1;
+            this.pnlDetalle.TabIndex =
+                1;
 
             // lblTituloDetalle
-            this.lblTituloDetalle.AutoSize = true;
+            this.lblTituloDetalle.AutoSize =
+                true;
 
             this.lblTituloDetalle.Font =
                 new System.Drawing.Font(
@@ -423,10 +650,15 @@
                     13);
 
             this.lblTituloDetalle.Location =
-                new System.Drawing.Point(20, 20);
+                new System.Drawing.Point(
+                    20,
+                    20);
 
-            this.lblTituloDetalle.Name = "lblTituloDetalle";
-            this.lblTituloDetalle.Text = "Detalle de asignación";
+            this.lblTituloDetalle.Name =
+                "lblTituloDetalle";
+
+            this.lblTituloDetalle.Text =
+                "Detalle de asignación";
 
             // lblChofer
             this.lblChofer.AutoSize = true;
@@ -567,60 +799,107 @@
             this.lblObservaciones.Text = "Observaciones";
 
             // txtObservaciones
-            this.txtObservaciones.BackColor = System.Drawing.Color.White;
+            this.txtObservaciones.BackColor =
+                System.Drawing.Color.White;
 
             this.txtObservaciones.BorderStyle =
                 System.Windows.Forms.BorderStyle.None;
 
             this.txtObservaciones.Location =
-                new System.Drawing.Point(24, 636);
+                new System.Drawing.Point(
+                    24,
+                    636);
 
-            this.txtObservaciones.Multiline = true;
-            this.txtObservaciones.Name = "txtObservaciones";
-            this.txtObservaciones.ReadOnly = true;
+            this.txtObservaciones.Multiline =
+                true;
+
+            this.txtObservaciones.Name =
+                "txtObservaciones";
+
+            this.txtObservaciones.ReadOnly =
+                true;
 
             this.txtObservaciones.Size =
-                new System.Drawing.Size(290, 60);
+                new System.Drawing.Size(
+                    290,
+                    60);
 
-            this.txtObservaciones.TabStop = false;
+            this.txtObservaciones.TabStop =
+                false;
 
             // flpAcciones
-            this.flpAcciones.Controls.Add(this.btnFinalizar);
-            this.flpAcciones.Controls.Add(this.btnCancelar);
+            this.flpAcciones.Controls.Add(
+                this.btnFinalizar);
+
+            this.flpAcciones.Controls.Add(
+                this.btnCancelar);
 
             this.flpAcciones.Location =
-                new System.Drawing.Point(20, 712);
+                new System.Drawing.Point(
+                    20,
+                    712);
 
-            this.flpAcciones.Name = "flpAcciones";
+            this.flpAcciones.Name =
+                "flpAcciones";
 
             this.flpAcciones.Size =
-                new System.Drawing.Size(300, 48);
+                new System.Drawing.Size(
+                    300,
+                    48);
 
-            this.flpAcciones.TabIndex = 25;
+            this.flpAcciones.TabIndex =
+                25;
 
             // btnFinalizar
             this.btnFinalizar.Location =
-                new System.Drawing.Point(0, 0);
+                new System.Drawing.Point(
+                    0,
+                    0);
 
             this.btnFinalizar.Margin =
-                new System.Windows.Forms.Padding(0, 0, 8, 0);
+                new System.Windows.Forms.Padding(
+                    0,
+                    0,
+                    8,
+                    0);
 
-            this.btnFinalizar.Name = "btnFinalizar";
-            this.btnFinalizar.Size = new System.Drawing.Size(120, 40);
-            this.btnFinalizar.TabIndex = 0;
-            this.btnFinalizar.Values.Text = "Finalizar";
+            this.btnFinalizar.Name =
+                "btnFinalizar";
+
+            this.btnFinalizar.Size =
+                new System.Drawing.Size(
+                    120,
+                    40);
+
+            this.btnFinalizar.TabIndex =
+                0;
+
+            this.btnFinalizar.Values.Text =
+                "Finalizar";
 
             // btnCancelar
             this.btnCancelar.Location =
-                new System.Drawing.Point(128, 0);
+                new System.Drawing.Point(
+                    128,
+                    0);
 
             this.btnCancelar.Margin =
-                new System.Windows.Forms.Padding(0);
+                new System.Windows.Forms.Padding(
+                    0);
 
-            this.btnCancelar.Name = "btnCancelar";
-            this.btnCancelar.Size = new System.Drawing.Size(120, 40);
-            this.btnCancelar.TabIndex = 1;
-            this.btnCancelar.Values.Text = "Cancelar";
+            this.btnCancelar.Name =
+                "btnCancelar";
+
+            this.btnCancelar.Size =
+                new System.Drawing.Size(
+                    120,
+                    40);
+
+            this.btnCancelar.TabIndex =
+                1;
+
+            this.btnCancelar.Values.Text =
+                "Cancelar";
 
             // ucAsignaciones
             this.AutoScaleMode =
@@ -632,17 +911,26 @@
                     242,
                     242);
 
-            this.Controls.Add(this.tlpPrincipal);
-            this.Controls.Add(this.lblError);
-            this.Controls.Add(this.flpHerramientas);
+            this.Controls.Add(
+                this.tlpPrincipal);
 
-            this.Name = "ucAsignaciones";
+            this.Controls.Add(
+                this.lblError);
+
+            this.Controls.Add(
+                this.flpHerramientas);
+
+            this.Name =
+                "ucAsignaciones";
 
             this.Padding =
-                new System.Windows.Forms.Padding(24);
+                new System.Windows.Forms.Padding(
+                    24);
 
             this.Size =
-                new System.Drawing.Size(1100, 700);
+                new System.Drawing.Size(
+                    1100,
+                    700);
 
             this.Load +=
                 new System.EventHandler(
@@ -678,6 +966,7 @@
         private System.Windows.Forms.ComboBox cmbEstado;
         private Krypton.Toolkit.KryptonButton btnActualizar;
         private Krypton.Toolkit.KryptonButton btnNuevaAsignacion;
+        private Krypton.Toolkit.KryptonButton btnHistorial;
         private System.Windows.Forms.Label lblUltimaActualizacion;
 
         private System.Windows.Forms.Label lblError;

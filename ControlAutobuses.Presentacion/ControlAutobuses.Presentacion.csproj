@@ -101,6 +101,12 @@
     <Compile Include="Dialogos\dlgFinalizarAsignacion.Designer.cs">
       <DependentUpon>dlgFinalizarAsignacion.cs</DependentUpon>
     </Compile>
+    <Compile Include="Dialogos\dlgHistorialAsignaciones.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogos\dlgHistorialAsignaciones.Designer.cs">
+      <DependentUpon>dlgHistorialAsignaciones.cs</DependentUpon>
+    </Compile>
     <Compile Include="Dialogos\dlgNuevaAsignacion.cs">
       <SubType>Form</SubType>
     </Compile>

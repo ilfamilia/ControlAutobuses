@@ -14,13 +14,27 @@ namespace ControlAutobuses.Presentacion.Vistas
 {
     public partial class ucAsignaciones : UserControl
     {
-        private readonly AsignacionControlador _asignacionControlador;
-        private readonly AutorizacionUsuario _autorizacion;
-        private readonly ChoferControlador _choferControlador;
-        private readonly AutobusControlador _autobusControlador;
-        private readonly RutaControlador _rutaControlador;
+        private readonly AsignacionControlador
+            _asignacionControlador;
 
-        private List<AsignacionListadoDto> _asignaciones;
+        private readonly HistorialAsignacionControlador
+            _historialAsignacionControlador;
+
+        private readonly AutorizacionUsuario
+            _autorizacion;
+
+        private readonly ChoferControlador
+            _choferControlador;
+
+        private readonly AutobusControlador
+            _autobusControlador;
+
+        private readonly RutaControlador
+            _rutaControlador;
+
+        private List<AsignacionListadoDto>
+            _asignaciones;
+
         private bool _cargandoTabla;
 
         public ucAsignaciones()
@@ -39,6 +53,7 @@ namespace ControlAutobuses.Presentacion.Vistas
 
         public ucAsignaciones(
             AsignacionControlador asignacionControlador,
+            HistorialAsignacionControlador historialAsignacionControlador,
             AutorizacionUsuario autorizacion,
             ChoferControlador choferControlador,
             AutobusControlador autobusControlador,
@@ -49,6 +64,11 @@ namespace ControlAutobuses.Presentacion.Vistas
                 asignacionControlador
                 ?? throw new ArgumentNullException(
                     nameof(asignacionControlador));
+
+            _historialAsignacionControlador =
+                historialAsignacionControlador
+                ?? throw new ArgumentNullException(
+                    nameof(historialAsignacionControlador));
 
             _autorizacion =
                 autorizacion
@@ -89,6 +109,9 @@ namespace ControlAutobuses.Presentacion.Vistas
             btnNuevaAsignacion.Click +=
                 btnNuevaAsignacion_Click;
 
+            btnHistorial.Click +=
+                btnHistorial_Click;
+
             btnFinalizar.Click +=
                 btnFinalizar_Click;
 
@@ -127,6 +150,13 @@ namespace ControlAutobuses.Presentacion.Vistas
             EventArgs e)
         {
             AbrirNuevaAsignacion();
+        }
+
+        private void btnHistorial_Click(
+            object sender,
+            EventArgs e)
+        {
+            AbrirHistorial();
         }
 
         private void btnFinalizar_Click(
@@ -192,6 +222,24 @@ namespace ControlAutobuses.Presentacion.Vistas
                 {
                     CargarAsignaciones();
                 }
+            }
+        }
+
+        private void AbrirHistorial()
+        {
+            AsignacionListadoDto asignacion =
+                ObtenerAsignacionSeleccionada();
+
+            int? idAsignacion =
+                asignacion?.IdAsignacion;
+
+            using (dlgHistorialAsignaciones dialogo =
+                new dlgHistorialAsignaciones(
+                    _historialAsignacionControlador,
+                    idAsignacion))
+            {
+                dialogo.ShowDialog(
+                    FindForm());
             }
         }
 
@@ -277,8 +325,11 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             try
             {
-                btnActualizar.Enabled = false;
-                Cursor = Cursors.WaitCursor;
+                btnActualizar.Enabled =
+                    false;
+
+                Cursor =
+                    Cursors.WaitCursor;
 
                 _asignaciones =
                     _asignacionControlador.Listar()
@@ -289,15 +340,18 @@ namespace ControlAutobuses.Presentacion.Vistas
 
                 lblUltimaActualizacion.Text =
                     "Actualizado " +
-                    DateTime.Now.ToString("HH:mm");
+                    DateTime.Now.ToString(
+                        "HH:mm");
             }
             catch (ExcepcionNegocio ex)
             {
-                MostrarError(ex.Message);
+                MostrarError(
+                    ex.Message);
             }
             catch (UnauthorizedAccessException ex)
             {
-                MostrarError(ex.Message);
+                MostrarError(
+                    ex.Message);
             }
             catch (Exception)
             {
@@ -306,8 +360,11 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
             finally
             {
-                btnActualizar.Enabled = true;
-                Cursor = Cursors.Default;
+                btnActualizar.Enabled =
+                    true;
+
+                Cursor =
+                    Cursors.Default;
             }
         }
 
@@ -319,23 +376,29 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             List<string> estados =
                 _asignaciones
-                    .Where(x =>
-                        !string.IsNullOrWhiteSpace(
-                            x.Estado))
-                    .Select(x => x.Estado.Trim())
+                    .Where(
+                        x =>
+                            !string.IsNullOrWhiteSpace(
+                                x.Estado))
+                    .Select(
+                        x =>
+                            x.Estado.Trim())
                     .Distinct(
                         StringComparer.OrdinalIgnoreCase)
-                    .OrderBy(x => x)
+                    .OrderBy(
+                        x => x)
                     .ToList();
 
             cmbEstado.BeginUpdate();
             cmbEstado.Items.Clear();
 
-            cmbEstado.Items.Add("Todos");
+            cmbEstado.Items.Add(
+                "Todos");
 
             foreach (string estado in estados)
             {
-                cmbEstado.Items.Add(estado);
+                cmbEstado.Items.Add(
+                    estado);
             }
 
             if (!string.IsNullOrWhiteSpace(
@@ -352,7 +415,8 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
             else
             {
-                cmbEstado.SelectedIndex = 0;
+                cmbEstado.SelectedIndex =
+                    0;
             }
 
             cmbEstado.EndUpdate();
@@ -366,10 +430,10 @@ namespace ControlAutobuses.Presentacion.Vistas
                 i++)
             {
                 if (string.Equals(
-                    Convert.ToString(
-                        cmbEstado.Items[i]),
-                    estado,
-                    StringComparison.OrdinalIgnoreCase))
+                        Convert.ToString(
+                            cmbEstado.Items[i]),
+                        estado,
+                        StringComparison.OrdinalIgnoreCase))
                 {
                     return i;
                 }
@@ -450,7 +514,8 @@ namespace ControlAutobuses.Presentacion.Vistas
         private void MostrarAsignaciones(
             List<AsignacionListadoDto> asignaciones)
         {
-            _cargandoTabla = true;
+            _cargandoTabla =
+                true;
 
             try
             {
@@ -496,7 +561,8 @@ namespace ControlAutobuses.Presentacion.Vistas
                 {
                     dgvAsignaciones
                         .Rows[0]
-                        .Selected = true;
+                        .Selected =
+                        true;
 
                     dgvAsignaciones.CurrentCell =
                         dgvAsignaciones
@@ -506,7 +572,8 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
             finally
             {
-                _cargandoTabla = false;
+                _cargandoTabla =
+                    false;
             }
 
             if (asignaciones.Count > 0)
@@ -515,7 +582,8 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
             else
             {
-                MostrarDetalle(null);
+                MostrarDetalle(
+                    null);
             }
         }
 
@@ -526,7 +594,9 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             if (seleccionada == null)
             {
-                MostrarDetalle(null);
+                MostrarDetalle(
+                    null);
+
                 return;
             }
 
@@ -537,24 +607,32 @@ namespace ControlAutobuses.Presentacion.Vistas
                         .ObtenerPorId(
                             seleccionada.IdAsignacion);
 
-                MostrarDetalle(detalle);
+                MostrarDetalle(
+                    detalle);
             }
             catch (ExcepcionNegocio ex)
             {
-                MostrarError(ex.Message);
-                MostrarDetalle(null);
+                MostrarError(
+                    ex.Message);
+
+                MostrarDetalle(
+                    null);
             }
             catch (UnauthorizedAccessException ex)
             {
-                MostrarError(ex.Message);
-                MostrarDetalle(null);
+                MostrarError(
+                    ex.Message);
+
+                MostrarDetalle(
+                    null);
             }
             catch (Exception)
             {
                 MostrarError(
                     "No se pudo cargar el detalle de la asignación.");
 
-                MostrarDetalle(null);
+                MostrarDetalle(
+                    null);
             }
         }
 
@@ -693,6 +771,10 @@ namespace ControlAutobuses.Presentacion.Vistas
                 _autorizacion.TienePermiso(
                     Permiso.CrearAsignacion);
 
+            btnHistorial.Visible =
+                _autorizacion.TienePermiso(
+                    Permiso.VerHistorialAsignacion);
+
             btnFinalizar.Visible =
                 _autorizacion.TienePermiso(
                     Permiso.FinalizarAsignacion);
@@ -701,7 +783,8 @@ namespace ControlAutobuses.Presentacion.Vistas
                 _autorizacion.TienePermiso(
                     Permiso.CancelarAsignacion);
 
-            ActualizarAcciones(null);
+            ActualizarAcciones(
+                null);
         }
 
         private void ConfigurarEstilos()
@@ -711,6 +794,9 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             ConfigurarBotonSecundario(
                 btnActualizar);
+
+            ConfigurarBotonSecundario(
+                btnHistorial);
 
             ConfigurarBotonSecundario(
                 btnFinalizar);
@@ -729,7 +815,8 @@ namespace ControlAutobuses.Presentacion.Vistas
             pnlEstadoVacio.BackColor =
                 Color.White;
 
-            lblError.Visible = false;
+            lblError.Visible =
+                false;
         }
 
         private void ConfigurarEtiquetasDetalle()
@@ -809,7 +896,8 @@ namespace ControlAutobuses.Presentacion.Vistas
         private static void ConfigurarBotonPrincipal(
             KryptonButton boton)
         {
-            boton.Cursor = Cursors.Hand;
+            boton.Cursor =
+                Cursors.Hand;
 
             boton.StateCommon.Back.Color1 =
                 Color.FromArgb(
@@ -823,8 +911,11 @@ namespace ControlAutobuses.Presentacion.Vistas
                     163,
                     17);
 
-            boton.StateCommon.Border.Rounding = 8F;
-            boton.StateCommon.Border.Width = 0;
+            boton.StateCommon.Border.Rounding =
+                8F;
+
+            boton.StateCommon.Border.Width =
+                0;
 
             boton.StateCommon.Content
                 .ShortText.Color1 =
@@ -856,7 +947,8 @@ namespace ControlAutobuses.Presentacion.Vistas
         private static void ConfigurarBotonSecundario(
             KryptonButton boton)
         {
-            boton.Cursor = Cursors.Hand;
+            boton.Cursor =
+                Cursors.Hand;
 
             boton.StateCommon.Back.Color1 =
                 Color.White;
@@ -870,8 +962,11 @@ namespace ControlAutobuses.Presentacion.Vistas
                     208,
                     217);
 
-            boton.StateCommon.Border.Rounding = 8F;
-            boton.StateCommon.Border.Width = 1;
+            boton.StateCommon.Border.Rounding =
+                8F;
+
+            boton.StateCommon.Border.Width =
+                1;
 
             boton.StateCommon.Content
                 .ShortText.Color1 =
@@ -903,7 +998,8 @@ namespace ControlAutobuses.Presentacion.Vistas
         private static void ConfigurarBotonPeligro(
             KryptonButton boton)
         {
-            boton.Cursor = Cursors.Hand;
+            boton.Cursor =
+                Cursors.Hand;
 
             boton.StateCommon.Back.Color1 =
                 Color.White;
@@ -917,8 +1013,11 @@ namespace ControlAutobuses.Presentacion.Vistas
                     40,
                     40);
 
-            boton.StateCommon.Border.Rounding = 8F;
-            boton.StateCommon.Border.Width = 1;
+            boton.StateCommon.Border.Rounding =
+                8F;
+
+            boton.StateCommon.Border.Width =
+                1;
 
             boton.StateCommon.Content
                 .ShortText.Color1 =
@@ -949,11 +1048,17 @@ namespace ControlAutobuses.Presentacion.Vistas
 
         private void ConfigurarTabla()
         {
-            dgvAsignaciones.AllowUserToAddRows = false;
-            dgvAsignaciones.AllowUserToDeleteRows = false;
-            dgvAsignaciones.AllowUserToResizeRows = false;
+            dgvAsignaciones.AllowUserToAddRows =
+                false;
 
-            dgvAsignaciones.AutoGenerateColumns = false;
+            dgvAsignaciones.AllowUserToDeleteRows =
+                false;
+
+            dgvAsignaciones.AllowUserToResizeRows =
+                false;
+
+            dgvAsignaciones.AutoGenerateColumns =
+                false;
 
             dgvAsignaciones.BackgroundColor =
                 Color.White;
@@ -979,10 +1084,17 @@ namespace ControlAutobuses.Presentacion.Vistas
                     229,
                     229);
 
-            dgvAsignaciones.MultiSelect = false;
-            dgvAsignaciones.ReadOnly = true;
-            dgvAsignaciones.RowHeadersVisible = false;
-            dgvAsignaciones.RowTemplate.Height = 46;
+            dgvAsignaciones.MultiSelect =
+                false;
+
+            dgvAsignaciones.ReadOnly =
+                true;
+
+            dgvAsignaciones.RowHeadersVisible =
+                false;
+
+            dgvAsignaciones.RowTemplate.Height =
+                46;
 
             dgvAsignaciones.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;
@@ -1101,9 +1213,15 @@ namespace ControlAutobuses.Presentacion.Vistas
         {
             return new DataGridViewTextBoxColumn
             {
-                Name = nombre,
-                HeaderText = encabezado,
-                Width = ancho,
+                Name =
+                    nombre,
+
+                HeaderText =
+                    encabezado,
+
+                Width =
+                    ancho,
+
                 SortMode =
                     DataGridViewColumnSortMode.NotSortable
             };
@@ -1186,8 +1304,11 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             if (Width >= 900)
             {
-                tlpPrincipal.ColumnCount = 2;
-                tlpPrincipal.RowCount = 1;
+                tlpPrincipal.ColumnCount =
+                    2;
+
+                tlpPrincipal.RowCount =
+                    1;
 
                 tlpPrincipal.ColumnStyles.Add(
                     new ColumnStyle(
@@ -1230,8 +1351,11 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
             else
             {
-                tlpPrincipal.ColumnCount = 1;
-                tlpPrincipal.RowCount = 2;
+                tlpPrincipal.ColumnCount =
+                    1;
+
+                tlpPrincipal.RowCount =
+                    2;
 
                 tlpPrincipal.ColumnStyles.Add(
                     new ColumnStyle(
@@ -1316,13 +1440,17 @@ namespace ControlAutobuses.Presentacion.Vistas
         private void MostrarError(
             string mensaje)
         {
-            lblError.Text = mensaje;
-            lblError.Visible = true;
+            lblError.Text =
+                mensaje;
+
+            lblError.Visible =
+                true;
         }
 
         private void OcultarError()
         {
-            lblError.Visible = false;
+            lblError.Visible =
+                false;
         }
     }
 }

@@ -50,6 +50,45 @@ namespace ControlAutobuses.Presentacion
                     dashboardServicio,
                     autorizacionUsuario);
 
+            // Choferes
+            ChoferRepositorio choferRepositorio =
+                new ChoferRepositorio();
+
+            ChoferServicio choferServicio =
+                new ChoferServicio(
+                    choferRepositorio);
+
+            ChoferControlador choferControlador =
+                new ChoferControlador(
+                    choferServicio,
+                    autorizacionUsuario);
+
+            // Autobuses
+            AutobusRepositorio autobusRepositorio =
+                new AutobusRepositorio();
+
+            AutobusServicio autobusServicio =
+                new AutobusServicio(
+                    autobusRepositorio);
+
+            AutobusControlador autobusControlador =
+                new AutobusControlador(
+                    autobusServicio,
+                    autorizacionUsuario);
+
+            // Rutas
+            RutaRepositorio rutaRepositorio =
+                new RutaRepositorio();
+
+            RutaServicio rutaServicio =
+                new RutaServicio(
+                    rutaRepositorio);
+
+            RutaControlador rutaControlador =
+                new RutaControlador(
+                    rutaServicio,
+                    autorizacionUsuario);
+
             // Asignaciones
             AsignacionRepositorio asignacionRepositorio =
                 new AsignacionRepositorio();
@@ -83,7 +122,8 @@ namespace ControlAutobuses.Presentacion
             while (true)
             {
                 using (frmLogin login =
-                    new frmLogin(usuarioControlador))
+                    new frmLogin(
+                        usuarioControlador))
                 {
                     if (login.ShowDialog() !=
                         DialogResult.OK)
@@ -98,12 +138,16 @@ namespace ControlAutobuses.Presentacion
                         usuarioControlador,
                         autorizacionUsuario,
                         dashboardControlador,
-                        asignacionControlador))
+                        asignacionControlador,
+                        choferControlador,
+                        autobusControlador,
+                        rutaControlador))
                 {
                     DialogResult resultado =
                         principal.ShowDialog();
 
-                    if (resultado != DialogResult.Retry)
+                    if (resultado !=
+                        DialogResult.Retry)
                     {
                         break;
                     }

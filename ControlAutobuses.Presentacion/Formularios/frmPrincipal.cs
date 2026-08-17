@@ -15,8 +15,12 @@ namespace ControlAutobuses.Presentacion.Formularios
         private readonly SesionUsuario _sesionUsuario;
         private readonly UsuarioControlador _usuarioControlador;
         private readonly AutorizacionUsuario _autorizacion;
+
         private readonly DashboardControlador _dashboardControlador;
         private readonly AsignacionControlador _asignacionControlador;
+        private readonly ChoferControlador _choferControlador;
+        private readonly AutobusControlador _autobusControlador;
+        private readonly RutaControlador _rutaControlador;
 
         private ucDashboard _vistaDashboard;
         private ucAsignaciones _vistaAsignaciones;
@@ -34,7 +38,10 @@ namespace ControlAutobuses.Presentacion.Formularios
             UsuarioControlador usuarioControlador,
             AutorizacionUsuario autorizacion,
             DashboardControlador dashboardControlador,
-            AsignacionControlador asignacionControlador)
+            AsignacionControlador asignacionControlador,
+            ChoferControlador choferControlador,
+            AutobusControlador autobusControlador,
+            RutaControlador rutaControlador)
             : this()
         {
             _sesionUsuario = sesionUsuario
@@ -56,6 +63,18 @@ namespace ControlAutobuses.Presentacion.Formularios
             _asignacionControlador = asignacionControlador
                 ?? throw new ArgumentNullException(
                     nameof(asignacionControlador));
+
+            _choferControlador = choferControlador
+                ?? throw new ArgumentNullException(
+                    nameof(choferControlador));
+
+            _autobusControlador = autobusControlador
+                ?? throw new ArgumentNullException(
+                    nameof(autobusControlador));
+
+            _rutaControlador = rutaControlador
+                ?? throw new ArgumentNullException(
+                    nameof(rutaControlador));
 
             InicializarSesion();
         }
@@ -83,7 +102,6 @@ namespace ControlAutobuses.Presentacion.Formularios
                 _sesionUsuario.UsuarioActual.NombreRol;
 
             ConfigurarNavegacion();
-
             MostrarDashboard();
         }
 
@@ -383,7 +401,10 @@ namespace ControlAutobuses.Presentacion.Formularios
                 _vistaAsignaciones =
                     new ucAsignaciones(
                         _asignacionControlador,
-                        _autorizacion);
+                        _autorizacion,
+                        _choferControlador,
+                        _autobusControlador,
+                        _rutaControlador);
 
                 _vistaAsignaciones.Dock =
                     DockStyle.Fill;
@@ -428,8 +449,7 @@ namespace ControlAutobuses.Presentacion.Formularios
             mensaje.TextAlign =
                 ContentAlignment.MiddleCenter;
 
-            CargarVista(
-                mensaje);
+            CargarVista(mensaje);
         }
 
         private void CargarVista(

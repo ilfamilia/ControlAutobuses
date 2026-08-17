@@ -2,6 +2,7 @@
 using ControlAutobuses.Controladores.Seguridad;
 using ControlAutobuses.Entidades.DTOs;
 using ControlAutobuses.LogicaNegocio.Excepciones;
+using ControlAutobuses.Presentacion.Dialogos;
 using Krypton.Toolkit;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,9 @@ namespace ControlAutobuses.Presentacion.Vistas
     {
         private readonly AsignacionControlador _asignacionControlador;
         private readonly AutorizacionUsuario _autorizacion;
+        private readonly ChoferControlador _choferControlador;
+        private readonly AutobusControlador _autobusControlador;
+        private readonly RutaControlador _rutaControlador;
 
         private List<AsignacionListadoDto> _asignaciones;
         private bool _cargandoTabla;
@@ -28,13 +32,17 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             ConfigurarEstilos();
             ConfigurarTabla();
+            ConfigurarEventos();
             AjustarDistribucion();
             MostrarDetalle(null);
         }
 
         public ucAsignaciones(
             AsignacionControlador asignacionControlador,
-            AutorizacionUsuario autorizacion)
+            AutorizacionUsuario autorizacion,
+            ChoferControlador choferControlador,
+            AutobusControlador autobusControlador,
+            RutaControlador rutaControlador)
             : this()
         {
             _asignacionControlador =
@@ -46,6 +54,21 @@ namespace ControlAutobuses.Presentacion.Vistas
                 autorizacion
                 ?? throw new ArgumentNullException(
                     nameof(autorizacion));
+
+            _choferControlador =
+                choferControlador
+                ?? throw new ArgumentNullException(
+                    nameof(choferControlador));
+
+            _autobusControlador =
+                autobusControlador
+                ?? throw new ArgumentNullException(
+                    nameof(autobusControlador));
+
+            _rutaControlador =
+                rutaControlador
+                ?? throw new ArgumentNullException(
+                    nameof(rutaControlador));
 
             ConfigurarPermisos();
         }
@@ -59,6 +82,12 @@ namespace ControlAutobuses.Presentacion.Vistas
 
                 return asignacion?.IdAsignacion;
             }
+        }
+
+        private void ConfigurarEventos()
+        {
+            btnNuevaAsignacion.Click +=
+                btnNuevaAsignacion_Click;
         }
 
         private void ucAsignaciones_Load(
@@ -85,6 +114,13 @@ namespace ControlAutobuses.Presentacion.Vistas
             EventArgs e)
         {
             CargarAsignaciones();
+        }
+
+        private void btnNuevaAsignacion_Click(
+            object sender,
+            EventArgs e)
+        {
+            AbrirNuevaAsignacion();
         }
 
         private void txtBuscar_TextChanged(
@@ -118,6 +154,24 @@ namespace ControlAutobuses.Presentacion.Vistas
             if (_asignacionControlador != null)
             {
                 CargarAsignaciones();
+            }
+        }
+
+        private void AbrirNuevaAsignacion()
+        {
+            using (dlgNuevaAsignacion dialogo =
+                new dlgNuevaAsignacion(
+                    _asignacionControlador,
+                    _choferControlador,
+                    _autobusControlador,
+                    _rutaControlador))
+            {
+                if (dialogo.ShowDialog(
+                        FindForm()) ==
+                    DialogResult.OK)
+                {
+                    CargarAsignaciones();
+                }
             }
         }
 

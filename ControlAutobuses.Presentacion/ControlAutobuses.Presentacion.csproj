@@ -89,6 +89,12 @@
     <Compile Include="Dialogos\dlgCambioContrasenaObligatorio.Designer.cs">
       <DependentUpon>dlgCambioContrasenaObligatorio.cs</DependentUpon>
     </Compile>
+    <Compile Include="Dialogos\dlgNuevaAsignacion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogos\dlgNuevaAsignacion.Designer.cs">
+      <DependentUpon>dlgNuevaAsignacion.cs</DependentUpon>
+    </Compile>
     <Compile Include="Formularios\frmConfiguracionInicial.cs">
       <SubType>Form</SubType>
     </Compile>

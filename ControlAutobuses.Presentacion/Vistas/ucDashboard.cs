@@ -1,0 +1,762 @@
+﻿using ControlAutobuses.Controladores.Controladores;
+using ControlAutobuses.Entidades.DTOs;
+using ControlAutobuses.LogicaNegocio.Excepciones;
+using Krypton.Toolkit;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace ControlAutobuses.Presentacion.Vistas
+{
+    public partial class ucDashboard : UserControl
+    {
+        private readonly DashboardControlador _dashboardControlador;
+
+        public ucDashboard()
+        {
+            InitializeComponent();
+
+            ConfigurarEstilos();
+            ConfigurarTablas();
+            AjustarDistribucion();
+        }
+
+        public ucDashboard(
+            DashboardControlador dashboardControlador)
+            : this()
+        {
+            _dashboardControlador = dashboardControlador
+                ?? throw new ArgumentNullException(
+                    nameof(dashboardControlador));
+        }
+
+        private void ucDashboard_Load(
+            object sender,
+            EventArgs e)
+        {
+            if (_dashboardControlador == null)
+            {
+                return;
+            }
+
+            CargarDashboard();
+        }
+
+        private void btnActualizar_Click(
+            object sender,
+            EventArgs e)
+        {
+            CargarDashboard();
+        }
+
+        private void ucDashboard_SizeChanged(
+            object sender,
+            EventArgs e)
+        {
+            AjustarDistribucion();
+        }
+
+        public void Recargar()
+        {
+            if (_dashboardControlador != null)
+            {
+                CargarDashboard();
+            }
+        }
+
+        private void CargarDashboard()
+        {
+            OcultarError();
+
+            try
+            {
+                btnActualizar.Enabled = false;
+                Cursor = Cursors.WaitCursor;
+
+                DashboardContadoresDto contadores =
+                    _dashboardControlador.ObtenerContadores();
+
+                List<DashboardAsignacionRecienteDto> asignaciones =
+                    _dashboardControlador
+                        .ListarAsignacionesRecientes(5);
+
+                List<DashboardAutobusNoDisponibleDto> autobuses =
+                    _dashboardControlador
+                        .ListarAutobusesNoDisponibles();
+
+                MostrarContadores(contadores);
+                MostrarAsignaciones(asignaciones);
+                MostrarAutobusesNoDisponibles(autobuses);
+
+                lblUltimaActualizacion.Text =
+                    "Actualizado " +
+                    DateTime.Now.ToString("HH:mm");
+            }
+            catch (ExcepcionNegocio ex)
+            {
+                MostrarError(ex.Message);
+            }
+            catch (Exception)
+            {
+                MostrarError(
+                    "No se pudo cargar la información del dashboard.");
+            }
+            finally
+            {
+                btnActualizar.Enabled = true;
+                Cursor = Cursors.Default;
+            }
+        }
+
+        private void MostrarContadores(
+            DashboardContadoresDto datos)
+        {
+            if (datos == null)
+            {
+                return;
+            }
+
+            lblValorChoferes.Text =
+                FormatearRelacion(
+                    datos.ChoferesDisponibles,
+                    datos.TotalChoferes);
+
+            lblDetalleChoferes.Text =
+                FormatearPorcentaje(
+                    datos.ChoferesDisponibles,
+                    datos.TotalChoferes);
+
+            lblValorAutobuses.Text =
+                FormatearRelacion(
+                    datos.AutobusesDisponibles,
+                    datos.TotalAutobuses);
+
+            lblDetalleAutobuses.Text =
+                FormatearPorcentaje(
+                    datos.AutobusesDisponibles,
+                    datos.TotalAutobuses);
+
+            lblValorRutas.Text =
+                FormatearRelacion(
+                    datos.RutasDisponibles,
+                    datos.TotalRutas);
+
+            lblDetalleRutas.Text =
+                FormatearPorcentaje(
+                    datos.RutasDisponibles,
+                    datos.TotalRutas);
+
+            lblValorAsignaciones.Text =
+                datos.AsignacionesActivas.ToString();
+
+            lblDetalleAsignaciones.Text =
+                datos.AsignacionesActivas == 1
+                    ? "Asignación activa"
+                    : "Asignaciones activas";
+        }
+
+        private void MostrarAsignaciones(
+            List<DashboardAsignacionRecienteDto> asignaciones)
+        {
+            dgvAsignaciones.Rows.Clear();
+
+            if (asignaciones == null ||
+                asignaciones.Count == 0)
+            {
+                dgvAsignaciones.Visible = false;
+                lblAsignacionesVacio.Visible = true;
+                return;
+            }
+
+            foreach (DashboardAsignacionRecienteDto asignacion
+                in asignaciones)
+            {
+                string autobus =
+                    asignacion.PlacaAutobus;
+
+                string ruta =
+                    string.Format(
+                        "{0} · {1}",
+                        asignacion.CodigoRuta,
+                        asignacion.NombreRuta);
+
+                string fechaInicio =
+                    asignacion.FechaHoraInicio
+                        .ToString("dd/MM/yyyy HH:mm");
+
+                string fechaFin =
+                    asignacion.FechaHoraFin.HasValue
+                        ? asignacion.FechaHoraFin.Value
+                            .ToString("dd/MM/yyyy HH:mm")
+                        : "—";
+
+                dgvAsignaciones.Rows.Add(
+                    asignacion.NombreChofer,
+                    autobus,
+                    ruta,
+                    asignacion.Estado,
+                    fechaInicio,
+                    fechaFin);
+            }
+
+            lblAsignacionesVacio.Visible = false;
+            dgvAsignaciones.Visible = true;
+        }
+
+        private void MostrarAutobusesNoDisponibles(
+            List<DashboardAutobusNoDisponibleDto> autobuses)
+        {
+            dgvAutobuses.Rows.Clear();
+
+            if (autobuses == null ||
+                autobuses.Count == 0)
+            {
+                dgvAutobuses.Visible = false;
+                lblAutobusesVacio.Visible = true;
+                return;
+            }
+
+            foreach (DashboardAutobusNoDisponibleDto autobus
+                in autobuses)
+            {
+                string descripcion =
+                    string.Format(
+                        "{0} {1}",
+                        autobus.Marca,
+                        autobus.Modelo);
+
+                dgvAutobuses.Rows.Add(
+                    descripcion,
+                    autobus.Placa,
+                    autobus.Estado,
+                    string.IsNullOrWhiteSpace(
+                        autobus.MotivoNoDisponibilidad)
+                        ? "—"
+                        : autobus.MotivoNoDisponibilidad);
+            }
+
+            lblAutobusesVacio.Visible = false;
+            dgvAutobuses.Visible = true;
+        }
+
+        private void ConfigurarEstilos()
+        {
+            ConfigurarBotonActualizar();
+
+            pnlCardChoferes.BackColor = Color.White;
+            pnlCardAutobuses.BackColor = Color.White;
+            pnlCardRutas.BackColor = Color.White;
+            pnlCardAsignaciones.BackColor = Color.White;
+
+            pnlAsignaciones.BackColor = Color.White;
+            pnlAutobuses.BackColor = Color.White;
+
+            lblError.Visible = false;
+        }
+
+        private void ConfigurarBotonActualizar()
+        {
+            btnActualizar.Cursor = Cursors.Hand;
+
+            btnActualizar.StateCommon.Back.Color1 =
+                Color.White;
+
+            btnActualizar.StateCommon.Back.Color2 =
+                Color.White;
+
+            btnActualizar.StateCommon.Border.Color1 =
+                Color.FromArgb(197, 208, 217);
+
+            btnActualizar.StateCommon.Border.Rounding = 8F;
+            btnActualizar.StateCommon.Border.Width = 1;
+
+            btnActualizar.StateCommon.Content
+                .ShortText.Color1 =
+                Color.FromArgb(20, 33, 61);
+
+            btnActualizar.StateCommon.Content
+                .ShortText.Font =
+                new Font(
+                    "Segoe UI Semibold",
+                    9F,
+                    FontStyle.Bold);
+
+            btnActualizar.StateTracking.Back.Color1 =
+                Color.FromArgb(229, 229, 229);
+
+            btnActualizar.StateTracking.Back.Color2 =
+                Color.FromArgb(229, 229, 229);
+        }
+
+        private void ConfigurarTablas()
+        {
+            ConfigurarTablaBase(dgvAsignaciones);
+            ConfigurarTablaBase(dgvAutobuses);
+
+            dgvAsignaciones.Columns.Clear();
+
+            dgvAsignaciones.Columns.Add(
+                CrearColumna(
+                    "Chofer",
+                    "Chofer",
+                    150));
+
+            dgvAsignaciones.Columns.Add(
+                CrearColumna(
+                    "Autobus",
+                    "Autobús",
+                    100));
+
+            dgvAsignaciones.Columns.Add(
+                CrearColumna(
+                    "Ruta",
+                    "Ruta",
+                    175));
+
+            dgvAsignaciones.Columns.Add(
+                CrearColumna(
+                    "Estado",
+                    "Estado",
+                    95));
+
+            dgvAsignaciones.Columns.Add(
+                CrearColumna(
+                    "Inicio",
+                    "Inicio",
+                    135));
+
+            dgvAsignaciones.Columns.Add(
+                CrearColumna(
+                    "Fin",
+                    "Fin",
+                    135));
+
+            dgvAutobuses.Columns.Clear();
+
+            dgvAutobuses.Columns.Add(
+                CrearColumna(
+                    "Autobus",
+                    "Autobús",
+                    150));
+
+            dgvAutobuses.Columns.Add(
+                CrearColumna(
+                    "Placa",
+                    "Placa",
+                    90));
+
+            dgvAutobuses.Columns.Add(
+                CrearColumna(
+                    "Estado",
+                    "Estado",
+                    125));
+
+            DataGridViewTextBoxColumn motivo =
+                CrearColumna(
+                    "Motivo",
+                    "Motivo",
+                    180);
+
+            motivo.AutoSizeMode =
+                DataGridViewAutoSizeColumnMode.Fill;
+
+            dgvAutobuses.Columns.Add(motivo);
+
+            dgvAsignaciones.CellFormatting +=
+                dgvAsignaciones_CellFormatting;
+
+            dgvAutobuses.CellFormatting +=
+                dgvAutobuses_CellFormatting;
+        }
+
+        private static void ConfigurarTablaBase(
+            DataGridView tabla)
+        {
+            tabla.AllowUserToAddRows = false;
+            tabla.AllowUserToDeleteRows = false;
+            tabla.AllowUserToResizeRows = false;
+
+            tabla.AutoGenerateColumns = false;
+
+            tabla.BackgroundColor = Color.White;
+            tabla.BorderStyle = BorderStyle.None;
+
+            tabla.CellBorderStyle =
+                DataGridViewCellBorderStyle.SingleHorizontal;
+
+            tabla.ColumnHeadersBorderStyle =
+                DataGridViewHeaderBorderStyle.None;
+
+            tabla.ColumnHeadersHeight = 42;
+
+            tabla.EnableHeadersVisualStyles = false;
+
+            tabla.GridColor =
+                Color.FromArgb(229, 229, 229);
+
+            tabla.MultiSelect = false;
+
+            tabla.ReadOnly = true;
+
+            tabla.RowHeadersVisible = false;
+            tabla.RowTemplate.Height = 44;
+
+            tabla.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
+
+            tabla.DefaultCellStyle.BackColor =
+                Color.White;
+
+            tabla.DefaultCellStyle.ForeColor =
+                Color.FromArgb(13, 13, 13);
+
+            tabla.DefaultCellStyle.Font =
+                new Font(
+                    "Segoe UI",
+                    9F);
+
+            tabla.DefaultCellStyle.SelectionBackColor =
+                Color.FromArgb(255, 243, 214);
+
+            tabla.DefaultCellStyle.SelectionForeColor =
+                Color.FromArgb(13, 13, 13);
+
+            tabla.DefaultCellStyle.Padding =
+                new Padding(6, 0, 6, 0);
+
+            tabla.ColumnHeadersDefaultCellStyle.BackColor =
+                Color.FromArgb(242, 242, 242);
+
+            tabla.ColumnHeadersDefaultCellStyle.ForeColor =
+                Color.FromArgb(64, 91, 115);
+
+            tabla.ColumnHeadersDefaultCellStyle.Font =
+                new Font(
+                    "Segoe UI Semibold",
+                    9F,
+                    FontStyle.Bold);
+
+            tabla.ColumnHeadersDefaultCellStyle.Padding =
+                new Padding(6, 0, 6, 0);
+        }
+
+        private static DataGridViewTextBoxColumn CrearColumna(
+            string nombre,
+            string encabezado,
+            int ancho)
+        {
+            return new DataGridViewTextBoxColumn
+            {
+                Name = nombre,
+                HeaderText = encabezado,
+                Width = ancho,
+                SortMode =
+                    DataGridViewColumnSortMode.NotSortable
+            };
+        }
+
+        private void dgvAsignaciones_CellFormatting(
+            object sender,
+            DataGridViewCellFormattingEventArgs e)
+        {
+            if (dgvAsignaciones.Columns[e.ColumnIndex].Name !=
+                "Estado")
+            {
+                return;
+            }
+
+            AplicarEstiloEstado(
+                e.CellStyle,
+                Convert.ToString(e.Value));
+        }
+
+        private void dgvAutobuses_CellFormatting(
+            object sender,
+            DataGridViewCellFormattingEventArgs e)
+        {
+            if (dgvAutobuses.Columns[e.ColumnIndex].Name !=
+                "Estado")
+            {
+                return;
+            }
+
+            AplicarEstiloEstado(
+                e.CellStyle,
+                Convert.ToString(e.Value));
+        }
+
+        private static void AplicarEstiloEstado(
+            DataGridViewCellStyle estilo,
+            string estado)
+        {
+            if (string.Equals(
+                estado,
+                "Activa",
+                StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(
+                    estado,
+                    "Disponible",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                estilo.BackColor =
+                    Color.FromArgb(232, 245, 233);
+
+                estilo.ForeColor =
+                    Color.FromArgb(46, 125, 50);
+            }
+            else if (string.Equals(
+                estado,
+                "Mantenimiento",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                estilo.BackColor =
+                    Color.FromArgb(255, 243, 224);
+
+                estilo.ForeColor =
+                    Color.FromArgb(183, 110, 0);
+            }
+            else
+            {
+                estilo.BackColor =
+                    Color.FromArgb(255, 235, 238);
+
+                estilo.ForeColor =
+                    Color.FromArgb(198, 40, 40);
+            }
+        }
+
+        private void AjustarDistribucion()
+        {
+            if (Width >= 900)
+            {
+                ConfigurarIndicadoresCuatroColumnas();
+                ConfigurarSeccionesDosColumnas();
+            }
+            else
+            {
+                ConfigurarIndicadoresDosColumnas();
+                ConfigurarSeccionesUnaColumna();
+            }
+        }
+
+        private void ConfigurarIndicadoresCuatroColumnas()
+        {
+            tlpIndicadores.SuspendLayout();
+
+            tlpIndicadores.Controls.Clear();
+            tlpIndicadores.ColumnStyles.Clear();
+
+            tlpIndicadores.ColumnCount = 4;
+            tlpIndicadores.RowCount = 1;
+
+            for (int i = 0; i < 4; i++)
+            {
+                tlpIndicadores.ColumnStyles.Add(
+                    new ColumnStyle(
+                        SizeType.Percent,
+                        25F));
+            }
+
+            tlpIndicadores.RowStyles.Clear();
+
+            tlpIndicadores.RowStyles.Add(
+                new RowStyle(
+                    SizeType.Percent,
+                    100F));
+
+            tlpIndicadores.Controls.Add(
+                pnlCardChoferes,
+                0,
+                0);
+
+            tlpIndicadores.Controls.Add(
+                pnlCardAutobuses,
+                1,
+                0);
+
+            tlpIndicadores.Controls.Add(
+                pnlCardRutas,
+                2,
+                0);
+
+            tlpIndicadores.Controls.Add(
+                pnlCardAsignaciones,
+                3,
+                0);
+
+            tlpIndicadores.ResumeLayout();
+        }
+
+        private void ConfigurarIndicadoresDosColumnas()
+        {
+            tlpIndicadores.SuspendLayout();
+
+            tlpIndicadores.Controls.Clear();
+            tlpIndicadores.ColumnStyles.Clear();
+            tlpIndicadores.RowStyles.Clear();
+
+            tlpIndicadores.ColumnCount = 2;
+            tlpIndicadores.RowCount = 2;
+
+            tlpIndicadores.ColumnStyles.Add(
+                new ColumnStyle(
+                    SizeType.Percent,
+                    50F));
+
+            tlpIndicadores.ColumnStyles.Add(
+                new ColumnStyle(
+                    SizeType.Percent,
+                    50F));
+
+            tlpIndicadores.RowStyles.Add(
+                new RowStyle(
+                    SizeType.Percent,
+                    50F));
+
+            tlpIndicadores.RowStyles.Add(
+                new RowStyle(
+                    SizeType.Percent,
+                    50F));
+
+            tlpIndicadores.Controls.Add(
+                pnlCardChoferes,
+                0,
+                0);
+
+            tlpIndicadores.Controls.Add(
+                pnlCardAutobuses,
+                1,
+                0);
+
+            tlpIndicadores.Controls.Add(
+                pnlCardRutas,
+                0,
+                1);
+
+            tlpIndicadores.Controls.Add(
+                pnlCardAsignaciones,
+                1,
+                1);
+
+            tlpIndicadores.ResumeLayout();
+        }
+
+        private void ConfigurarSeccionesDosColumnas()
+        {
+            tlpSecciones.SuspendLayout();
+
+            tlpSecciones.Controls.Clear();
+            tlpSecciones.ColumnStyles.Clear();
+            tlpSecciones.RowStyles.Clear();
+
+            tlpSecciones.ColumnCount = 2;
+            tlpSecciones.RowCount = 1;
+
+            tlpSecciones.ColumnStyles.Add(
+                new ColumnStyle(
+                    SizeType.Percent,
+                    60F));
+
+            tlpSecciones.ColumnStyles.Add(
+                new ColumnStyle(
+                    SizeType.Percent,
+                    40F));
+
+            tlpSecciones.RowStyles.Add(
+                new RowStyle(
+                    SizeType.Percent,
+                    100F));
+
+            tlpSecciones.Controls.Add(
+                pnlAsignaciones,
+                0,
+                0);
+
+            tlpSecciones.Controls.Add(
+                pnlAutobuses,
+                1,
+                0);
+
+            tlpSecciones.ResumeLayout();
+        }
+
+        private void ConfigurarSeccionesUnaColumna()
+        {
+            tlpSecciones.SuspendLayout();
+
+            tlpSecciones.Controls.Clear();
+            tlpSecciones.ColumnStyles.Clear();
+            tlpSecciones.RowStyles.Clear();
+
+            tlpSecciones.ColumnCount = 1;
+            tlpSecciones.RowCount = 2;
+
+            tlpSecciones.ColumnStyles.Add(
+                new ColumnStyle(
+                    SizeType.Percent,
+                    100F));
+
+            tlpSecciones.RowStyles.Add(
+                new RowStyle(
+                    SizeType.Percent,
+                    50F));
+
+            tlpSecciones.RowStyles.Add(
+                new RowStyle(
+                    SizeType.Percent,
+                    50F));
+
+            tlpSecciones.Controls.Add(
+                pnlAsignaciones,
+                0,
+                0);
+
+            tlpSecciones.Controls.Add(
+                pnlAutobuses,
+                0,
+                1);
+
+            tlpSecciones.ResumeLayout();
+        }
+
+        private static string FormatearRelacion(
+            int disponibles,
+            int total)
+        {
+            return string.Format(
+                "{0} / {1}",
+                disponibles,
+                total);
+        }
+
+        private static string FormatearPorcentaje(
+            int disponibles,
+            int total)
+        {
+            if (total <= 0)
+            {
+                return "Sin registros";
+            }
+
+            decimal porcentaje =
+                ((decimal)disponibles / total) * 100M;
+
+            return string.Format(
+                "{0:0}% disponibles",
+                porcentaje);
+        }
+
+        private void MostrarError(string mensaje)
+        {
+            lblError.Text = mensaje;
+            lblError.Visible = true;
+        }
+
+        private void OcultarError()
+        {
+            lblError.Visible = false;
+        }
+    }
+}

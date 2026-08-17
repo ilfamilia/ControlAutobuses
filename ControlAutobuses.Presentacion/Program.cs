@@ -17,17 +17,19 @@ namespace ControlAutobuses.Presentacion
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            UsuarioRepositorio usuarioRepositorio =
-                new UsuarioRepositorio();
-
-            UsuarioServicio usuarioServicio =
-                new UsuarioServicio(usuarioRepositorio);
-
+            // Sesión y autorización
             SesionUsuario sesionUsuario =
                 new SesionUsuario();
 
             AutorizacionUsuario autorizacionUsuario =
                 new AutorizacionUsuario(sesionUsuario);
+
+            // Usuarios
+            UsuarioRepositorio usuarioRepositorio =
+                new UsuarioRepositorio();
+
+            UsuarioServicio usuarioServicio =
+                new UsuarioServicio(usuarioRepositorio);
 
             UsuarioControlador usuarioControlador =
                 new UsuarioControlador(
@@ -35,6 +37,20 @@ namespace ControlAutobuses.Presentacion
                     sesionUsuario,
                     autorizacionUsuario);
 
+            // Dashboard
+            DashboardRepositorio dashboardRepositorio =
+                new DashboardRepositorio();
+
+            DashboardServicio dashboardServicio =
+                new DashboardServicio(
+                    dashboardRepositorio);
+
+            DashboardControlador dashboardControlador =
+                new DashboardControlador(
+                    dashboardServicio,
+                    autorizacionUsuario);
+
+            // Configuración inicial
             if (!usuarioControlador.ExisteAlgunUsuario())
             {
                 using (frmConfiguracionInicial configuracion =
@@ -49,6 +65,7 @@ namespace ControlAutobuses.Presentacion
                 }
             }
 
+            // Ciclo principal
             while (true)
             {
                 using (frmLogin login =
@@ -65,7 +82,8 @@ namespace ControlAutobuses.Presentacion
                     new frmPrincipal(
                         sesionUsuario,
                         usuarioControlador,
-                        autorizacionUsuario))
+                        autorizacionUsuario,
+                        dashboardControlador))
                 {
                     DialogResult resultado =
                         principal.ShowDialog();

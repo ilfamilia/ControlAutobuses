@@ -1,6 +1,7 @@
 ﻿using ControlAutobuses.Controladores.Controladores;
 using ControlAutobuses.Controladores.Seguridad;
 using ControlAutobuses.Controladores.Sesion;
+using ControlAutobuses.Presentacion.Vistas;
 using Krypton.Toolkit;
 using System;
 using System.Drawing;
@@ -14,6 +15,9 @@ namespace ControlAutobuses.Presentacion.Formularios
         private readonly SesionUsuario _sesionUsuario;
         private readonly UsuarioControlador _usuarioControlador;
         private readonly AutorizacionUsuario _autorizacion;
+        private readonly DashboardControlador _dashboardControlador;
+
+        private ucDashboard _vistaDashboard;
 
         private bool _cerrarAplicacion;
 
@@ -26,7 +30,8 @@ namespace ControlAutobuses.Presentacion.Formularios
         public frmPrincipal(
             SesionUsuario sesionUsuario,
             UsuarioControlador usuarioControlador,
-            AutorizacionUsuario autorizacion)
+            AutorizacionUsuario autorizacion,
+            DashboardControlador dashboardControlador)
             : this()
         {
             _sesionUsuario = sesionUsuario
@@ -40,6 +45,10 @@ namespace ControlAutobuses.Presentacion.Formularios
             _autorizacion = autorizacion
                 ?? throw new ArgumentNullException(
                     nameof(autorizacion));
+
+            _dashboardControlador = dashboardControlador
+                ?? throw new ArgumentNullException(
+                    nameof(dashboardControlador));
 
             InicializarSesion();
         }
@@ -67,6 +76,8 @@ namespace ControlAutobuses.Presentacion.Formularios
                 _sesionUsuario.UsuarioActual.NombreRol;
 
             ConfigurarNavegacion();
+
+            MostrarDashboard();
         }
 
         private void ConfigurarNavegacion()
@@ -91,9 +102,15 @@ namespace ControlAutobuses.Presentacion.Formularios
                 _autorizacion.TienePermiso(
                     Permiso.VerRutas);
 
-            btnUsuarios.Visible =
+            bool administrarUsuarios =
                 _autorizacion.TienePermiso(
                     Permiso.AdministrarUsuarios);
+
+            btnUsuarios.Visible =
+                administrarUsuarios;
+
+            lblSeccionAdministracion.Visible =
+                administrarUsuarios;
         }
 
         private void ConfigurarBotonesNavegacion()
@@ -123,7 +140,8 @@ namespace ControlAutobuses.Presentacion.Formularios
                 boton.StateCommon.Border.Width = 0;
 
                 boton.StateCommon.Content
-                    .ShortText.Color1 = Color.White;
+                    .ShortText.Color1 =
+                    Color.White;
 
                 boton.StateCommon.Content
                     .ShortText.Font =
@@ -271,59 +289,136 @@ namespace ControlAutobuses.Presentacion.Formularios
             object sender,
             EventArgs e)
         {
-            SeleccionarModulo(
-                btnDashboard,
-                "Dashboard");
+            MostrarDashboard();
         }
 
         private void btnAsignaciones_Click(
             object sender,
             EventArgs e)
         {
-            SeleccionarModulo(
+            MostrarModuloPendiente(
                 btnAsignaciones,
-                "Asignaciones");
+                "Asignaciones",
+                "Gestión de asignaciones de choferes, autobuses y rutas.");
         }
 
         private void btnChoferes_Click(
             object sender,
             EventArgs e)
         {
-            SeleccionarModulo(
+            MostrarModuloPendiente(
                 btnChoferes,
-                "Choferes");
+                "Choferes",
+                "Consulta y administración de los choferes registrados.");
         }
 
         private void btnAutobuses_Click(
             object sender,
             EventArgs e)
         {
-            SeleccionarModulo(
+            MostrarModuloPendiente(
                 btnAutobuses,
-                "Autobuses");
+                "Autobuses",
+                "Consulta y administración de la flota de autobuses.");
         }
 
         private void btnRutas_Click(
             object sender,
             EventArgs e)
         {
-            SeleccionarModulo(
+            MostrarModuloPendiente(
                 btnRutas,
-                "Rutas");
+                "Rutas",
+                "Consulta y administración de las rutas disponibles.");
         }
 
         private void btnUsuarios_Click(
             object sender,
             EventArgs e)
         {
-            SeleccionarModulo(
+            MostrarModuloPendiente(
                 btnUsuarios,
-                "Usuarios");
+                "Usuarios",
+                "Administración de usuarios y accesos al sistema.");
+        }
+
+        private void MostrarDashboard()
+        {
+            SeleccionarModulo(
+                btnDashboard,
+                "Dashboard",
+                "Resumen general de la operación.");
+
+            if (_vistaDashboard == null ||
+                _vistaDashboard.IsDisposed)
+            {
+                _vistaDashboard =
+                    new ucDashboard(
+                        _dashboardControlador);
+
+                _vistaDashboard.Dock =
+                    DockStyle.Fill;
+            }
+
+            CargarVista(_vistaDashboard);
+
+            _vistaDashboard.Recargar();
+        }
+
+        private void MostrarModuloPendiente(
+            KryptonButton boton,
+            string titulo,
+            string descripcion)
+        {
+            SeleccionarModulo(
+                boton,
+                titulo,
+                descripcion);
+
+            Label mensaje =
+                new Label();
+
+            mensaje.Dock =
+                DockStyle.Fill;
+
+            mensaje.Font =
+                new Font(
+                    "Segoe UI",
+                    11F);
+
+            mensaje.ForeColor =
+                Color.FromArgb(123, 146, 166);
+
+            mensaje.Text =
+                "El contenido de este módulo se implementará en el siguiente bloque.";
+
+            mensaje.TextAlign =
+                ContentAlignment.MiddleCenter;
+
+            CargarVista(mensaje);
+        }
+
+        private void CargarVista(
+            Control vista)
+        {
+            pnlContenido.SuspendLayout();
+
+            pnlContenido.Controls.Clear();
+
+            vista.Dock =
+                DockStyle.Fill;
+
+            pnlContenido.Controls.Add(vista);
+
+            pnlContenido.ResumeLayout();
+
+            vista.BringToFront();
         }
 
         private void SeleccionarModulo(
             KryptonButton botonSeleccionado,
-            string titulo)
+            string titulo,
+            string descripcion)
         {
             RestablecerBotonesNavegacion();
 
@@ -337,7 +432,11 @@ namespace ControlAutobuses.Presentacion.Formularios
                 .ShortText.Color1 =
                 Color.FromArgb(13, 13, 13);
 
-            lblTituloVista.Text = titulo;
+            lblTituloVista.Text =
+                titulo;
+
+            lblDescripcionVista.Text =
+                descripcion;
         }
 
         private void RestablecerBotonesNavegacion()

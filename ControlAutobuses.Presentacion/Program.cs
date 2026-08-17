@@ -5,6 +5,7 @@ using ControlAutobuses.Controladores.Sesion;
 using ControlAutobuses.LogicaNegocio.Servicios;
 using ControlAutobuses.Presentacion.Formularios;
 using System;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace ControlAutobuses.Presentacion
@@ -17,6 +18,27 @@ namespace ControlAutobuses.Presentacion
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
+            Application.SetUnhandledExceptionMode(
+                UnhandledExceptionMode.CatchException);
+
+            Application.ThreadException +=
+                Application_ThreadException;
+
+            AppDomain.CurrentDomain.UnhandledException +=
+                CurrentDomain_UnhandledException;
+
+            try
+            {
+                EjecutarAplicacion();
+            }
+            catch (Exception ex)
+            {
+                MostrarErrorTecnico(ex);
+            }
+        }
+
+        private static void EjecutarAplicacion()
+        {
             // Sesión y autorización
             SesionUsuario sesionUsuario =
                 new SesionUsuario();
@@ -185,6 +207,37 @@ namespace ControlAutobuses.Presentacion
                     }
                 }
             }
+        }
+
+        private static void Application_ThreadException(
+            object sender,
+            ThreadExceptionEventArgs e)
+        {
+            MostrarErrorTecnico(
+                e.Exception);
+
+            Application.Exit();
+        }
+
+        private static void CurrentDomain_UnhandledException(
+            object sender,
+            UnhandledExceptionEventArgs e)
+        {
+            MostrarErrorTecnico(
+                e.ExceptionObject as Exception);
+        }
+
+        private static void MostrarErrorTecnico(
+            Exception excepcion)
+        {
+            MessageBox.Show(
+                "Ocurrió un error inesperado y no fue posible completar la operación."
+                + Environment.NewLine
+                + Environment.NewLine
+                + "La aplicación se cerrará para evitar un estado inconsistente.",
+                "Error inesperado",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
         }
     }
 }

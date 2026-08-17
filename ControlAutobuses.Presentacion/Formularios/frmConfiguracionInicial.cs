@@ -92,5 +92,25 @@ namespace ControlAutobuses.Presentacion.Formularios
             DialogResult = DialogResult.OK;
             Close();
         }
+
+        protected override void OnFormClosing(
+            FormClosingEventArgs e)
+        {
+            if (_credencialTemporal != null &&
+                DialogResult != DialogResult.OK)
+            {
+                MessageBox.Show(
+                    this,
+                    "Debes guardar la contraseña temporal y finalizar la configuración antes de cerrar esta ventana.",
+                    "Configuración inicial pendiente",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                e.Cancel = true;
+                return;
+            }
+
+            base.OnFormClosing(e);
+        }
     }
 }

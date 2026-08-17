@@ -89,6 +89,18 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formularios\frmConfiguracionInicial.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\frmConfiguracionInicial.Designer.cs">
+      <DependentUpon>frmConfiguracionInicial.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -131,6 +143,18 @@
       <Project>{ed91884f-2944-47e0-9f74-0b424e32f901}</Project>
       <Name>ControlAutobuses.LogicaNegocio</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Dialogos\" />
+    <Folder Include="Estilos\" />
+    <Folder Include="Recursos\Iconos\Acciones\" />
+    <Folder Include="Recursos\Iconos\Estados\" />
+    <Folder Include="Recursos\Iconos\Fuente\" />
+    <Folder Include="Recursos\Iconos\Navegacion\" />
+    <Folder Include="Recursos\Iconos\Ventana\" />
+    <Folder Include="Recursos\Imagenes\" />
+    <Folder Include="Recursos\Logo\" />
+    <Folder Include="Vistas\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

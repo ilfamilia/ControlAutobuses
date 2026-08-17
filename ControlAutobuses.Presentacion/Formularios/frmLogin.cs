@@ -1,0 +1,92 @@
+﻿using ControlAutobuses.Controladores.Controladores;
+using ControlAutobuses.Entidades.DTOs;
+using ControlAutobuses.LogicaNegocio.Excepciones;
+using Krypton.Toolkit;
+using System;
+using System.Data.SqlClient;
+
+namespace ControlAutobuses.Presentacion.Formularios
+{
+    public partial class frmLogin : KryptonForm
+    {
+        private readonly UsuarioControlador _usuarioControlador;
+
+        public UsuarioAutenticacionDto UsuarioAutenticado
+        {
+            get;
+            private set;
+        }
+
+        public frmLogin()
+        {
+            InitializeComponent();
+        }
+
+        public frmLogin(
+            UsuarioControlador usuarioControlador)
+            : this()
+        {
+            _usuarioControlador = usuarioControlador
+                ?? throw new ArgumentNullException(
+                    nameof(usuarioControlador));
+        }
+
+        private void btnIniciarSesion_Click(
+            object sender,
+            EventArgs e)
+        {
+            OcultarError();
+
+            try
+            {
+                btnIniciarSesion.Enabled = false;
+
+                UsuarioAutenticado =
+                    _usuarioControlador.Autenticar(
+                        txtNombreUsuario.Text,
+                        txtContrasena.Text);
+
+                DialogResult =
+                    System.Windows.Forms.DialogResult.OK;
+
+                Close();
+            }
+            catch (ExcepcionNegocio ex)
+            {
+                MostrarError(ex.Message);
+                btnIniciarSesion.Enabled = true;
+
+                txtContrasena.Clear();
+                txtContrasena.Focus();
+            }
+        }
+
+        private void btnMostrarContrasena_Click(
+            object sender,
+            EventArgs e)
+        {
+            txtContrasena.UseSystemPasswordChar =
+                !txtContrasena.UseSystemPasswordChar;
+
+            btnMostrarContrasena.Values.Text =
+                txtContrasena.UseSystemPasswordChar
+                    ? "Mostrar"
+                    : "Ocultar";
+
+            txtContrasena.Focus();
+            txtContrasena.SelectionStart =
+                txtContrasena.TextLength;
+        }
+
+        private void MostrarError(string mensaje)
+        {
+            lblError.Text = mensaje;
+            lblError.Visible = true;
+        }
+
+        private void OcultarError()
+        {
+            lblError.Visible = false;
+        }
+    }
+}

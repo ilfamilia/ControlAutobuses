@@ -1,9 +1,10 @@
 ﻿using ControlAutobuses.Controladores.Controladores;
 using ControlAutobuses.Entidades.DTOs;
 using ControlAutobuses.LogicaNegocio.Excepciones;
+using ControlAutobuses.Presentacion.Dialogos;
 using Krypton.Toolkit;
 using System;
-using System.Data.SqlClient;
+using System.Windows.Forms;
 
 namespace ControlAutobuses.Presentacion.Formularios
 {
@@ -46,19 +47,56 @@ namespace ControlAutobuses.Presentacion.Formularios
                         txtNombreUsuario.Text,
                         txtContrasena.Text);
 
-                DialogResult =
-                    System.Windows.Forms.DialogResult.OK;
+                if (UsuarioAutenticado.DebeCambiarContrasena)
+                {
+                    bool cambioCompletado =
+                        MostrarCambioContrasenaObligatorio();
 
+                    if (!cambioCompletado)
+                    {
+                        CancelarAutenticacion();
+                        return;
+                    }
+                }
+
+                DialogResult = DialogResult.OK;
                 Close();
             }
             catch (ExcepcionNegocio ex)
             {
                 MostrarError(ex.Message);
+
                 btnIniciarSesion.Enabled = true;
 
                 txtContrasena.Clear();
                 txtContrasena.Focus();
             }
+        }
+
+        private bool MostrarCambioContrasenaObligatorio()
+        {
+            using (dlgCambioContrasenaObligatorio dialogo =
+                new dlgCambioContrasenaObligatorio(
+                    _usuarioControlador))
+            {
+                return dialogo.ShowDialog(this) ==
+                    DialogResult.OK;
+            }
+        }
+
+        private void CancelarAutenticacion()
+        {
+            _usuarioControlador.CerrarSesion();
+
+            UsuarioAutenticado = null;
+
+            btnIniciarSesion.Enabled = true;
+
+            txtContrasena.Clear();
+            txtContrasena.Focus();
+
+            MostrarError(
+                "Debes cambiar tu contraseña para continuar.");
         }
 
         private void btnMostrarContrasena_Click(
@@ -74,6 +112,7 @@ namespace ControlAutobuses.Presentacion.Formularios
                     : "Ocultar";
 
             txtContrasena.Focus();
+
             txtContrasena.SelectionStart =
                 txtContrasena.TextLength;
         }

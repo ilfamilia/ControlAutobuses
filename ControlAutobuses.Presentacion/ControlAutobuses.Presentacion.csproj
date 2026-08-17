@@ -83,6 +83,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Dialogos\dlgCambioContrasenaObligatorio.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogos\dlgCambioContrasenaObligatorio.Designer.cs">
+      <DependentUpon>dlgCambioContrasenaObligatorio.cs</DependentUpon>
+    </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -100,6 +106,12 @@
     </Compile>
     <Compile Include="Formularios\frmLogin.Designer.cs">
       <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\frmPrincipal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\frmPrincipal.Designer.cs">
+      <DependentUpon>frmPrincipal.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -145,7 +157,6 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Dialogos\" />
     <Folder Include="Estilos\" />
     <Folder Include="Recursos\Iconos\Acciones\" />
     <Folder Include="Recursos\Iconos\Estados\" />

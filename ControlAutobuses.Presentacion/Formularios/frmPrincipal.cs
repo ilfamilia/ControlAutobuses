@@ -1,0 +1,394 @@
+﻿using ControlAutobuses.Controladores.Controladores;
+using ControlAutobuses.Controladores.Seguridad;
+using ControlAutobuses.Controladores.Sesion;
+using Krypton.Toolkit;
+using System;
+using System.Drawing;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+
+namespace ControlAutobuses.Presentacion.Formularios
+{
+    public partial class frmPrincipal : KryptonForm
+    {
+        private readonly SesionUsuario _sesionUsuario;
+        private readonly UsuarioControlador _usuarioControlador;
+        private readonly AutorizacionUsuario _autorizacion;
+
+        private bool _cerrarAplicacion;
+
+        public frmPrincipal()
+        {
+            InitializeComponent();
+            ConfigurarBotonesNavegacion();
+        }
+
+        public frmPrincipal(
+            SesionUsuario sesionUsuario,
+            UsuarioControlador usuarioControlador,
+            AutorizacionUsuario autorizacion)
+            : this()
+        {
+            _sesionUsuario = sesionUsuario
+                ?? throw new ArgumentNullException(
+                    nameof(sesionUsuario));
+
+            _usuarioControlador = usuarioControlador
+                ?? throw new ArgumentNullException(
+                    nameof(usuarioControlador));
+
+            _autorizacion = autorizacion
+                ?? throw new ArgumentNullException(
+                    nameof(autorizacion));
+
+            InicializarSesion();
+        }
+
+        public bool CerrarAplicacion
+        {
+            get
+            {
+                return _cerrarAplicacion;
+            }
+        }
+
+        private void InicializarSesion()
+        {
+            if (!_sesionUsuario.HaySesionActiva)
+            {
+                throw new InvalidOperationException(
+                    "No existe una sesión de usuario activa.");
+            }
+
+            lblNombreUsuario.Text =
+                _sesionUsuario.UsuarioActual.NombreCompleto;
+
+            lblRolUsuario.Text =
+                _sesionUsuario.UsuarioActual.NombreRol;
+
+            ConfigurarNavegacion();
+        }
+
+        private void ConfigurarNavegacion()
+        {
+            btnDashboard.Visible =
+                _autorizacion.TienePermiso(
+                    Permiso.VerDashboard);
+
+            btnAsignaciones.Visible =
+                _autorizacion.TienePermiso(
+                    Permiso.VerAsignaciones);
+
+            btnChoferes.Visible =
+                _autorizacion.TienePermiso(
+                    Permiso.VerChoferes);
+
+            btnAutobuses.Visible =
+                _autorizacion.TienePermiso(
+                    Permiso.VerAutobuses);
+
+            btnRutas.Visible =
+                _autorizacion.TienePermiso(
+                    Permiso.VerRutas);
+
+            btnUsuarios.Visible =
+                _autorizacion.TienePermiso(
+                    Permiso.AdministrarUsuarios);
+        }
+
+        private void ConfigurarBotonesNavegacion()
+        {
+            KryptonButton[] botones =
+            {
+                btnDashboard,
+                btnAsignaciones,
+                btnChoferes,
+                btnAutobuses,
+                btnRutas,
+                btnUsuarios,
+                btnCerrarSesion
+            };
+
+            foreach (KryptonButton boton in botones)
+            {
+                boton.Cursor = Cursors.Hand;
+
+                boton.StateCommon.Back.Color1 =
+                    Color.FromArgb(20, 33, 61);
+
+                boton.StateCommon.Back.Color2 =
+                    Color.FromArgb(20, 33, 61);
+
+                boton.StateCommon.Border.Rounding = 8F;
+                boton.StateCommon.Border.Width = 0;
+
+                boton.StateCommon.Content
+                    .ShortText.Color1 = Color.White;
+
+                boton.StateCommon.Content
+                    .ShortText.Font =
+                    new Font(
+                        "Segoe UI Semibold",
+                        9.5F,
+                        FontStyle.Bold);
+
+                boton.StateCommon.Content
+                    .ShortText.TextH =
+                    PaletteRelativeAlign.Near;
+
+                boton.StateCommon.Content.Padding =
+                    new Padding(12, 0, 0, 0);
+
+                boton.StateTracking.Back.Color1 =
+                    Color.FromArgb(64, 91, 115);
+
+                boton.StateTracking.Back.Color2 =
+                    Color.FromArgb(64, 91, 115);
+            }
+
+            btnCerrarSesion.StateCommon.Content
+                .ShortText.Color1 =
+                Color.FromArgb(197, 208, 217);
+        }
+
+        private void frmPrincipal_Load(
+            object sender,
+            EventArgs e)
+        {
+            ActualizarMaximizedBounds();
+        }
+
+        private void frmPrincipal_LocationChanged(
+            object sender,
+            EventArgs e)
+        {
+            ActualizarMaximizedBounds();
+        }
+
+        private void ActualizarMaximizedBounds()
+        {
+            Screen pantalla =
+                Screen.FromControl(this);
+
+            MaximizedBounds =
+                pantalla.WorkingArea;
+        }
+
+        private void pnlBarraTitulo_MouseDown(
+            object sender,
+            MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left)
+            {
+                return;
+            }
+
+            ReleaseCapture();
+
+            SendMessage(
+                Handle,
+                WM_NCLBUTTONDOWN,
+                HT_CAPTION,
+                0);
+        }
+
+        private void pnlBarraTitulo_MouseDoubleClick(
+            object sender,
+            MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                AlternarMaximizado();
+            }
+        }
+
+        private void btnMinimizar_Click(
+            object sender,
+            EventArgs e)
+        {
+            WindowState =
+                FormWindowState.Minimized;
+        }
+
+        private void btnMaximizar_Click(
+            object sender,
+            EventArgs e)
+        {
+            AlternarMaximizado();
+        }
+
+        private void AlternarMaximizado()
+        {
+            if (WindowState ==
+                FormWindowState.Maximized)
+            {
+                WindowState =
+                    FormWindowState.Normal;
+            }
+            else
+            {
+                ActualizarMaximizedBounds();
+
+                WindowState =
+                    FormWindowState.Maximized;
+            }
+
+            ActualizarBotonMaximizar();
+        }
+
+        private void ActualizarBotonMaximizar()
+        {
+            btnMaximizar.Values.Text =
+                WindowState ==
+                FormWindowState.Maximized
+                    ? "❐"
+                    : "□";
+        }
+
+        private void btnCerrar_Click(
+            object sender,
+            EventArgs e)
+        {
+            _cerrarAplicacion = true;
+            Close();
+        }
+
+        private void btnCerrarSesion_Click(
+            object sender,
+            EventArgs e)
+        {
+            _usuarioControlador.CerrarSesion();
+
+            _cerrarAplicacion = false;
+
+            DialogResult =
+                DialogResult.Retry;
+
+            Close();
+        }
+
+        private void btnDashboard_Click(
+            object sender,
+            EventArgs e)
+        {
+            SeleccionarModulo(
+                btnDashboard,
+                "Dashboard");
+        }
+
+        private void btnAsignaciones_Click(
+            object sender,
+            EventArgs e)
+        {
+            SeleccionarModulo(
+                btnAsignaciones,
+                "Asignaciones");
+        }
+
+        private void btnChoferes_Click(
+            object sender,
+            EventArgs e)
+        {
+            SeleccionarModulo(
+                btnChoferes,
+                "Choferes");
+        }
+
+        private void btnAutobuses_Click(
+            object sender,
+            EventArgs e)
+        {
+            SeleccionarModulo(
+                btnAutobuses,
+                "Autobuses");
+        }
+
+        private void btnRutas_Click(
+            object sender,
+            EventArgs e)
+        {
+            SeleccionarModulo(
+                btnRutas,
+                "Rutas");
+        }
+
+        private void btnUsuarios_Click(
+            object sender,
+            EventArgs e)
+        {
+            SeleccionarModulo(
+                btnUsuarios,
+                "Usuarios");
+        }
+
+        private void SeleccionarModulo(
+            KryptonButton botonSeleccionado,
+            string titulo)
+        {
+            RestablecerBotonesNavegacion();
+
+            botonSeleccionado.StateCommon.Back.Color1 =
+                Color.FromArgb(252, 163, 17);
+
+            botonSeleccionado.StateCommon.Back.Color2 =
+                Color.FromArgb(252, 163, 17);
+
+            botonSeleccionado.StateCommon.Content
+                .ShortText.Color1 =
+                Color.FromArgb(13, 13, 13);
+
+            lblTituloVista.Text = titulo;
+        }
+
+        private void RestablecerBotonesNavegacion()
+        {
+            KryptonButton[] botones =
+            {
+                btnDashboard,
+                btnAsignaciones,
+                btnChoferes,
+                btnAutobuses,
+                btnRutas,
+                btnUsuarios
+            };
+
+            foreach (KryptonButton boton in botones)
+            {
+                boton.StateCommon.Back.Color1 =
+                    Color.FromArgb(20, 33, 61);
+
+                boton.StateCommon.Back.Color2 =
+                    Color.FromArgb(20, 33, 61);
+
+                boton.StateCommon.Content
+                    .ShortText.Color1 =
+                    Color.White;
+            }
+        }
+
+        protected override void OnFormClosing(
+            FormClosingEventArgs e)
+        {
+            if (!_cerrarAplicacion &&
+                DialogResult != DialogResult.Retry)
+            {
+                _cerrarAplicacion = true;
+            }
+
+            base.OnFormClosing(e);
+        }
+
+        private const int WM_NCLBUTTONDOWN = 0x00A1;
+        private const int HT_CAPTION = 0x0002;
+
+        [DllImport("user32.dll")]
+        private static extern bool ReleaseCapture();
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(
+            IntPtr hWnd,
+            int msg,
+            int wParam,
+            int lParam);
+    }
+}

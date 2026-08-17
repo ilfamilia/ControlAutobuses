@@ -1,6 +1,7 @@
 ﻿using ControlAutobuses.Controladores.Controladores;
 using ControlAutobuses.Controladores.Seguridad;
 using ControlAutobuses.Controladores.Sesion;
+using ControlAutobuses.Presentacion.Dialogos;
 using ControlAutobuses.Presentacion.Vistas;
 using Krypton.Toolkit;
 using System;
@@ -176,6 +177,7 @@ namespace ControlAutobuses.Presentacion.Formularios
                 btnAutobuses,
                 btnRutas,
                 btnUsuarios,
+                btnCambiarContrasena,
                 btnCerrarSesion
             };
 
@@ -347,6 +349,29 @@ namespace ControlAutobuses.Presentacion.Formularios
         {
             _cerrarAplicacion = true;
             Close();
+        }
+
+        private void btnCambiarContrasena_Click(
+            object sender,
+            EventArgs e)
+        {
+            using (dlgCambiarContrasena dialogo =
+                new dlgCambiarContrasena(
+                    _usuarioControlador))
+            {
+                if (dialogo.ShowDialog(this) !=
+                    DialogResult.OK)
+                {
+                    return;
+                }
+            }
+
+            MessageBox.Show(
+                this,
+                "La contraseña se cambió correctamente.",
+                "Contraseña actualizada",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
         }
 
         private void btnCerrarSesion_Click(

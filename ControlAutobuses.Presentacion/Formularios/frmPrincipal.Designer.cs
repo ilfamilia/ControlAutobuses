@@ -70,6 +70,9 @@
             this.btnUsuarios =
                 new Krypton.Toolkit.KryptonButton();
 
+            this.btnCambiarContrasena =
+                new Krypton.Toolkit.KryptonButton();
+
             this.btnCerrarSesion =
                 new Krypton.Toolkit.KryptonButton();
 
@@ -443,6 +446,9 @@
                 this.btnUsuarios);
 
             this.pnlSidebar.Controls.Add(
+                this.btnCambiarContrasena);
+
+            this.pnlSidebar.Controls.Add(
                 this.btnCerrarSesion);
 
             this.pnlSidebar.Dock =
@@ -657,6 +663,27 @@
             this.btnUsuarios.Click +=
                 new System.EventHandler(
                     this.btnUsuarios_Click);
+
+            // btnCambiarContrasena
+            this.btnCambiarContrasena.Anchor =
+                System.Windows.Forms.AnchorStyles.Left |
+                System.Windows.Forms.AnchorStyles.Bottom;
+
+            this.btnCambiarContrasena.Location =
+                new System.Drawing.Point(16, 562);
+
+            this.btnCambiarContrasena.Name =
+                "btnCambiarContrasena";
+
+            this.btnCambiarContrasena.Size =
+                new System.Drawing.Size(208, 42);
+
+            this.btnCambiarContrasena.Values.Text =
+                "Cambiar contraseña";
+
+            this.btnCambiarContrasena.Click +=
+                new System.EventHandler(
+                    this.btnCambiarContrasena_Click);
 
             // btnCerrarSesion
             this.btnCerrarSesion.Anchor =
@@ -913,6 +940,7 @@
         private Krypton.Toolkit.KryptonButton btnAutobuses;
         private Krypton.Toolkit.KryptonButton btnRutas;
         private Krypton.Toolkit.KryptonButton btnUsuarios;
+        private Krypton.Toolkit.KryptonButton btnCambiarContrasena;
         private Krypton.Toolkit.KryptonButton btnCerrarSesion;
 
         private System.Windows.Forms.Panel pnlPrincipal;

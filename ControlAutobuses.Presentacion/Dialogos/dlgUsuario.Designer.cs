@@ -1,0 +1,268 @@
+﻿namespace ControlAutobuses.Presentacion.Dialogos
+{
+    partial class dlgUsuario
+    {
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(
+            bool disposing)
+        {
+            if (disposing &&
+                components != null)
+            {
+                components.Dispose();
+            }
+
+            base.Dispose(disposing);
+        }
+
+        private void InitializeComponent()
+        {
+            this.pnlEncabezado = new System.Windows.Forms.Panel();
+            this.lblDescripcionTitulo = new System.Windows.Forms.Label();
+            this.lblTitulo = new System.Windows.Forms.Label();
+            this.pnlContenido = new System.Windows.Forms.Panel();
+            this.lblAvisoCuentaActual = new System.Windows.Forms.Label();
+            this.cmbRol = new System.Windows.Forms.ComboBox();
+            this.lblRol = new System.Windows.Forms.Label();
+            this.txtNombreUsuario = new System.Windows.Forms.TextBox();
+            this.lblNombreUsuario = new System.Windows.Forms.Label();
+            this.txtNombreCompleto = new System.Windows.Forms.TextBox();
+            this.lblNombreCompleto = new System.Windows.Forms.Label();
+            this.lblNotaContrasena = new System.Windows.Forms.Label();
+            this.lblError = new System.Windows.Forms.Label();
+            this.pnlAcciones = new System.Windows.Forms.Panel();
+            this.btnCancelar = new Krypton.Toolkit.KryptonButton();
+            this.btnGuardar = new Krypton.Toolkit.KryptonButton();
+            this.pnlEncabezado.SuspendLayout();
+            this.pnlContenido.SuspendLayout();
+            this.pnlAcciones.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // pnlEncabezado
+            // 
+            this.pnlEncabezado.BackColor = System.Drawing.Color.FromArgb(20, 33, 61);
+            this.pnlEncabezado.Controls.Add(this.lblDescripcionTitulo);
+            this.pnlEncabezado.Controls.Add(this.lblTitulo);
+            this.pnlEncabezado.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlEncabezado.Location = new System.Drawing.Point(0, 0);
+            this.pnlEncabezado.Name = "pnlEncabezado";
+            this.pnlEncabezado.Padding = new System.Windows.Forms.Padding(28, 20, 28, 18);
+            this.pnlEncabezado.Size = new System.Drawing.Size(600, 98);
+            this.pnlEncabezado.TabIndex = 0;
+            // 
+            // lblDescripcionTitulo
+            // 
+            this.lblDescripcionTitulo.AutoSize = true;
+            this.lblDescripcionTitulo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblDescripcionTitulo.ForeColor = System.Drawing.Color.FromArgb(197, 208, 217);
+            this.lblDescripcionTitulo.Location = new System.Drawing.Point(28, 58);
+            this.lblDescripcionTitulo.Name = "lblDescripcionTitulo";
+            this.lblDescripcionTitulo.Size = new System.Drawing.Size(388, 20);
+            this.lblDescripcionTitulo.TabIndex = 1;
+            this.lblDescripcionTitulo.Text = "Registra una cuenta y genera una contraseña temporal segura.";
+            // 
+            // lblTitulo
+            // 
+            this.lblTitulo.AutoSize = true;
+            this.lblTitulo.Font = new System.Drawing.Font("Segoe UI Semibold", 15F, System.Drawing.FontStyle.Bold);
+            this.lblTitulo.ForeColor = System.Drawing.Color.White;
+            this.lblTitulo.Location = new System.Drawing.Point(26, 17);
+            this.lblTitulo.Name = "lblTitulo";
+            this.lblTitulo.Size = new System.Drawing.Size(171, 35);
+            this.lblTitulo.TabIndex = 0;
+            this.lblTitulo.Text = "Nuevo usuario";
+            // 
+            // pnlContenido
+            // 
+            this.pnlContenido.BackColor = System.Drawing.Color.White;
+            this.pnlContenido.Controls.Add(this.lblAvisoCuentaActual);
+            this.pnlContenido.Controls.Add(this.cmbRol);
+            this.pnlContenido.Controls.Add(this.lblRol);
+            this.pnlContenido.Controls.Add(this.txtNombreUsuario);
+            this.pnlContenido.Controls.Add(this.lblNombreUsuario);
+            this.pnlContenido.Controls.Add(this.txtNombreCompleto);
+            this.pnlContenido.Controls.Add(this.lblNombreCompleto);
+            this.pnlContenido.Controls.Add(this.lblNotaContrasena);
+            this.pnlContenido.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlContenido.Location = new System.Drawing.Point(0, 98);
+            this.pnlContenido.Name = "pnlContenido";
+            this.pnlContenido.Padding = new System.Windows.Forms.Padding(28);
+            this.pnlContenido.Size = new System.Drawing.Size(600, 330);
+            this.pnlContenido.TabIndex = 1;
+            // 
+            // lblAvisoCuentaActual
+            // 
+            this.lblAvisoCuentaActual.BackColor = System.Drawing.Color.FromArgb(255, 243, 214);
+            this.lblAvisoCuentaActual.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblAvisoCuentaActual.ForeColor = System.Drawing.Color.FromArgb(183, 110, 0);
+            this.lblAvisoCuentaActual.Location = new System.Drawing.Point(28, 255);
+            this.lblAvisoCuentaActual.Name = "lblAvisoCuentaActual";
+            this.lblAvisoCuentaActual.Padding = new System.Windows.Forms.Padding(10, 7, 10, 7);
+            this.lblAvisoCuentaActual.Size = new System.Drawing.Size(544, 48);
+            this.lblAvisoCuentaActual.TabIndex = 7;
+            this.lblAvisoCuentaActual.Text = "Esta es tu cuenta. Puedes actualizar tus datos, pero no cambiar tu propio rol.";
+            this.lblAvisoCuentaActual.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblAvisoCuentaActual.Visible = false;
+            // 
+            // cmbRol
+            // 
+            this.cmbRol.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbRol.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.cmbRol.FormattingEnabled = true;
+            this.cmbRol.Location = new System.Drawing.Point(28, 200);
+            this.cmbRol.Name = "cmbRol";
+            this.cmbRol.Size = new System.Drawing.Size(544, 31);
+            this.cmbRol.TabIndex = 6;
+            // 
+            // lblRol
+            // 
+            this.lblRol.AutoSize = true;
+            this.lblRol.Font = new System.Drawing.Font("Segoe UI Semibold", 8.5F, System.Drawing.FontStyle.Bold);
+            this.lblRol.ForeColor = System.Drawing.Color.FromArgb(64, 91, 115);
+            this.lblRol.Location = new System.Drawing.Point(28, 174);
+            this.lblRol.Name = "lblRol";
+            this.lblRol.Size = new System.Drawing.Size(29, 20);
+            this.lblRol.TabIndex = 5;
+            this.lblRol.Text = "Rol";
+            // 
+            // txtNombreUsuario
+            // 
+            this.txtNombreUsuario.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtNombreUsuario.Location = new System.Drawing.Point(28, 127);
+            this.txtNombreUsuario.MaxLength = 50;
+            this.txtNombreUsuario.Name = "txtNombreUsuario";
+            this.txtNombreUsuario.Size = new System.Drawing.Size(544, 30);
+            this.txtNombreUsuario.TabIndex = 4;
+            // 
+            // lblNombreUsuario
+            // 
+            this.lblNombreUsuario.AutoSize = true;
+            this.lblNombreUsuario.Font = new System.Drawing.Font("Segoe UI Semibold", 8.5F, System.Drawing.FontStyle.Bold);
+            this.lblNombreUsuario.ForeColor = System.Drawing.Color.FromArgb(64, 91, 115);
+            this.lblNombreUsuario.Location = new System.Drawing.Point(28, 101);
+            this.lblNombreUsuario.Name = "lblNombreUsuario";
+            this.lblNombreUsuario.Size = new System.Drawing.Size(139, 20);
+            this.lblNombreUsuario.TabIndex = 3;
+            this.lblNombreUsuario.Text = "Nombre de usuario";
+            // 
+            // txtNombreCompleto
+            // 
+            this.txtNombreCompleto.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtNombreCompleto.Location = new System.Drawing.Point(28, 54);
+            this.txtNombreCompleto.MaxLength = 120;
+            this.txtNombreCompleto.Name = "txtNombreCompleto";
+            this.txtNombreCompleto.Size = new System.Drawing.Size(544, 30);
+            this.txtNombreCompleto.TabIndex = 2;
+            // 
+            // lblNombreCompleto
+            // 
+            this.lblNombreCompleto.AutoSize = true;
+            this.lblNombreCompleto.Font = new System.Drawing.Font("Segoe UI Semibold", 8.5F, System.Drawing.FontStyle.Bold);
+            this.lblNombreCompleto.ForeColor = System.Drawing.Color.FromArgb(64, 91, 115);
+            this.lblNombreCompleto.Location = new System.Drawing.Point(28, 28);
+            this.lblNombreCompleto.Name = "lblNombreCompleto";
+            this.lblNombreCompleto.Size = new System.Drawing.Size(130, 20);
+            this.lblNombreCompleto.TabIndex = 1;
+            this.lblNombreCompleto.Text = "Nombre completo";
+            // 
+            // lblNotaContrasena
+            // 
+            this.lblNotaContrasena.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblNotaContrasena.ForeColor = System.Drawing.Color.FromArgb(123, 146, 166);
+            this.lblNotaContrasena.Location = new System.Drawing.Point(28, 255);
+            this.lblNotaContrasena.Name = "lblNotaContrasena";
+            this.lblNotaContrasena.Size = new System.Drawing.Size(544, 48);
+            this.lblNotaContrasena.TabIndex = 0;
+            this.lblNotaContrasena.Text = "La contraseña no se define aquí. Al registrar un usuario, el sistema generará una contraseña temporal que deberá cambiar en su primer acceso.";
+            // 
+            // lblError
+            // 
+            this.lblError.BackColor = System.Drawing.Color.FromArgb(255, 235, 238);
+            this.lblError.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblError.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblError.ForeColor = System.Drawing.Color.FromArgb(198, 40, 40);
+            this.lblError.Location = new System.Drawing.Point(0, 428);
+            this.lblError.Name = "lblError";
+            this.lblError.Padding = new System.Windows.Forms.Padding(28, 9, 28, 9);
+            this.lblError.Size = new System.Drawing.Size(600, 46);
+            this.lblError.TabIndex = 2;
+            this.lblError.Text = "Error";
+            this.lblError.Visible = false;
+            // 
+            // pnlAcciones
+            // 
+            this.pnlAcciones.BackColor = System.Drawing.Color.White;
+            this.pnlAcciones.Controls.Add(this.btnCancelar);
+            this.pnlAcciones.Controls.Add(this.btnGuardar);
+            this.pnlAcciones.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlAcciones.Location = new System.Drawing.Point(0, 474);
+            this.pnlAcciones.Name = "pnlAcciones";
+            this.pnlAcciones.Padding = new System.Windows.Forms.Padding(28, 18, 28, 24);
+            this.pnlAcciones.Size = new System.Drawing.Size(600, 84);
+            this.pnlAcciones.TabIndex = 3;
+            // 
+            // btnCancelar
+            // 
+            this.btnCancelar.Location = new System.Drawing.Point(336, 18);
+            this.btnCancelar.Name = "btnCancelar";
+            this.btnCancelar.Size = new System.Drawing.Size(112, 40);
+            this.btnCancelar.TabIndex = 1;
+            this.btnCancelar.Values.Text = "Cancelar";
+            this.btnCancelar.Click += new System.EventHandler(this.btnCancelar_Click);
+            // 
+            // btnGuardar
+            // 
+            this.btnGuardar.Location = new System.Drawing.Point(460, 18);
+            this.btnGuardar.Name = "btnGuardar";
+            this.btnGuardar.Size = new System.Drawing.Size(112, 40);
+            this.btnGuardar.TabIndex = 0;
+            this.btnGuardar.Values.Text = "Registrar";
+            this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
+            // 
+            // dlgUsuario
+            // 
+            this.AcceptButton = this.btnGuardar;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.BackColor = System.Drawing.Color.White;
+            this.CancelButton = this.btnCancelar;
+            this.ClientSize = new System.Drawing.Size(600, 558);
+            this.Controls.Add(this.pnlAcciones);
+            this.Controls.Add(this.lblError);
+            this.Controls.Add(this.pnlContenido);
+            this.Controls.Add(this.pnlEncabezado);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "dlgUsuario";
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Nuevo usuario";
+            this.Load += new System.EventHandler(this.dlgUsuario_Load);
+            this.pnlEncabezado.ResumeLayout(false);
+            this.pnlEncabezado.PerformLayout();
+            this.pnlContenido.ResumeLayout(false);
+            this.pnlContenido.PerformLayout();
+            this.pnlAcciones.ResumeLayout(false);
+            this.ResumeLayout(false);
+        }
+
+        private System.Windows.Forms.Panel pnlEncabezado;
+        private System.Windows.Forms.Label lblDescripcionTitulo;
+        private System.Windows.Forms.Label lblTitulo;
+        private System.Windows.Forms.Panel pnlContenido;
+        private System.Windows.Forms.Label lblNotaContrasena;
+        private System.Windows.Forms.Label lblNombreCompleto;
+        private System.Windows.Forms.TextBox txtNombreCompleto;
+        private System.Windows.Forms.Label lblNombreUsuario;
+        private System.Windows.Forms.TextBox txtNombreUsuario;
+        private System.Windows.Forms.Label lblRol;
+        private System.Windows.Forms.ComboBox cmbRol;
+        private System.Windows.Forms.Label lblAvisoCuentaActual;
+        private System.Windows.Forms.Label lblError;
+        private System.Windows.Forms.Panel pnlAcciones;
+        private Krypton.Toolkit.KryptonButton btnCancelar;
+        private Krypton.Toolkit.KryptonButton btnGuardar;
+    }
+}

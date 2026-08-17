@@ -14,6 +14,7 @@ namespace ControlAutobuses.Presentacion.Formularios
     {
         private readonly SesionUsuario _sesionUsuario;
         private readonly UsuarioControlador _usuarioControlador;
+        private readonly RolControlador _rolControlador;
         private readonly AutorizacionUsuario _autorizacion;
 
         private readonly DashboardControlador _dashboardControlador;
@@ -30,6 +31,7 @@ namespace ControlAutobuses.Presentacion.Formularios
         private ucChoferes _vistaChoferes;
         private ucAutobuses _vistaAutobuses;
         private ucRutas _vistaRutas;
+        private ucUsuarios _vistaUsuarios;
 
         private bool _cerrarAplicacion;
 
@@ -42,6 +44,7 @@ namespace ControlAutobuses.Presentacion.Formularios
         public frmPrincipal(
             SesionUsuario sesionUsuario,
             UsuarioControlador usuarioControlador,
+            RolControlador rolControlador,
             AutorizacionUsuario autorizacion,
             DashboardControlador dashboardControlador,
             AsignacionControlador asignacionControlador,
@@ -60,6 +63,11 @@ namespace ControlAutobuses.Presentacion.Formularios
                 usuarioControlador
                 ?? throw new ArgumentNullException(
                     nameof(usuarioControlador));
+
+            _rolControlador =
+                rolControlador
+                ?? throw new ArgumentNullException(
+                    nameof(rolControlador));
 
             _autorizacion =
                 autorizacion
@@ -395,10 +403,7 @@ namespace ControlAutobuses.Presentacion.Formularios
             object sender,
             EventArgs e)
         {
-            MostrarModuloPendiente(
-                btnUsuarios,
-                "Usuarios",
-                "Administración de usuarios y accesos al sistema.");
+            MostrarUsuarios();
         }
 
         private void MostrarDashboard()
@@ -527,6 +532,33 @@ namespace ControlAutobuses.Presentacion.Formularios
                 _vistaRutas);
 
             _vistaRutas.Recargar();
+        }
+
+        private void MostrarUsuarios()
+        {
+            SeleccionarModulo(
+                btnUsuarios,
+                "Usuarios",
+                "Administración de usuarios y accesos al sistema.");
+
+            if (_vistaUsuarios == null ||
+                _vistaUsuarios.IsDisposed)
+            {
+                _vistaUsuarios =
+                    new ucUsuarios(
+                        _usuarioControlador,
+                        _rolControlador,
+                        _sesionUsuario,
+                        _autorizacion);
+
+                _vistaUsuarios.Dock =
+                    DockStyle.Fill;
+            }
+
+            CargarVista(
+                _vistaUsuarios);
+
+            _vistaUsuarios.Recargar();
         }
 
         private void MostrarModuloPendiente(

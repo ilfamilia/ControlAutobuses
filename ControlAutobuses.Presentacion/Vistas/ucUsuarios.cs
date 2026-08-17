@@ -1,0 +1,1666 @@
+﻿using ControlAutobuses.Controladores.Controladores;
+using ControlAutobuses.Controladores.Seguridad;
+using ControlAutobuses.Controladores.Sesion;
+using ControlAutobuses.Entidades.DTOs;
+using ControlAutobuses.Entidades.Entidades;
+using ControlAutobuses.LogicaNegocio.Excepciones;
+using ControlAutobuses.Presentacion.Dialogos;
+using Krypton.Toolkit;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace ControlAutobuses.Presentacion.Vistas
+{
+    public partial class ucUsuarios : UserControl
+    {
+        private readonly UsuarioControlador _usuarioControlador;
+        private readonly RolControlador _rolControlador;
+        private readonly SesionUsuario _sesionUsuario;
+        private readonly AutorizacionUsuario _autorizacion;
+
+        private List<UsuarioListadoDto> _usuarios;
+        private List<Rol> _roles;
+        private bool _cargandoTabla;
+        private bool _cargandoFiltros;
+
+        public ucUsuarios()
+        {
+            InitializeComponent();
+
+            _usuarios = new List<UsuarioListadoDto>();
+            _roles = new List<Rol>();
+
+            ConfigurarFiltros();
+            ConfigurarEstilos();
+            ConfigurarTabla();
+            ConfigurarEventos();
+            AjustarDistribucion();
+            MostrarDetalle(null);
+        }
+
+        public ucUsuarios(
+            UsuarioControlador usuarioControlador,
+            RolControlador rolControlador,
+            SesionUsuario sesionUsuario,
+            AutorizacionUsuario autorizacion)
+            : this()
+        {
+            _usuarioControlador =
+                usuarioControlador
+                ?? throw new ArgumentNullException(
+                    nameof(usuarioControlador));
+
+            _rolControlador =
+                rolControlador
+                ?? throw new ArgumentNullException(
+                    nameof(rolControlador));
+
+            _sesionUsuario =
+                sesionUsuario
+                ?? throw new ArgumentNullException(
+                    nameof(sesionUsuario));
+
+            _autorizacion =
+                autorizacion
+                ?? throw new ArgumentNullException(
+                    nameof(autorizacion));
+
+            ConfigurarPermisos();
+        }
+
+        public int? IdUsuarioSeleccionado
+        {
+            get
+            {
+                UsuarioListadoDto usuario =
+                    ObtenerUsuarioSeleccionado();
+
+                return usuario?.IdUsuario;
+            }
+        }
+
+        public void Recargar()
+        {
+            if (_usuarioControlador != null &&
+                _rolControlador != null)
+            {
+                CargarDatos();
+            }
+        }
+
+        private void ucUsuarios_Load(
+            object sender,
+            EventArgs e)
+        {
+            if (_usuarioControlador == null ||
+                _rolControlador == null)
+            {
+                return;
+            }
+
+            CargarDatos();
+        }
+
+        private void ucUsuarios_SizeChanged(
+            object sender,
+            EventArgs e)
+        {
+            AjustarDistribucion();
+        }
+
+        private void txtBuscar_TextChanged(
+            object sender,
+            EventArgs e)
+        {
+            AplicarFiltros();
+        }
+
+        private void cmbRol_SelectedIndexChanged(
+            object sender,
+            EventArgs e)
+        {
+            if (_cargandoFiltros)
+            {
+                return;
+            }
+
+            AplicarFiltros();
+        }
+
+        private void cmbEstado_SelectedIndexChanged(
+            object sender,
+            EventArgs e)
+        {
+            AplicarFiltros();
+        }
+
+        private void btnActualizar_Click(
+            object sender,
+            EventArgs e)
+        {
+            CargarDatos();
+        }
+
+        private void dgvUsuarios_SelectionChanged(
+            object sender,
+            EventArgs e)
+        {
+            if (_cargandoTabla)
+            {
+                return;
+            }
+
+            CargarDetalleSeleccionado();
+        }
+
+        private void btnCambiarEstado_Click(
+            object sender,
+            EventArgs e)
+        {
+            CambiarEstadoSeleccionado();
+        }
+
+        private void btnNuevoUsuario_Click(
+            object sender,
+            EventArgs e)
+        {
+            CrearUsuario();
+        }
+
+        private void btnEditar_Click(
+            object sender,
+            EventArgs e)
+        {
+            EditarUsuarioSeleccionado();
+        }
+
+        private void btnRestablecerContrasena_Click(
+            object sender,
+            EventArgs e)
+        {
+            RestablecerContrasenaSeleccionado();
+        }
+
+        private void ConfigurarEventos()
+        {
+            btnNuevoUsuario.Click +=
+                btnNuevoUsuario_Click;
+
+            btnEditar.Click +=
+                btnEditar_Click;
+
+            btnRestablecerContrasena.Click +=
+                btnRestablecerContrasena_Click;
+        }
+
+        private void ConfigurarFiltros()
+        {
+            _cargandoFiltros = true;
+
+            try
+            {
+                cmbEstado.Items.Clear();
+                cmbEstado.Items.Add("Todos");
+                cmbEstado.Items.Add("Activos");
+                cmbEstado.Items.Add("Inactivos");
+                cmbEstado.SelectedIndex = 0;
+
+                cmbRol.Items.Clear();
+                cmbRol.Items.Add(
+                    new RolFiltroItem(
+                        null,
+                        "Todos los roles"));
+
+                cmbRol.SelectedIndex = 0;
+            }
+            finally
+            {
+                _cargandoFiltros = false;
+            }
+        }
+
+        private void CargarDatos()
+        {
+            OcultarError();
+
+            try
+            {
+                btnActualizar.Enabled = false;
+                Cursor = Cursors.WaitCursor;
+
+                _autorizacion.ExigirPermiso(
+                    Permiso.AdministrarUsuarios);
+
+                _usuarios =
+                    _usuarioControlador.Listar()
+                    ?? new List<UsuarioListadoDto>();
+
+                _roles =
+                    _rolControlador.Listar()
+                    ?? new List<Rol>();
+
+                CargarFiltroRoles();
+                AplicarFiltros();
+
+                lblUltimaActualizacion.Text =
+                    "Actualizado " +
+                    DateTime.Now.ToString("HH:mm");
+            }
+            catch (ExcepcionNegocio ex)
+            {
+                MostrarError(ex.Message);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MostrarError(ex.Message);
+            }
+            catch (Exception)
+            {
+                MostrarError(
+                    "No se pudieron cargar los usuarios.");
+            }
+            finally
+            {
+                btnActualizar.Enabled = true;
+                Cursor = Cursors.Default;
+            }
+        }
+
+        private void CargarFiltroRoles()
+        {
+            int? rolSeleccionado = null;
+
+            RolFiltroItem filtroActual =
+                cmbRol.SelectedItem as RolFiltroItem;
+
+            if (filtroActual != null)
+            {
+                rolSeleccionado =
+                    filtroActual.IdRol;
+            }
+
+            _cargandoFiltros = true;
+
+            try
+            {
+                cmbRol.Items.Clear();
+
+                cmbRol.Items.Add(
+                    new RolFiltroItem(
+                        null,
+                        "Todos los roles"));
+
+                foreach (Rol rol in
+                    _roles.OrderBy(
+                        x => x.Nombre))
+                {
+                    cmbRol.Items.Add(
+                        new RolFiltroItem(
+                            rol.IdRol,
+                            rol.Nombre));
+                }
+
+                cmbRol.SelectedIndex = 0;
+
+                if (rolSeleccionado.HasValue)
+                {
+                    for (int i = 0;
+                        i < cmbRol.Items.Count;
+                        i++)
+                    {
+                        RolFiltroItem item =
+                            cmbRol.Items[i]
+                            as RolFiltroItem;
+
+                        if (item != null &&
+                            item.IdRol ==
+                            rolSeleccionado)
+                        {
+                            cmbRol.SelectedIndex = i;
+                            break;
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                _cargandoFiltros = false;
+            }
+        }
+
+        private void AplicarFiltros()
+        {
+            if (_usuarios == null)
+            {
+                return;
+            }
+
+            string busqueda =
+                txtBuscar.Text.Trim();
+
+            string estado =
+                Convert.ToString(
+                    cmbEstado.SelectedItem);
+
+            RolFiltroItem filtroRol =
+                cmbRol.SelectedItem
+                as RolFiltroItem;
+
+            IEnumerable<UsuarioListadoDto> consulta =
+                _usuarios;
+
+            if (!string.IsNullOrWhiteSpace(
+                    busqueda))
+            {
+                consulta =
+                    consulta.Where(
+                        x =>
+                            Contiene(
+                                x.NombreCompleto,
+                                busqueda)
+                            ||
+                            Contiene(
+                                x.NombreUsuario,
+                                busqueda)
+                            ||
+                            Contiene(
+                                x.NombreRol,
+                                busqueda));
+            }
+
+            if (filtroRol != null &&
+                filtroRol.IdRol.HasValue)
+            {
+                int idRol =
+                    filtroRol.IdRol.Value;
+
+                consulta =
+                    consulta.Where(
+                        x => x.IdRol == idRol);
+            }
+
+            if (string.Equals(
+                    estado,
+                    "Activos",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                consulta =
+                    consulta.Where(
+                        x => x.EstaActivo);
+            }
+            else if (string.Equals(
+                    estado,
+                    "Inactivos",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                consulta =
+                    consulta.Where(
+                        x => !x.EstaActivo);
+            }
+
+            MostrarUsuarios(
+                consulta.ToList());
+        }
+
+        private void MostrarUsuarios(
+            List<UsuarioListadoDto> usuarios)
+        {
+            _cargandoTabla = true;
+
+            try
+            {
+                dgvUsuarios.Rows.Clear();
+
+                foreach (UsuarioListadoDto usuario
+                    in usuarios)
+                {
+                    int indice =
+                        dgvUsuarios.Rows.Add(
+                            usuario.NombreCompleto,
+                            usuario.NombreUsuario,
+                            usuario.NombreRol,
+                            usuario.EstaActivo
+                                ? "Activo"
+                                : "Inactivo",
+                            FormatearUltimoAcceso(
+                                usuario.FechaUltimoAcceso));
+
+                    dgvUsuarios
+                        .Rows[indice]
+                        .Tag =
+                        usuario;
+                }
+
+                bool hayResultados =
+                    usuarios.Count > 0;
+
+                dgvUsuarios.Visible =
+                    hayResultados;
+
+                pnlEstadoVacio.Visible =
+                    !hayResultados;
+
+                if (hayResultados)
+                {
+                    dgvUsuarios.Rows[0].Selected =
+                        true;
+
+                    dgvUsuarios.CurrentCell =
+                        dgvUsuarios
+                            .Rows[0]
+                            .Cells[0];
+                }
+            }
+            finally
+            {
+                _cargandoTabla = false;
+            }
+
+            if (usuarios.Count > 0)
+            {
+                CargarDetalleSeleccionado();
+            }
+            else
+            {
+                MostrarDetalle(null);
+            }
+        }
+
+        private void CargarDetalleSeleccionado()
+        {
+            UsuarioListadoDto seleccionado =
+                ObtenerUsuarioSeleccionado();
+
+            if (seleccionado == null)
+            {
+                MostrarDetalle(null);
+                return;
+            }
+
+            try
+            {
+                UsuarioListadoDto detalle =
+                    _usuarioControlador.ObtenerPorId(
+                        seleccionado.IdUsuario);
+
+                MostrarDetalle(detalle);
+            }
+            catch (ExcepcionNegocio ex)
+            {
+                MostrarError(ex.Message);
+                MostrarDetalle(null);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MostrarError(ex.Message);
+                MostrarDetalle(null);
+            }
+            catch (Exception)
+            {
+                MostrarError(
+                    "No se pudo cargar el detalle del usuario.");
+
+                MostrarDetalle(null);
+            }
+        }
+
+        private UsuarioListadoDto
+            ObtenerUsuarioSeleccionado()
+        {
+            if (dgvUsuarios.CurrentRow == null)
+            {
+                return null;
+            }
+
+            return dgvUsuarios
+                .CurrentRow
+                .Tag as UsuarioListadoDto;
+        }
+
+        private void MostrarDetalle(
+            UsuarioListadoDto usuario)
+        {
+            bool hayDetalle =
+                usuario != null;
+
+            lblValorNombreCompleto.Text =
+                hayDetalle
+                    ? usuario.NombreCompleto
+                    : "—";
+
+            lblValorNombreUsuario.Text =
+                hayDetalle
+                    ? usuario.NombreUsuario
+                    : "—";
+
+            lblValorRol.Text =
+                hayDetalle
+                    ? usuario.NombreRol
+                    : "—";
+
+            lblValorEstado.Text =
+                hayDetalle
+                    ? usuario.EstaActivo
+                        ? "Activo"
+                        : "Inactivo"
+                    : "—";
+
+            lblValorFechaCreacion.Text =
+                hayDetalle
+                    ? usuario.FechaCreacion
+                        .ToString(
+                            "dd/MM/yyyy HH:mm")
+                    : "—";
+
+            lblValorUltimoAcceso.Text =
+                hayDetalle
+                    ? FormatearUltimoAccesoDetalle(
+                        usuario.FechaUltimoAcceso)
+                    : "—";
+
+            lblCuentaActual.Visible =
+                hayDetalle &&
+                EsUsuarioActual(usuario);
+
+            ActualizarAparienciaDetalle(
+                usuario);
+
+            ActualizarAcciones(
+                usuario);
+        }
+
+        private void ActualizarAparienciaDetalle(
+            UsuarioListadoDto usuario)
+        {
+            Color textoNormal =
+                Color.FromArgb(
+                    13,
+                    13,
+                    13);
+
+            lblValorEstado.ForeColor =
+                textoNormal;
+
+            if (usuario == null)
+            {
+                return;
+            }
+
+            lblValorEstado.ForeColor =
+                usuario.EstaActivo
+                    ? Color.FromArgb(
+                        46,
+                        125,
+                        50)
+                    : Color.FromArgb(
+                        198,
+                        40,
+                        40);
+        }
+
+        private void ActualizarAcciones(
+            UsuarioListadoDto usuario)
+        {
+            bool hayDetalle =
+                usuario != null;
+
+            bool puedeAdministrar =
+                _autorizacion != null
+                &&
+                _autorizacion.TienePermiso(
+                    Permiso.AdministrarUsuarios);
+
+            bool esUsuarioActual =
+                hayDetalle &&
+                EsUsuarioActual(usuario);
+
+            btnNuevoUsuario.Enabled =
+                puedeAdministrar;
+
+            btnEditar.Enabled =
+                puedeAdministrar &&
+                hayDetalle;
+
+            btnRestablecerContrasena.Enabled =
+                puedeAdministrar &&
+                hayDetalle &&
+                !esUsuarioActual;
+
+            btnCambiarEstado.Enabled =
+                puedeAdministrar &&
+                hayDetalle &&
+                !esUsuarioActual;
+
+            if (!hayDetalle)
+            {
+                btnCambiarEstado.Values.Text =
+                    "Cambiar estado";
+
+                ConfigurarBotonSecundario(
+                    btnCambiarEstado);
+
+                return;
+            }
+
+            if (esUsuarioActual)
+            {
+                btnCambiarEstado.Values.Text =
+                    "Tu cuenta";
+
+                ConfigurarBotonSecundario(
+                    btnCambiarEstado);
+
+                return;
+            }
+
+            if (usuario.EstaActivo)
+            {
+                btnCambiarEstado.Values.Text =
+                    "Desactivar";
+
+                ConfigurarBotonPeligro(
+                    btnCambiarEstado);
+            }
+            else
+            {
+                btnCambiarEstado.Values.Text =
+                    "Activar";
+
+                ConfigurarBotonPrincipal(
+                    btnCambiarEstado);
+            }
+        }
+
+        private void ConfigurarPermisos()
+        {
+            bool puedeAdministrar =
+                _autorizacion.TienePermiso(
+                    Permiso.AdministrarUsuarios);
+
+            btnNuevoUsuario.Visible =
+                puedeAdministrar;
+
+            btnEditar.Visible =
+                puedeAdministrar;
+
+            btnRestablecerContrasena.Visible =
+                puedeAdministrar;
+
+            btnCambiarEstado.Visible =
+                puedeAdministrar;
+
+            ActualizarAcciones(null);
+        }
+
+        private void CrearUsuario()
+        {
+            OcultarError();
+
+            try
+            {
+                _autorizacion.ExigirPermiso(
+                    Permiso.AdministrarUsuarios);
+
+                using (dlgUsuario dialogo =
+                    new dlgUsuario(
+                        _usuarioControlador,
+                        _rolControlador,
+                        _sesionUsuario))
+                {
+                    if (dialogo.ShowDialog(
+                            FindForm()) !=
+                        DialogResult.OK)
+                    {
+                        return;
+                    }
+
+                    CredencialTemporalDto credencial =
+                        dialogo.CredencialTemporalGenerada;
+
+                    string nombreUsuario =
+                        dialogo.NombreUsuarioGuardado;
+
+                    CargarDatos();
+
+                    if (credencial == null ||
+                        string.IsNullOrWhiteSpace(
+                            nombreUsuario))
+                    {
+                        MostrarError(
+                            "El usuario fue registrado, pero no fue posible mostrar su credencial temporal.");
+
+                        return;
+                    }
+
+                    using (dlgCredencialTemporal
+                        dialogoCredencial =
+                            new dlgCredencialTemporal(
+                                nombreUsuario,
+                                credencial))
+                    {
+                        dialogoCredencial.ShowDialog(
+                            FindForm());
+                    }
+                }
+            }
+            catch (ExcepcionNegocio ex)
+            {
+                MostrarError(ex.Message);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MostrarError(ex.Message);
+            }
+            catch (Exception)
+            {
+                MostrarError(
+                    "No fue posible completar el registro del usuario.");
+            }
+        }
+
+        private void EditarUsuarioSeleccionado()
+        {
+            UsuarioListadoDto usuario =
+                ObtenerUsuarioSeleccionado();
+
+            if (usuario == null)
+            {
+                MostrarError(
+                    "Debes seleccionar un usuario.");
+
+                return;
+            }
+
+            OcultarError();
+
+            try
+            {
+                _autorizacion.ExigirPermiso(
+                    Permiso.AdministrarUsuarios);
+
+                int idUsuario =
+                    usuario.IdUsuario;
+
+                using (dlgUsuario dialogo =
+                    new dlgUsuario(
+                        _usuarioControlador,
+                        _rolControlador,
+                        _sesionUsuario,
+                        idUsuario))
+                {
+                    if (dialogo.ShowDialog(
+                            FindForm()) !=
+                        DialogResult.OK)
+                    {
+                        return;
+                    }
+                }
+
+                CargarDatos();
+                SeleccionarUsuario(
+                    idUsuario);
+            }
+            catch (ExcepcionNegocio ex)
+            {
+                MostrarError(ex.Message);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MostrarError(ex.Message);
+            }
+            catch (Exception)
+            {
+                MostrarError(
+                    "No fue posible actualizar el usuario.");
+            }
+        }
+
+        private void RestablecerContrasenaSeleccionado()
+        {
+            UsuarioListadoDto usuario =
+                ObtenerUsuarioSeleccionado();
+
+            if (usuario == null)
+            {
+                MostrarError(
+                    "Debes seleccionar un usuario.");
+
+                return;
+            }
+
+            if (EsUsuarioActual(usuario))
+            {
+                MostrarError(
+                    "No puedes restablecer la contraseña de tu propia cuenta.");
+
+                return;
+            }
+
+            DialogResult confirmacion =
+                MessageBox.Show(
+                    FindForm(),
+                    string.Format(
+                        "Se generará una nueva contraseña temporal para {0} ({1}). El usuario deberá cambiarla en su próximo inicio de sesión. ¿Deseas continuar?",
+                        usuario.NombreCompleto,
+                        usuario.NombreUsuario),
+                    "Restablecer contraseña",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning,
+                    MessageBoxDefaultButton.Button2);
+
+            if (confirmacion !=
+                DialogResult.Yes)
+            {
+                return;
+            }
+
+            OcultarError();
+
+            try
+            {
+                _autorizacion.ExigirPermiso(
+                    Permiso.AdministrarUsuarios);
+
+                Cursor =
+                    Cursors.WaitCursor;
+
+                btnRestablecerContrasena.Enabled =
+                    false;
+
+                CredencialTemporalDto credencial =
+                    _usuarioControlador
+                        .RestablecerContrasena(
+                            usuario.IdUsuario);
+
+                if (credencial == null)
+                {
+                    MostrarError(
+                        "La contraseña fue restablecida, pero no fue posible mostrar la nueva credencial temporal.");
+
+                    CargarDatos();
+                    return;
+                }
+
+                CargarDatos();
+                SeleccionarUsuario(
+                    usuario.IdUsuario);
+
+                using (dlgCredencialTemporal
+                    dialogoCredencial =
+                        new dlgCredencialTemporal(
+                            usuario.NombreUsuario,
+                            credencial))
+                {
+                    dialogoCredencial.ShowDialog(
+                        FindForm());
+                }
+            }
+            catch (ExcepcionNegocio ex)
+            {
+                MostrarError(ex.Message);
+                ActualizarAcciones(usuario);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MostrarError(ex.Message);
+                ActualizarAcciones(usuario);
+            }
+            catch (Exception)
+            {
+                MostrarError(
+                    "No fue posible restablecer la contraseña del usuario.");
+
+                ActualizarAcciones(usuario);
+            }
+            finally
+            {
+                Cursor =
+                    Cursors.Default;
+            }
+        }
+
+        private void SeleccionarUsuario(
+            int idUsuario)
+        {
+            foreach (DataGridViewRow fila
+                in dgvUsuarios.Rows)
+            {
+                UsuarioListadoDto usuario =
+                    fila.Tag as UsuarioListadoDto;
+
+                if (usuario == null ||
+                    usuario.IdUsuario !=
+                    idUsuario)
+                {
+                    continue;
+                }
+
+                fila.Selected =
+                    true;
+
+                dgvUsuarios.CurrentCell =
+                    fila.Cells[0];
+
+                CargarDetalleSeleccionado();
+                return;
+            }
+        }
+
+        private void CambiarEstadoSeleccionado()
+        {
+            UsuarioListadoDto usuario =
+                ObtenerUsuarioSeleccionado();
+
+            if (usuario == null)
+            {
+                MostrarError(
+                    "Debes seleccionar un usuario.");
+
+                return;
+            }
+
+            if (EsUsuarioActual(usuario))
+            {
+                MostrarError(
+                    "No puedes cambiar el estado de tu propia cuenta.");
+
+                return;
+            }
+
+            bool nuevoEstado =
+                !usuario.EstaActivo;
+
+            string accion =
+                nuevoEstado
+                    ? "activar"
+                    : "desactivar";
+
+            DialogResult confirmacion =
+                MessageBox.Show(
+                    FindForm(),
+                    string.Format(
+                        "¿Deseas {0} al usuario {1} ({2})?",
+                        accion,
+                        usuario.NombreCompleto,
+                        usuario.NombreUsuario),
+                    "Confirmar cambio de estado",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question,
+                    MessageBoxDefaultButton.Button2);
+
+            if (confirmacion !=
+                DialogResult.Yes)
+            {
+                return;
+            }
+
+            OcultarError();
+
+            try
+            {
+                Cursor =
+                    Cursors.WaitCursor;
+
+                btnCambiarEstado.Enabled =
+                    false;
+
+                _usuarioControlador.CambiarEstado(
+                    usuario.IdUsuario,
+                    nuevoEstado);
+
+                CargarDatos();
+            }
+            catch (ExcepcionNegocio ex)
+            {
+                MostrarError(ex.Message);
+                ActualizarAcciones(usuario);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MostrarError(ex.Message);
+                ActualizarAcciones(usuario);
+            }
+            catch (Exception)
+            {
+                MostrarError(
+                    "No fue posible cambiar el estado del usuario.");
+
+                ActualizarAcciones(usuario);
+            }
+            finally
+            {
+                Cursor =
+                    Cursors.Default;
+            }
+        }
+
+        private bool EsUsuarioActual(
+            UsuarioListadoDto usuario)
+        {
+            return usuario != null
+                &&
+                _sesionUsuario != null
+                &&
+                _sesionUsuario.HaySesionActiva
+                &&
+                _sesionUsuario.UsuarioActual != null
+                &&
+                usuario.IdUsuario ==
+                _sesionUsuario.UsuarioActual.IdUsuario;
+        }
+
+        private void ConfigurarEstilos()
+        {
+            ConfigurarBotonPrincipal(
+                btnNuevoUsuario);
+
+            ConfigurarBotonSecundario(
+                btnActualizar);
+
+            ConfigurarBotonSecundario(
+                btnEditar);
+
+            ConfigurarBotonSecundario(
+                btnRestablecerContrasena);
+
+            ConfigurarBotonSecundario(
+                btnCambiarEstado);
+
+            ConfigurarEtiquetasDetalle();
+
+            pnlTabla.BackColor =
+                Color.White;
+
+            pnlDetalle.BackColor =
+                Color.White;
+
+            pnlEstadoVacio.BackColor =
+                Color.White;
+
+            lblError.Visible =
+                false;
+        }
+
+        private void ConfigurarEtiquetasDetalle()
+        {
+            Label[] etiquetas =
+            {
+                lblNombreCompleto,
+                lblNombreUsuario,
+                lblRol,
+                lblEstado,
+                lblFechaCreacion,
+                lblUltimoAcceso
+            };
+
+            foreach (Label etiqueta in etiquetas)
+            {
+                etiqueta.Font =
+                    new Font(
+                        "Segoe UI Semibold",
+                        8.5F,
+                        FontStyle.Bold);
+
+                etiqueta.ForeColor =
+                    Color.FromArgb(
+                        64,
+                        91,
+                        115);
+            }
+
+            Label[] valores =
+            {
+                lblValorNombreCompleto,
+                lblValorNombreUsuario,
+                lblValorRol,
+                lblValorEstado,
+                lblValorFechaCreacion,
+                lblValorUltimoAcceso
+            };
+
+            foreach (Label valor in valores)
+            {
+                valor.Font =
+                    new Font(
+                        "Segoe UI",
+                        9.5F);
+
+                valor.ForeColor =
+                    Color.FromArgb(
+                        13,
+                        13,
+                        13);
+            }
+        }
+
+        private void ConfigurarTabla()
+        {
+            dgvUsuarios.AllowUserToAddRows = false;
+            dgvUsuarios.AllowUserToDeleteRows = false;
+            dgvUsuarios.AllowUserToResizeRows = false;
+            dgvUsuarios.AutoGenerateColumns = false;
+
+            dgvUsuarios.BackgroundColor =
+                Color.White;
+
+            dgvUsuarios.BorderStyle =
+                BorderStyle.None;
+
+            dgvUsuarios.CellBorderStyle =
+                DataGridViewCellBorderStyle.SingleHorizontal;
+
+            dgvUsuarios.ColumnHeadersBorderStyle =
+                DataGridViewHeaderBorderStyle.None;
+
+            dgvUsuarios.ColumnHeadersHeight = 44;
+            dgvUsuarios.EnableHeadersVisualStyles = false;
+
+            dgvUsuarios.GridColor =
+                Color.FromArgb(
+                    229,
+                    229,
+                    229);
+
+            dgvUsuarios.MultiSelect = false;
+            dgvUsuarios.ReadOnly = true;
+            dgvUsuarios.RowHeadersVisible = false;
+            dgvUsuarios.RowTemplate.Height = 46;
+
+            dgvUsuarios.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
+
+            dgvUsuarios.DefaultCellStyle.BackColor =
+                Color.White;
+
+            dgvUsuarios.DefaultCellStyle.ForeColor =
+                Color.FromArgb(
+                    13,
+                    13,
+                    13);
+
+            dgvUsuarios.DefaultCellStyle.Font =
+                new Font(
+                    "Segoe UI",
+                    9F);
+
+            dgvUsuarios.DefaultCellStyle.SelectionBackColor =
+                Color.FromArgb(
+                    255,
+                    243,
+                    214);
+
+            dgvUsuarios.DefaultCellStyle.SelectionForeColor =
+                Color.FromArgb(
+                    13,
+                    13,
+                    13);
+
+            dgvUsuarios.DefaultCellStyle.Padding =
+                new Padding(
+                    6,
+                    0,
+                    6,
+                    0);
+
+            dgvUsuarios.ColumnHeadersDefaultCellStyle.BackColor =
+                Color.FromArgb(
+                    242,
+                    242,
+                    242);
+
+            dgvUsuarios.ColumnHeadersDefaultCellStyle.ForeColor =
+                Color.FromArgb(
+                    64,
+                    91,
+                    115);
+
+            dgvUsuarios.ColumnHeadersDefaultCellStyle.Font =
+                new Font(
+                    "Segoe UI Semibold",
+                    9F,
+                    FontStyle.Bold);
+
+            dgvUsuarios.Columns.Clear();
+
+            dgvUsuarios.Columns.Add(
+                CrearColumna(
+                    "NombreCompleto",
+                    "Nombre completo",
+                    190));
+
+            dgvUsuarios.Columns.Add(
+                CrearColumna(
+                    "NombreUsuario",
+                    "Usuario",
+                    125));
+
+            dgvUsuarios.Columns.Add(
+                CrearColumna(
+                    "Rol",
+                    "Rol",
+                    110));
+
+            dgvUsuarios.Columns.Add(
+                CrearColumna(
+                    "Estado",
+                    "Estado",
+                    90));
+
+            DataGridViewTextBoxColumn ultimoAcceso =
+                CrearColumna(
+                    "UltimoAcceso",
+                    "Último acceso",
+                    145);
+
+            ultimoAcceso.AutoSizeMode =
+                DataGridViewAutoSizeColumnMode.Fill;
+
+            dgvUsuarios.Columns.Add(
+                ultimoAcceso);
+
+            dgvUsuarios.CellFormatting +=
+                dgvUsuarios_CellFormatting;
+        }
+
+        private static DataGridViewTextBoxColumn
+            CrearColumna(
+                string nombre,
+                string encabezado,
+                int ancho)
+        {
+            return new DataGridViewTextBoxColumn
+            {
+                Name = nombre,
+                HeaderText = encabezado,
+                Width = ancho,
+                SortMode =
+                    DataGridViewColumnSortMode.NotSortable
+            };
+        }
+
+        private void dgvUsuarios_CellFormatting(
+            object sender,
+            DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.ColumnIndex < 0)
+            {
+                return;
+            }
+
+            string nombreColumna =
+                dgvUsuarios
+                    .Columns[e.ColumnIndex]
+                    .Name;
+
+            if (nombreColumna !=
+                "Estado")
+            {
+                return;
+            }
+
+            string valor =
+                Convert.ToString(
+                    e.Value);
+
+            if (string.Equals(
+                    valor,
+                    "Activo",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                e.CellStyle.BackColor =
+                    Color.FromArgb(
+                        232,
+                        245,
+                        233);
+
+                e.CellStyle.ForeColor =
+                    Color.FromArgb(
+                        46,
+                        125,
+                        50);
+            }
+            else
+            {
+                e.CellStyle.BackColor =
+                    Color.FromArgb(
+                        255,
+                        235,
+                        238);
+
+                e.CellStyle.ForeColor =
+                    Color.FromArgb(
+                        198,
+                        40,
+                        40);
+            }
+        }
+
+        private void AjustarDistribucion()
+        {
+            if (tlpPrincipal == null)
+            {
+                return;
+            }
+
+            tlpPrincipal.SuspendLayout();
+
+            tlpPrincipal.Controls.Clear();
+            tlpPrincipal.ColumnStyles.Clear();
+            tlpPrincipal.RowStyles.Clear();
+
+            if (Width >= 920)
+            {
+                tlpPrincipal.ColumnCount = 2;
+                tlpPrincipal.RowCount = 1;
+
+                tlpPrincipal.ColumnStyles.Add(
+                    new ColumnStyle(
+                        SizeType.Percent,
+                        68F));
+
+                tlpPrincipal.ColumnStyles.Add(
+                    new ColumnStyle(
+                        SizeType.Percent,
+                        32F));
+
+                tlpPrincipal.RowStyles.Add(
+                    new RowStyle(
+                        SizeType.Percent,
+                        100F));
+
+                pnlTabla.Margin =
+                    new Padding(
+                        0,
+                        0,
+                        9,
+                        0);
+
+                pnlDetalle.Margin =
+                    new Padding(
+                        9,
+                        0,
+                        0,
+                        0);
+
+                tlpPrincipal.Controls.Add(
+                    pnlTabla,
+                    0,
+                    0);
+
+                tlpPrincipal.Controls.Add(
+                    pnlDetalle,
+                    1,
+                    0);
+            }
+            else
+            {
+                tlpPrincipal.ColumnCount = 1;
+                tlpPrincipal.RowCount = 2;
+
+                tlpPrincipal.ColumnStyles.Add(
+                    new ColumnStyle(
+                        SizeType.Percent,
+                        100F));
+
+                tlpPrincipal.RowStyles.Add(
+                    new RowStyle(
+                        SizeType.Percent,
+                        58F));
+
+                tlpPrincipal.RowStyles.Add(
+                    new RowStyle(
+                        SizeType.Percent,
+                        42F));
+
+                pnlTabla.Margin =
+                    new Padding(
+                        0,
+                        0,
+                        0,
+                        9);
+
+                pnlDetalle.Margin =
+                    new Padding(
+                        0,
+                        9,
+                        0,
+                        0);
+
+                tlpPrincipal.Controls.Add(
+                    pnlTabla,
+                    0,
+                    0);
+
+                tlpPrincipal.Controls.Add(
+                    pnlDetalle,
+                    0,
+                    1);
+            }
+
+            tlpPrincipal.ResumeLayout();
+        }
+
+        private static string FormatearUltimoAcceso(
+            DateTime? fecha)
+        {
+            return fecha.HasValue
+                ? fecha.Value.ToString(
+                    "dd/MM/yyyy HH:mm")
+                : "Nunca";
+        }
+
+        private static string
+            FormatearUltimoAccesoDetalle(
+                DateTime? fecha)
+        {
+            return fecha.HasValue
+                ? fecha.Value.ToString(
+                    "dd/MM/yyyy HH:mm")
+                : "Nunca ha iniciado sesión";
+        }
+
+        private static bool Contiene(
+            string texto,
+            string busqueda)
+        {
+            return !string.IsNullOrWhiteSpace(texto)
+                &&
+                texto.IndexOf(
+                    busqueda,
+                    StringComparison.CurrentCultureIgnoreCase)
+                >= 0;
+        }
+
+        private static void ConfigurarBotonPrincipal(
+            KryptonButton boton)
+        {
+            boton.Cursor =
+                Cursors.Hand;
+
+            boton.StateCommon.Back.Color1 =
+                Color.FromArgb(
+                    252,
+                    163,
+                    17);
+
+            boton.StateCommon.Back.Color2 =
+                Color.FromArgb(
+                    252,
+                    163,
+                    17);
+
+            boton.StateCommon.Border.Rounding =
+                8F;
+
+            boton.StateCommon.Border.Width =
+                0;
+
+            boton.StateCommon.Content
+                .ShortText.Color1 =
+                Color.FromArgb(
+                    13,
+                    13,
+                    13);
+
+            boton.StateCommon.Content
+                .ShortText.Font =
+                new Font(
+                    "Segoe UI Semibold",
+                    9F,
+                    FontStyle.Bold);
+
+            boton.StateTracking.Back.Color1 =
+                Color.FromArgb(
+                    232,
+                    146,
+                    0);
+
+            boton.StateTracking.Back.Color2 =
+                Color.FromArgb(
+                    232,
+                    146,
+                    0);
+        }
+
+        private static void ConfigurarBotonSecundario(
+            KryptonButton boton)
+        {
+            boton.Cursor =
+                Cursors.Hand;
+
+            boton.StateCommon.Back.Color1 =
+                Color.White;
+
+            boton.StateCommon.Back.Color2 =
+                Color.White;
+
+            boton.StateCommon.Border.Color1 =
+                Color.FromArgb(
+                    197,
+                    208,
+                    217);
+
+            boton.StateCommon.Border.Rounding =
+                8F;
+
+            boton.StateCommon.Border.Width =
+                1;
+
+            boton.StateCommon.Content
+                .ShortText.Color1 =
+                Color.FromArgb(
+                    20,
+                    33,
+                    61);
+
+            boton.StateCommon.Content
+                .ShortText.Font =
+                new Font(
+                    "Segoe UI Semibold",
+                    9F,
+                    FontStyle.Bold);
+
+            boton.StateTracking.Back.Color1 =
+                Color.FromArgb(
+                    229,
+                    229,
+                    229);
+
+            boton.StateTracking.Back.Color2 =
+                Color.FromArgb(
+                    229,
+                    229,
+                    229);
+        }
+
+        private static void ConfigurarBotonPeligro(
+            KryptonButton boton)
+        {
+            boton.Cursor =
+                Cursors.Hand;
+
+            boton.StateCommon.Back.Color1 =
+                Color.White;
+
+            boton.StateCommon.Back.Color2 =
+                Color.White;
+
+            boton.StateCommon.Border.Color1 =
+                Color.FromArgb(
+                    198,
+                    40,
+                    40);
+
+            boton.StateCommon.Border.Rounding =
+                8F;
+
+            boton.StateCommon.Border.Width =
+                1;
+
+            boton.StateCommon.Content
+                .ShortText.Color1 =
+                Color.FromArgb(
+                    198,
+                    40,
+                    40);
+
+            boton.StateCommon.Content
+                .ShortText.Font =
+                new Font(
+                    "Segoe UI Semibold",
+                    9F,
+                    FontStyle.Bold);
+
+            boton.StateTracking.Back.Color1 =
+                Color.FromArgb(
+                    255,
+                    235,
+                    238);
+
+            boton.StateTracking.Back.Color2 =
+                Color.FromArgb(
+                    255,
+                    235,
+                    238);
+        }
+
+        private void MostrarError(
+            string mensaje)
+        {
+            lblError.Text =
+                mensaje;
+
+            lblError.Visible =
+                true;
+        }
+
+        private void OcultarError()
+        {
+            lblError.Visible =
+                false;
+        }
+
+        private sealed class RolFiltroItem
+        {
+            public RolFiltroItem(
+                int? idRol,
+                string nombre)
+            {
+                IdRol = idRol;
+                Nombre = nombre;
+            }
+
+            public int? IdRol { get; }
+
+            public string Nombre { get; }
+
+            public override string ToString()
+            {
+                return Nombre;
+            }
+        }
+    }
+}

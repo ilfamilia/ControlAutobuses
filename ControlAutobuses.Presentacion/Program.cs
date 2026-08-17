@@ -38,6 +38,19 @@ namespace ControlAutobuses.Presentacion
                     sesionUsuario,
                     autorizacionUsuario);
 
+            // Roles
+            RolRepositorio rolRepositorio =
+                new RolRepositorio();
+
+            RolServicio rolServicio =
+                new RolServicio(
+                    rolRepositorio);
+
+            RolControlador rolControlador =
+                new RolControlador(
+                    rolServicio,
+                    autorizacionUsuario);
+
             // Dashboard
             DashboardRepositorio dashboardRepositorio =
                 new DashboardRepositorio();
@@ -153,6 +166,7 @@ namespace ControlAutobuses.Presentacion
                     new frmPrincipal(
                         sesionUsuario,
                         usuarioControlador,
+                        rolControlador,
                         autorizacionUsuario,
                         dashboardControlador,
                         asignacionControlador,

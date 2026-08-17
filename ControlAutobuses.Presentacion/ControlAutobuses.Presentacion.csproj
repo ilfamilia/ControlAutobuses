@@ -107,6 +107,12 @@
     <Compile Include="Dialogos\dlgChofer.Designer.cs">
       <DependentUpon>dlgChofer.cs</DependentUpon>
     </Compile>
+    <Compile Include="Dialogos\dlgCredencialTemporal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogos\dlgCredencialTemporal.Designer.cs">
+      <DependentUpon>dlgCredencialTemporal.cs</DependentUpon>
+    </Compile>
     <Compile Include="Dialogos\dlgEstadoOperativoAutobus.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -136,6 +142,12 @@
     </Compile>
     <Compile Include="Dialogos\dlgRuta.Designer.cs">
       <DependentUpon>dlgRuta.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogos\dlgUsuario.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogos\dlgUsuario.Designer.cs">
+      <DependentUpon>dlgUsuario.cs</DependentUpon>
     </Compile>
     <Compile Include="Formularios\frmConfiguracionInicial.cs">
       <SubType>Form</SubType>
@@ -186,6 +198,12 @@
     </Compile>
     <Compile Include="Vistas\ucRutas.Designer.cs">
       <DependentUpon>ucRutas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Vistas\ucUsuarios.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Vistas\ucUsuarios.Designer.cs">
+      <DependentUpon>ucUsuarios.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

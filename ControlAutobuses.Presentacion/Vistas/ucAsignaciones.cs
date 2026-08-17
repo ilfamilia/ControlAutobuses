@@ -91,6 +91,9 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             btnFinalizar.Click +=
                 btnFinalizar_Click;
+
+            btnCancelar.Click +=
+                btnCancelar_Click;
         }
 
         private void ucAsignaciones_Load(
@@ -131,6 +134,13 @@ namespace ControlAutobuses.Presentacion.Vistas
             EventArgs e)
         {
             AbrirFinalizarAsignacion();
+        }
+
+        private void btnCancelar_Click(
+            object sender,
+            EventArgs e)
+        {
+            AbrirCancelarAsignacion();
         }
 
         private void txtBuscar_TextChanged(
@@ -211,6 +221,44 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             using (dlgFinalizarAsignacion dialogo =
                 new dlgFinalizarAsignacion(
+                    _asignacionControlador,
+                    asignacion.IdAsignacion))
+            {
+                if (dialogo.ShowDialog(
+                        FindForm()) ==
+                    DialogResult.OK)
+                {
+                    CargarAsignaciones();
+                }
+            }
+        }
+
+        private void AbrirCancelarAsignacion()
+        {
+            AsignacionListadoDto asignacion =
+                ObtenerAsignacionSeleccionada();
+
+            if (asignacion == null)
+            {
+                MostrarError(
+                    "Debes seleccionar una asignación.");
+
+                return;
+            }
+
+            if (!string.Equals(
+                    asignacion.Estado,
+                    "Activa",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                MostrarError(
+                    "Solo las asignaciones activas pueden cancelarse.");
+
+                return;
+            }
+
+            using (dlgCancelarAsignacion dialogo =
+                new dlgCancelarAsignacion(
                     _asignacionControlador,
                     asignacion.IdAsignacion))
             {

@@ -27,6 +27,7 @@ namespace ControlAutobuses.Presentacion.Formularios
 
         private ucDashboard _vistaDashboard;
         private ucAsignaciones _vistaAsignaciones;
+        private ucChoferes _vistaChoferes;
 
         private bool _cerrarAplicacion;
 
@@ -371,10 +372,7 @@ namespace ControlAutobuses.Presentacion.Formularios
             object sender,
             EventArgs e)
         {
-            MostrarModuloPendiente(
-                btnChoferes,
-                "Choferes",
-                "Consulta y administración de los choferes registrados.");
+            MostrarChoferes();
         }
 
         private void btnAutobuses_Click(
@@ -458,6 +456,31 @@ namespace ControlAutobuses.Presentacion.Formularios
                 _vistaAsignaciones);
 
             _vistaAsignaciones.Recargar();
+        }
+
+        private void MostrarChoferes()
+        {
+            SeleccionarModulo(
+                btnChoferes,
+                "Choferes",
+                "Consulta y administración de los choferes registrados.");
+
+            if (_vistaChoferes == null ||
+                _vistaChoferes.IsDisposed)
+            {
+                _vistaChoferes =
+                    new ucChoferes(
+                        _choferControlador,
+                        _autorizacion);
+
+                _vistaChoferes.Dock =
+                    DockStyle.Fill;
+            }
+
+            CargarVista(
+                _vistaChoferes);
+
+            _vistaChoferes.Recargar();
         }
 
         private void MostrarModuloPendiente(

@@ -95,6 +95,12 @@
     <Compile Include="Dialogos\dlgCancelarAsignacion.Designer.cs">
       <DependentUpon>dlgCancelarAsignacion.cs</DependentUpon>
     </Compile>
+    <Compile Include="Dialogos\dlgChofer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogos\dlgChofer.Designer.cs">
+      <DependentUpon>dlgChofer.cs</DependentUpon>
+    </Compile>
     <Compile Include="Dialogos\dlgFinalizarAsignacion.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -138,6 +144,12 @@
     </Compile>
     <Compile Include="Vistas\ucAsignaciones.Designer.cs">
       <DependentUpon>ucAsignaciones.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Vistas\ucChoferes.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Vistas\ucChoferes.Designer.cs">
+      <DependentUpon>ucChoferes.cs</DependentUpon>
     </Compile>
     <Compile Include="Vistas\ucDashboard.cs">
       <SubType>UserControl</SubType>

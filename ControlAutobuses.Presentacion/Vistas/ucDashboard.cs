@@ -234,13 +234,13 @@ namespace ControlAutobuses.Presentacion.Vistas
         {
             ConfigurarBotonActualizar();
 
-            pnlCardChoferes.BackColor = Color.White;
-            pnlCardAutobuses.BackColor = Color.White;
-            pnlCardRutas.BackColor = Color.White;
-            pnlCardAsignaciones.BackColor = Color.White;
+            pnlCardChoferes.BackColor = PaletaColores.Superficie;
+            pnlCardAutobuses.BackColor = PaletaColores.Superficie;
+            pnlCardRutas.BackColor = PaletaColores.Superficie;
+            pnlCardAsignaciones.BackColor = PaletaColores.Superficie;
 
-            pnlAsignaciones.BackColor = Color.White;
-            pnlAutobuses.BackColor = Color.White;
+            pnlAsignaciones.BackColor = PaletaColores.Superficie;
+            pnlAutobuses.BackColor = PaletaColores.Superficie;
 
             lblError.Visible = false;
         }
@@ -254,20 +254,20 @@ namespace ControlAutobuses.Presentacion.Vistas
                     Iconos.RolVisual.Secundario);
 
             btnActualizar.StateCommon.Back.Color1 =
-                Color.White;
+                PaletaColores.Superficie;
 
             btnActualizar.StateCommon.Back.Color2 =
-                Color.White;
+                PaletaColores.Superficie;
 
             btnActualizar.StateCommon.Border.Color1 =
-                Color.FromArgb(197, 208, 217);
+                PaletaColores.Borde;
 
             btnActualizar.StateCommon.Border.Rounding = 8F;
             btnActualizar.StateCommon.Border.Width = 1;
 
             btnActualizar.StateCommon.Content
                 .ShortText.Color1 =
-                Color.FromArgb(20, 33, 61);
+                PaletaColores.Navy;
 
             btnActualizar.StateCommon.Content
                 .ShortText.Font =
@@ -277,10 +277,10 @@ namespace ControlAutobuses.Presentacion.Vistas
                     FontStyle.Bold);
 
             btnActualizar.StateTracking.Back.Color1 =
-                Color.FromArgb(229, 229, 229);
+                PaletaColores.FondoHover;
 
             btnActualizar.StateTracking.Back.Color2 =
-                Color.FromArgb(229, 229, 229);
+                PaletaColores.FondoHover;
         }
 
         private void ConfigurarTablas()
@@ -373,7 +373,7 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             tabla.AutoGenerateColumns = false;
 
-            tabla.BackgroundColor = Color.White;
+            tabla.BackgroundColor = PaletaColores.Superficie;
             tabla.BorderStyle = BorderStyle.None;
 
             tabla.CellBorderStyle =
@@ -387,7 +387,7 @@ namespace ControlAutobuses.Presentacion.Vistas
             tabla.EnableHeadersVisualStyles = false;
 
             tabla.GridColor =
-                Color.FromArgb(229, 229, 229);
+                PaletaColores.FondoHover;
 
             tabla.MultiSelect = false;
 
@@ -400,10 +400,10 @@ namespace ControlAutobuses.Presentacion.Vistas
                 DataGridViewSelectionMode.FullRowSelect;
 
             tabla.DefaultCellStyle.BackColor =
-                Color.White;
+                PaletaColores.Superficie;
 
             tabla.DefaultCellStyle.ForeColor =
-                Color.FromArgb(13, 13, 13);
+                PaletaColores.TextoPrincipal;
 
             tabla.DefaultCellStyle.Font =
                 new Font(
@@ -411,19 +411,19 @@ namespace ControlAutobuses.Presentacion.Vistas
                     9F);
 
             tabla.DefaultCellStyle.SelectionBackColor =
-                Color.FromArgb(255, 243, 214);
+                PaletaColores.Seleccion;
 
             tabla.DefaultCellStyle.SelectionForeColor =
-                Color.FromArgb(13, 13, 13);
+                PaletaColores.TextoPrincipal;
 
             tabla.DefaultCellStyle.Padding =
                 new Padding(6, 0, 6, 0);
 
             tabla.ColumnHeadersDefaultCellStyle.BackColor =
-                Color.FromArgb(242, 242, 242);
+                PaletaColores.FondoAplicacion;
 
             tabla.ColumnHeadersDefaultCellStyle.ForeColor =
-                Color.FromArgb(64, 91, 115);
+                PaletaColores.TextoSecundario;
 
             tabla.ColumnHeadersDefaultCellStyle.Font =
                 new Font(
@@ -494,10 +494,10 @@ namespace ControlAutobuses.Presentacion.Vistas
                     StringComparison.OrdinalIgnoreCase))
             {
                 estilo.BackColor =
-                    Color.FromArgb(232, 245, 233);
+                    PaletaColores.FondoExito;
 
                 estilo.ForeColor =
-                    Color.FromArgb(46, 125, 50);
+                    PaletaColores.Exito;
             }
             else if (string.Equals(
                 estado,
@@ -505,18 +505,18 @@ namespace ControlAutobuses.Presentacion.Vistas
                 StringComparison.OrdinalIgnoreCase))
             {
                 estilo.BackColor =
-                    Color.FromArgb(255, 243, 224);
+                    PaletaColores.FondoAdvertencia;
 
                 estilo.ForeColor =
-                    Color.FromArgb(183, 110, 0);
+                    PaletaColores.Advertencia;
             }
             else
             {
                 estilo.BackColor =
-                    Color.FromArgb(255, 235, 238);
+                    PaletaColores.FondoError;
 
                 estilo.ForeColor =
-                    Color.FromArgb(198, 40, 40);
+                    PaletaColores.Error;
             }
         }
 

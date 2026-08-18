@@ -565,10 +565,7 @@ namespace ControlAutobuses.Presentacion.Vistas
             UsuarioListadoDto usuario)
         {
             Color textoNormal =
-                Color.FromArgb(
-                    13,
-                    13,
-                    13);
+                PaletaColores.TextoPrincipal;
 
             lblValorEstado.ForeColor =
                 textoNormal;
@@ -580,14 +577,8 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             lblValorEstado.ForeColor =
                 usuario.EstaActivo
-                    ? Color.FromArgb(
-                        46,
-                        125,
-                        50)
-                    : Color.FromArgb(
-                        198,
-                        40,
-                        40);
+                    ? PaletaColores.Exito
+                    : PaletaColores.Error;
         }
 
         private void ActualizarAcciones(
@@ -1098,13 +1089,13 @@ namespace ControlAutobuses.Presentacion.Vistas
             ConfigurarEtiquetasDetalle();
 
             pnlTabla.BackColor =
-                Color.White;
+                PaletaColores.Superficie;
 
             pnlDetalle.BackColor =
-                Color.White;
+                PaletaColores.Superficie;
 
             pnlEstadoVacio.BackColor =
-                Color.White;
+                PaletaColores.Superficie;
 
             lblError.Visible =
                 false;
@@ -1131,10 +1122,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                         FontStyle.Bold);
 
                 etiqueta.ForeColor =
-                    Color.FromArgb(
-                        64,
-                        91,
-                        115);
+                    PaletaColores.TextoSecundario;
             }
 
             Label[] valores =
@@ -1155,10 +1143,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                         9.5F);
 
                 valor.ForeColor =
-                    Color.FromArgb(
-                        13,
-                        13,
-                        13);
+                    PaletaColores.TextoPrincipal;
             }
         }
 
@@ -1170,7 +1155,7 @@ namespace ControlAutobuses.Presentacion.Vistas
             dgvUsuarios.AutoGenerateColumns = false;
 
             dgvUsuarios.BackgroundColor =
-                Color.White;
+                PaletaColores.Superficie;
 
             dgvUsuarios.BorderStyle =
                 BorderStyle.None;
@@ -1185,10 +1170,7 @@ namespace ControlAutobuses.Presentacion.Vistas
             dgvUsuarios.EnableHeadersVisualStyles = false;
 
             dgvUsuarios.GridColor =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
+                PaletaColores.FondoHover;
 
             dgvUsuarios.MultiSelect = false;
             dgvUsuarios.ReadOnly = true;
@@ -1199,13 +1181,10 @@ namespace ControlAutobuses.Presentacion.Vistas
                 DataGridViewSelectionMode.FullRowSelect;
 
             dgvUsuarios.DefaultCellStyle.BackColor =
-                Color.White;
+                PaletaColores.Superficie;
 
             dgvUsuarios.DefaultCellStyle.ForeColor =
-                Color.FromArgb(
-                    13,
-                    13,
-                    13);
+                PaletaColores.TextoPrincipal;
 
             dgvUsuarios.DefaultCellStyle.Font =
                 new Font(
@@ -1213,16 +1192,10 @@ namespace ControlAutobuses.Presentacion.Vistas
                     9F);
 
             dgvUsuarios.DefaultCellStyle.SelectionBackColor =
-                Color.FromArgb(
-                    255,
-                    243,
-                    214);
+                PaletaColores.Seleccion;
 
             dgvUsuarios.DefaultCellStyle.SelectionForeColor =
-                Color.FromArgb(
-                    13,
-                    13,
-                    13);
+                PaletaColores.TextoPrincipal;
 
             dgvUsuarios.DefaultCellStyle.Padding =
                 new Padding(
@@ -1232,16 +1205,10 @@ namespace ControlAutobuses.Presentacion.Vistas
                     0);
 
             dgvUsuarios.ColumnHeadersDefaultCellStyle.BackColor =
-                Color.FromArgb(
-                    242,
-                    242,
-                    242);
+                PaletaColores.FondoAplicacion;
 
             dgvUsuarios.ColumnHeadersDefaultCellStyle.ForeColor =
-                Color.FromArgb(
-                    64,
-                    91,
-                    115);
+                PaletaColores.TextoSecundario;
 
             dgvUsuarios.ColumnHeadersDefaultCellStyle.Font =
                 new Font(
@@ -1337,30 +1304,18 @@ namespace ControlAutobuses.Presentacion.Vistas
                     StringComparison.OrdinalIgnoreCase))
             {
                 e.CellStyle.BackColor =
-                    Color.FromArgb(
-                        232,
-                        245,
-                        233);
+                    PaletaColores.FondoExito;
 
                 e.CellStyle.ForeColor =
-                    Color.FromArgb(
-                        46,
-                        125,
-                        50);
+                    PaletaColores.Exito;
             }
             else
             {
                 e.CellStyle.BackColor =
-                    Color.FromArgb(
-                        255,
-                        235,
-                        238);
+                    PaletaColores.FondoError;
 
                 e.CellStyle.ForeColor =
-                    Color.FromArgb(
-                        198,
-                        40,
-                        40);
+                    PaletaColores.Error;
             }
         }
 
@@ -1507,16 +1462,10 @@ namespace ControlAutobuses.Presentacion.Vistas
                 Cursors.Hand;
 
             boton.StateCommon.Back.Color1 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
+                PaletaColores.AccionPrincipal;
 
             boton.StateCommon.Back.Color2 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
+                PaletaColores.AccionPrincipal;
 
             boton.StateCommon.Border.Rounding =
                 8F;
@@ -1526,10 +1475,7 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             boton.StateCommon.Content
                 .ShortText.Color1 =
-                Color.FromArgb(
-                    13,
-                    13,
-                    13);
+                PaletaColores.TextoPrincipal;
 
             boton.StateCommon.Content
                 .ShortText.Font =
@@ -1539,16 +1485,10 @@ namespace ControlAutobuses.Presentacion.Vistas
                     FontStyle.Bold);
 
             boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    232,
-                    146,
-                    0);
+                PaletaColores.AccionPrincipalHover;
 
             boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    232,
-                    146,
-                    0);
+                PaletaColores.AccionPrincipalHover;
         }
 
         private static void ConfigurarBotonSecundario(
@@ -1558,16 +1498,13 @@ namespace ControlAutobuses.Presentacion.Vistas
                 Cursors.Hand;
 
             boton.StateCommon.Back.Color1 =
-                Color.White;
+                PaletaColores.Superficie;
 
             boton.StateCommon.Back.Color2 =
-                Color.White;
+                PaletaColores.Superficie;
 
             boton.StateCommon.Border.Color1 =
-                Color.FromArgb(
-                    197,
-                    208,
-                    217);
+                PaletaColores.Borde;
 
             boton.StateCommon.Border.Rounding =
                 8F;
@@ -1577,10 +1514,7 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             boton.StateCommon.Content
                 .ShortText.Color1 =
-                Color.FromArgb(
-                    20,
-                    33,
-                    61);
+                PaletaColores.Navy;
 
             boton.StateCommon.Content
                 .ShortText.Font =
@@ -1590,16 +1524,10 @@ namespace ControlAutobuses.Presentacion.Vistas
                     FontStyle.Bold);
 
             boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
+                PaletaColores.FondoHover;
 
             boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
+                PaletaColores.FondoHover;
         }
 
         private static void ConfigurarBotonPeligro(
@@ -1609,16 +1537,13 @@ namespace ControlAutobuses.Presentacion.Vistas
                 Cursors.Hand;
 
             boton.StateCommon.Back.Color1 =
-                Color.White;
+                PaletaColores.Superficie;
 
             boton.StateCommon.Back.Color2 =
-                Color.White;
+                PaletaColores.Superficie;
 
             boton.StateCommon.Border.Color1 =
-                Color.FromArgb(
-                    198,
-                    40,
-                    40);
+                PaletaColores.Error;
 
             boton.StateCommon.Border.Rounding =
                 8F;
@@ -1628,10 +1553,7 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             boton.StateCommon.Content
                 .ShortText.Color1 =
-                Color.FromArgb(
-                    198,
-                    40,
-                    40);
+                PaletaColores.Error;
 
             boton.StateCommon.Content
                 .ShortText.Font =
@@ -1641,16 +1563,10 @@ namespace ControlAutobuses.Presentacion.Vistas
                     FontStyle.Bold);
 
             boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    255,
-                    235,
-                    238);
+                PaletaColores.FondoError;
 
             boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    255,
-                    235,
-                    238);
+                PaletaColores.FondoError;
         }
 
         private void MostrarError(

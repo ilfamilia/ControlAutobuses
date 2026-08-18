@@ -347,15 +347,23 @@ namespace ControlAutobuses.Presentacion.Vistas
                 pnlEstadoVacio.Visible =
                     !hayResultados;
 
+                if (!hayResultados)
+                {
+                    bool hayChoferesRegistrados =
+                        _choferes != null
+                        &&
+                        _choferes.Count > 0;
+
+                    lblEstadoVacio.Text =
+                        hayChoferesRegistrados
+                            ? "No hay choferes que coincidan con los filtros actuales."
+                            : "Aún no hay choferes registrados.";
+                }
+
                 if (hayResultados)
                 {
-                    dgvChoferes.Rows[0].Selected =
-                        true;
-
-                    dgvChoferes.CurrentCell =
-                        dgvChoferes
-                            .Rows[0]
-                            .Cells[0];
+                    dgvChoferes.ClearSelection();
+                    dgvChoferes.CurrentCell = null;
                 }
             }
             finally
@@ -363,14 +371,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 _cargandoTabla = false;
             }
 
-            if (choferes.Count > 0)
-            {
-                CargarDetalleSeleccionado();
-            }
-            else
-            {
-                MostrarDetalle(null);
-            }
+            MostrarDetalle(null);
         }
 
         private void CargarDetalleSeleccionado()
@@ -702,12 +703,18 @@ namespace ControlAutobuses.Presentacion.Vistas
                 Iconos.Acciones.Editar(
                     Iconos.RolVisual.Secundario);
 
+            ConfigurarEstadoDeshabilitado(
+                btnEditar);
+
             ConfigurarBotonSecundario(
                 btnCambiarEstado);
 
             btnCambiarEstado.Values.Image =
                 Iconos.Acciones.CambiarEstado(
                     Iconos.RolVisual.Secundario);
+
+            ConfigurarEstadoDeshabilitado(
+                btnCambiarEstado);
 
             ConfigurarEtiquetasDetalle();
 
@@ -776,6 +783,36 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
         }
 
+        private static void ConfigurarEstadoDeshabilitado(
+            KryptonButton boton)
+        {
+            boton.StateDisabled.Back.Color1 =
+                PaletaColores.Superficie;
+
+            boton.StateDisabled.Back.Color2 =
+                PaletaColores.Superficie;
+
+            boton.StateDisabled.Border.Color1 =
+                PaletaColores.Borde;
+
+            boton.StateDisabled.Border.Color2 =
+                PaletaColores.Borde;
+
+            boton.StateDisabled.Border.Rounding =
+                8F;
+
+            boton.StateDisabled.Border.Width =
+                1;
+
+            boton.StateDisabled.Content
+                .ShortText.Color1 =
+                PaletaColores.TextoDeshabilitado;
+
+            boton.StateDisabled.Content
+                .ShortText.Color2 =
+                PaletaColores.TextoDeshabilitado;
+        }
+
         private void ConfigurarTabla()
         {
             dgvChoferes.AllowUserToAddRows = false;
@@ -812,6 +849,9 @@ namespace ControlAutobuses.Presentacion.Vistas
             dgvChoferes.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;
 
+            dgvChoferes.ScrollBars =
+                ScrollBars.Vertical;
+
             dgvChoferes.DefaultCellStyle.BackColor =
                 PaletaColores.Superficie;
 
@@ -842,11 +882,24 @@ namespace ControlAutobuses.Presentacion.Vistas
             dgvChoferes.ColumnHeadersDefaultCellStyle.ForeColor =
                 PaletaColores.TextoSecundario;
 
+            dgvChoferes.ColumnHeadersDefaultCellStyle.SelectionBackColor =
+                PaletaColores.FondoAplicacion;
+
+            dgvChoferes.ColumnHeadersDefaultCellStyle.SelectionForeColor =
+                PaletaColores.TextoSecundario;
+
             dgvChoferes.ColumnHeadersDefaultCellStyle.Font =
                 new Font(
                     "Segoe UI Semibold",
                     9F,
                     FontStyle.Bold);
+
+            dgvChoferes.ColumnHeadersDefaultCellStyle.Padding =
+                new Padding(
+                    6,
+                    0,
+                    6,
+                    0);
 
             dgvChoferes.Columns.Clear();
 
@@ -854,43 +907,43 @@ namespace ControlAutobuses.Presentacion.Vistas
                 CrearColumna(
                     "Nombre",
                     "Nombre",
-                    185));
+                    24F,
+                    DataGridViewContentAlignment.MiddleLeft));
 
             dgvChoferes.Columns.Add(
                 CrearColumna(
                     "Cedula",
                     "Cédula",
-                    115));
+                    16F,
+                    DataGridViewContentAlignment.MiddleLeft));
 
             dgvChoferes.Columns.Add(
                 CrearColumna(
                     "Licencia",
                     "Licencia",
-                    125));
+                    18F,
+                    DataGridViewContentAlignment.MiddleLeft));
 
             dgvChoferes.Columns.Add(
                 CrearColumna(
                     "Vencimiento",
                     "Vencimiento",
-                    120));
+                    16F,
+                    DataGridViewContentAlignment.MiddleCenter));
 
             dgvChoferes.Columns.Add(
                 CrearColumna(
                     "Telefono",
                     "Teléfono",
-                    115));
+                    15F,
+                    DataGridViewContentAlignment.MiddleLeft));
 
-            DataGridViewTextBoxColumn estado =
+            dgvChoferes.Columns.Add(
                 CrearColumna(
                     "Estado",
                     "Estado",
-                    90);
-
-            estado.AutoSizeMode =
-                DataGridViewAutoSizeColumnMode.Fill;
-
-            dgvChoferes.Columns.Add(
-                estado);
+                    11F,
+                    DataGridViewContentAlignment.MiddleCenter));
 
             dgvChoferes.CellFormatting +=
                 dgvChoferes_CellFormatting;
@@ -900,23 +953,43 @@ namespace ControlAutobuses.Presentacion.Vistas
             CrearColumna(
                 string nombre,
                 string encabezado,
-                int ancho)
+                float peso,
+                DataGridViewContentAlignment alineacion)
         {
-            return new DataGridViewTextBoxColumn
-            {
-                Name = nombre,
-                HeaderText = encabezado,
-                Width = ancho,
-                SortMode =
-                    DataGridViewColumnSortMode.NotSortable
-            };
+            DataGridViewTextBoxColumn columna =
+                new DataGridViewTextBoxColumn
+                {
+                    Name =
+                        nombre,
+
+                    HeaderText =
+                        encabezado,
+
+                    AutoSizeMode =
+                        DataGridViewAutoSizeColumnMode.Fill,
+
+                    FillWeight =
+                        peso,
+
+                    SortMode =
+                        DataGridViewColumnSortMode.NotSortable
+                };
+
+            columna.DefaultCellStyle.Alignment =
+                alineacion;
+
+            columna.HeaderCell.Style.Alignment =
+                alineacion;
+
+            return columna;
         }
 
         private void dgvChoferes_CellFormatting(
             object sender,
             DataGridViewCellFormattingEventArgs e)
         {
-            if (e.ColumnIndex < 0 ||
+            if (e.ColumnIndex < 0
+                ||
                 dgvChoferes
                     .Columns[e.ColumnIndex]
                     .Name != "Estado")
@@ -947,6 +1020,12 @@ namespace ControlAutobuses.Presentacion.Vistas
                 e.CellStyle.ForeColor =
                     PaletaColores.Error;
             }
+
+            e.CellStyle.SelectionBackColor =
+                e.CellStyle.BackColor;
+
+            e.CellStyle.SelectionForeColor =
+                e.CellStyle.ForeColor;
         }
 
         private void AjustarDistribucion()

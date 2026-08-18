@@ -155,8 +155,10 @@
     <Compile Include="Dialogos\dlgUsuario.Designer.cs">
       <DependentUpon>dlgUsuario.cs</DependentUpon>
     </Compile>
+    <Compile Include="Estilos\EstilosBotones.cs" />
     <Compile Include="Estilos\Iconos.cs" />
     <Compile Include="Estilos\PaletaColores.cs" />
+    <Compile Include="Estilos\TemaAplicacion.cs" />
     <Compile Include="Formularios\frmConfiguracionInicial.cs">
       <SubType>Form</SubType>
     </Compile>

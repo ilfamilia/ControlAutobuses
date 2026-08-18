@@ -4,6 +4,7 @@ using ControlAutobuses.Controladores.Seguridad;
 using ControlAutobuses.Controladores.Sesion;
 using ControlAutobuses.LogicaNegocio.Servicios;
 using ControlAutobuses.Presentacion.Formularios;
+using ControlAutobuses.Presentacion.Estilos;
 using System;
 using System.Threading;
 using System.Windows.Forms;
@@ -29,6 +30,7 @@ namespace ControlAutobuses.Presentacion
 
             try
             {
+                TemaAplicacion.Inicializar();
                 EjecutarAplicacion();
             }
             catch (Exception ex)

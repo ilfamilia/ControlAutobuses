@@ -1,0 +1,589 @@
+﻿using Krypton.Toolkit;
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace ControlAutobuses.Presentacion.Estilos
+{
+    public static class EstilosBotones
+    {
+        private static readonly Font FuenteBoton =
+            new Font(
+                "Segoe UI Semibold",
+                9F,
+                FontStyle.Bold);
+
+        private static readonly Font FuenteNavegacion =
+            new Font(
+                "Segoe UI Semibold",
+                9.5F,
+                FontStyle.Bold);
+
+        public static void AplicarPrincipal(
+            KryptonButton boton)
+        {
+            ValidarBoton(
+                boton);
+
+            ConfigurarBase(
+                boton);
+
+            boton.StateCommon.Back.Color1 =
+                PaletaColores.AccionPrincipal;
+
+            boton.StateCommon.Back.Color2 =
+                PaletaColores.AccionPrincipal;
+
+            boton.StateCommon.Border.Color1 =
+                PaletaColores.AccionPrincipal;
+
+            boton.StateCommon.Border.Color2 =
+                PaletaColores.AccionPrincipal;
+
+            boton.StateCommon.Border.Rounding =
+                8F;
+
+            boton.StateCommon.Border.Width =
+                0;
+
+            boton.StateCommon.Content
+                .ShortText.Color1 =
+                PaletaColores.TextoPrincipal;
+
+            boton.StateCommon.Content
+                .ShortText.Color2 =
+                PaletaColores.TextoPrincipal;
+
+            boton.StateTracking.Back.Color1 =
+                PaletaColores.AccionPrincipalHover;
+
+            boton.StateTracking.Back.Color2 =
+                PaletaColores.AccionPrincipalHover;
+
+            boton.StateTracking.Border.Color1 =
+                PaletaColores.AccionPrincipalHover;
+
+            boton.StateTracking.Border.Color2 =
+                PaletaColores.AccionPrincipalHover;
+
+            boton.StateTracking.Border.Rounding =
+                8F;
+
+            boton.StateTracking.Border.Width =
+                0;
+
+            boton.StateTracking.Content
+                .ShortText.Color1 =
+                PaletaColores.TextoPrincipal;
+
+            boton.StateTracking.Content
+                .ShortText.Color2 =
+                PaletaColores.TextoPrincipal;
+
+            boton.StatePressed.Back.Color1 =
+                PaletaColores.AccionPrincipalPresionado;
+
+            boton.StatePressed.Back.Color2 =
+                PaletaColores.AccionPrincipalPresionado;
+
+            boton.StatePressed.Border.Color1 =
+                PaletaColores.AccionPrincipalPresionado;
+
+            boton.StatePressed.Border.Color2 =
+                PaletaColores.AccionPrincipalPresionado;
+
+            boton.StatePressed.Border.Rounding =
+                8F;
+
+            boton.StatePressed.Border.Width =
+                0;
+
+            boton.StatePressed.Content
+                .ShortText.Color1 =
+                PaletaColores.TextoPrincipal;
+
+            boton.StatePressed.Content
+                .ShortText.Color2 =
+                PaletaColores.TextoPrincipal;
+
+            ConfigurarDeshabilitado(
+                boton);
+
+            TemaAplicacion.ActualizarBoton(
+                boton);
+        }
+
+        public static void AplicarSecundario(
+            KryptonButton boton)
+        {
+            ValidarBoton(
+                boton);
+
+            ConfigurarBase(
+                boton);
+
+            boton.StateCommon.Back.Color1 =
+                PaletaColores.Superficie;
+
+            boton.StateCommon.Back.Color2 =
+                PaletaColores.Superficie;
+
+            boton.StateCommon.Border.Color1 =
+                PaletaColores.Borde;
+
+            boton.StateCommon.Border.Color2 =
+                PaletaColores.Borde;
+
+            boton.StateCommon.Border.Rounding =
+                8F;
+
+            boton.StateCommon.Border.Width =
+                1;
+
+            boton.StateCommon.Content
+                .ShortText.Color1 =
+                PaletaColores.Navy;
+
+            boton.StateCommon.Content
+                .ShortText.Color2 =
+                PaletaColores.Navy;
+
+            boton.StateTracking.Back.Color1 =
+                PaletaColores.FondoHover;
+
+            boton.StateTracking.Back.Color2 =
+                PaletaColores.FondoHover;
+
+            boton.StateTracking.Border.Color1 =
+                PaletaColores.Borde;
+
+            boton.StateTracking.Border.Color2 =
+                PaletaColores.Borde;
+
+            boton.StateTracking.Border.Rounding =
+                8F;
+
+            boton.StateTracking.Border.Width =
+                1;
+
+            boton.StateTracking.Content
+                .ShortText.Color1 =
+                PaletaColores.Navy;
+
+            boton.StateTracking.Content
+                .ShortText.Color2 =
+                PaletaColores.Navy;
+
+            boton.StatePressed.Back.Color1 =
+                PaletaColores.FondoHover;
+
+            boton.StatePressed.Back.Color2 =
+                PaletaColores.FondoHover;
+
+            boton.StatePressed.Border.Color1 =
+                PaletaColores.Navy;
+
+            boton.StatePressed.Border.Color2 =
+                PaletaColores.Navy;
+
+            boton.StatePressed.Border.Rounding =
+                8F;
+
+            boton.StatePressed.Border.Width =
+                1;
+
+            boton.StatePressed.Content
+                .ShortText.Color1 =
+                PaletaColores.Navy;
+
+            boton.StatePressed.Content
+                .ShortText.Color2 =
+                PaletaColores.Navy;
+
+            ConfigurarDeshabilitado(
+                boton);
+
+            TemaAplicacion.ActualizarBoton(
+                boton);
+        }
+
+        public static void AplicarPeligro(
+            KryptonButton boton)
+        {
+            ValidarBoton(
+                boton);
+
+            ConfigurarBase(
+                boton);
+
+            boton.StateCommon.Back.Color1 =
+                PaletaColores.Superficie;
+
+            boton.StateCommon.Back.Color2 =
+                PaletaColores.Superficie;
+
+            boton.StateCommon.Border.Color1 =
+                PaletaColores.Error;
+
+            boton.StateCommon.Border.Color2 =
+                PaletaColores.Error;
+
+            boton.StateCommon.Border.Rounding =
+                8F;
+
+            boton.StateCommon.Border.Width =
+                1;
+
+            boton.StateCommon.Content
+                .ShortText.Color1 =
+                PaletaColores.Error;
+
+            boton.StateCommon.Content
+                .ShortText.Color2 =
+                PaletaColores.Error;
+
+            boton.StateTracking.Back.Color1 =
+                PaletaColores.FondoError;
+
+            boton.StateTracking.Back.Color2 =
+                PaletaColores.FondoError;
+
+            boton.StateTracking.Border.Color1 =
+                PaletaColores.Error;
+
+            boton.StateTracking.Border.Color2 =
+                PaletaColores.Error;
+
+            boton.StateTracking.Border.Rounding =
+                8F;
+
+            boton.StateTracking.Border.Width =
+                1;
+
+            boton.StateTracking.Content
+                .ShortText.Color1 =
+                PaletaColores.Error;
+
+            boton.StateTracking.Content
+                .ShortText.Color2 =
+                PaletaColores.Error;
+
+            boton.StatePressed.Back.Color1 =
+                PaletaColores.FondoError;
+
+            boton.StatePressed.Back.Color2 =
+                PaletaColores.FondoError;
+
+            boton.StatePressed.Border.Color1 =
+                PaletaColores.Error;
+
+            boton.StatePressed.Border.Color2 =
+                PaletaColores.Error;
+
+            boton.StatePressed.Border.Rounding =
+                8F;
+
+            boton.StatePressed.Border.Width =
+                1;
+
+            boton.StatePressed.Content
+                .ShortText.Color1 =
+                PaletaColores.Error;
+
+            boton.StatePressed.Content
+                .ShortText.Color2 =
+                PaletaColores.Error;
+
+            ConfigurarDeshabilitado(
+                boton);
+
+            TemaAplicacion.ActualizarBoton(
+                boton);
+        }
+
+        public static void AplicarNavegacion(
+            KryptonButton boton)
+        {
+            ValidarBoton(
+                boton);
+
+            ConfigurarNavegacionBase(
+                boton);
+
+            ConfigurarEstadosNavegacion(
+                boton,
+                PaletaColores.Navy,
+                PaletaColores.TextoSecundario,
+                PaletaColores.TextoSecundario,
+                PaletaColores.TextoSobreOscuro);
+
+            TemaAplicacion.ActualizarBoton(
+                boton);
+        }
+
+        public static void AplicarNavegacionSeleccionada(
+            KryptonButton boton)
+        {
+            ValidarBoton(
+                boton);
+
+            ConfigurarNavegacionBase(
+                boton);
+
+            ConfigurarEstadosNavegacion(
+                boton,
+                PaletaColores.AccionPrincipal,
+                PaletaColores.AccionPrincipalHover,
+                PaletaColores.AccionPrincipalPresionado,
+                PaletaColores.TextoPrincipal);
+
+            TemaAplicacion.ActualizarBoton(
+                boton);
+        }
+
+        public static void AplicarControlVentana(
+            KryptonButton boton)
+        {
+            ValidarBoton(
+                boton);
+
+            ConfigurarControlVentanaBase(
+                boton);
+
+            ConfigurarEstadosControlVentana(
+                boton,
+                PaletaColores.TextoSecundario,
+                PaletaColores.TextoSecundario);
+
+            TemaAplicacion.ActualizarBoton(
+                boton);
+        }
+
+        public static void AplicarCerrarVentana(
+            KryptonButton boton)
+        {
+            ValidarBoton(
+                boton);
+
+            ConfigurarControlVentanaBase(
+                boton);
+
+            ConfigurarEstadosControlVentana(
+                boton,
+                PaletaColores.Error,
+                PaletaColores.Error);
+
+            TemaAplicacion.ActualizarBoton(
+                boton);
+        }
+
+        private static void ConfigurarNavegacionBase(
+            KryptonButton boton)
+        {
+            boton.Cursor =
+                Cursors.Hand;
+
+            boton.StateCommon.Border.Rounding =
+                8F;
+
+            boton.StateCommon.Border.Width =
+                0;
+
+            boton.StateCommon.Content
+                .ShortText.Font =
+                FuenteNavegacion;
+
+            boton.StateCommon.Content
+                .ShortText.TextH =
+                PaletteRelativeAlign.Near;
+
+            boton.StateCommon.Content
+                .Image.ImageH =
+                PaletteRelativeAlign.Near;
+
+            boton.StateCommon.Content.Padding =
+                new Padding(
+                    12,
+                    0,
+                    0,
+                    0);
+        }
+
+        private static void ConfigurarEstadosNavegacion(
+            KryptonButton boton,
+            Color fondoNormal,
+            Color fondoHover,
+            Color fondoPresionado,
+            Color texto)
+        {
+            boton.StateCommon.Back.Color1 =
+                fondoNormal;
+
+            boton.StateCommon.Back.Color2 =
+                fondoNormal;
+
+            boton.StateCommon.Border.Color1 =
+                fondoNormal;
+
+            boton.StateCommon.Border.Color2 =
+                fondoNormal;
+
+            boton.StateCommon.Border.Rounding =
+                8F;
+
+            boton.StateCommon.Border.Width =
+                0;
+
+            boton.StateCommon.Content
+                .ShortText.Color1 =
+                texto;
+
+            boton.StateCommon.Content
+                .ShortText.Color2 =
+                texto;
+
+            boton.StateTracking.Back.Color1 =
+                fondoHover;
+
+            boton.StateTracking.Back.Color2 =
+                fondoHover;
+
+            boton.StateTracking.Border.Color1 =
+                fondoHover;
+
+            boton.StateTracking.Border.Color2 =
+                fondoHover;
+
+            boton.StateTracking.Border.Rounding =
+                8F;
+
+            boton.StateTracking.Border.Width =
+                0;
+
+            boton.StateTracking.Content
+                .ShortText.Color1 =
+                texto;
+
+            boton.StateTracking.Content
+                .ShortText.Color2 =
+                texto;
+
+            boton.StatePressed.Back.Color1 =
+                fondoPresionado;
+
+            boton.StatePressed.Back.Color2 =
+                fondoPresionado;
+
+            boton.StatePressed.Border.Color1 =
+                fondoPresionado;
+
+            boton.StatePressed.Border.Color2 =
+                fondoPresionado;
+
+            boton.StatePressed.Border.Rounding =
+                8F;
+
+            boton.StatePressed.Border.Width =
+                0;
+
+            boton.StatePressed.Content
+                .ShortText.Color1 =
+                texto;
+
+            boton.StatePressed.Content
+                .ShortText.Color2 =
+                texto;
+        }
+
+        private static void ConfigurarControlVentanaBase(
+            KryptonButton boton)
+        {
+            boton.Cursor =
+                Cursors.Hand;
+
+            boton.StateCommon.Back.Color1 =
+                PaletaColores.Navy;
+
+            boton.StateCommon.Back.Color2 =
+                PaletaColores.Navy;
+
+            boton.StateCommon.Border.Width =
+                0;
+
+            boton.StateTracking.Border.Width =
+                0;
+
+            boton.StatePressed.Border.Width =
+                0;
+        }
+
+        private static void ConfigurarEstadosControlVentana(
+            KryptonButton boton,
+            Color fondoHover,
+            Color fondoPresionado)
+        {
+            boton.StateTracking.Back.Color1 =
+                fondoHover;
+
+            boton.StateTracking.Back.Color2 =
+                fondoHover;
+
+            boton.StatePressed.Back.Color1 =
+                fondoPresionado;
+
+            boton.StatePressed.Back.Color2 =
+                fondoPresionado;
+        }
+
+        private static void ConfigurarBase(
+            KryptonButton boton)
+        {
+            boton.Cursor =
+                Cursors.Hand;
+
+            boton.StateCommon.Content
+                .ShortText.Font =
+                FuenteBoton;
+        }
+
+        private static void ConfigurarDeshabilitado(
+            KryptonButton boton)
+        {
+            boton.StateDisabled.Back.Color1 =
+                PaletaColores.Superficie;
+
+            boton.StateDisabled.Back.Color2 =
+                PaletaColores.Superficie;
+
+            boton.StateDisabled.Border.Color1 =
+                PaletaColores.Borde;
+
+            boton.StateDisabled.Border.Color2 =
+                PaletaColores.Borde;
+
+            boton.StateDisabled.Border.Rounding =
+                8F;
+
+            boton.StateDisabled.Border.Width =
+                1;
+
+            boton.StateDisabled.Content
+                .ShortText.Color1 =
+                PaletaColores.TextoDeshabilitado;
+
+            boton.StateDisabled.Content
+                .ShortText.Color2 =
+                PaletaColores.TextoDeshabilitado;
+        }
+
+        private static void ValidarBoton(
+            KryptonButton boton)
+        {
+            if (boton == null)
+            {
+                throw new ArgumentNullException(
+                    nameof(boton));
+            }
+        }
+    }
+}

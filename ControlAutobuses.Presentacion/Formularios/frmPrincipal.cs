@@ -41,6 +41,7 @@ namespace ControlAutobuses.Presentacion.Formularios
         {
             InitializeComponent();
             ConfigurarBotonesNavegacion();
+            ConfigurarBotonesVentana();
             ConfigurarIconos();
         }
 
@@ -185,72 +186,29 @@ namespace ControlAutobuses.Presentacion.Formularios
 
             foreach (KryptonButton boton in botones)
             {
-                boton.Cursor =
-                    Cursors.Hand;
-
-                boton.StateCommon.Back.Color1 =
-                    Color.FromArgb(
-                        20,
-                        33,
-                        61);
-
-                boton.StateCommon.Back.Color2 =
-                    Color.FromArgb(
-                        20,
-                        33,
-                        61);
-
-                boton.StateCommon.Border.Rounding =
-                    8F;
-
-                boton.StateCommon.Border.Width =
-                    0;
-
-                boton.StateCommon.Content
-                    .ShortText.Color1 =
-                    Color.White;
-
-                boton.StateCommon.Content
-                    .ShortText.Font =
-                    new Font(
-                        "Segoe UI Semibold",
-                        9.5F,
-                        FontStyle.Bold);
-
-                boton.StateCommon.Content
-                    .ShortText.TextH =
-                    PaletteRelativeAlign.Near;
-
-                boton.StateCommon.Content
-                    .Image.ImageH =
-                    PaletteRelativeAlign.Near;
-
-                boton.StateCommon.Content.Padding =
-                    new Padding(
-                        12,
-                        0,
-                        0,
-                        0);
-
-                boton.StateTracking.Back.Color1 =
-                    Color.FromArgb(
-                        64,
-                        91,
-                        115);
-
-                boton.StateTracking.Back.Color2 =
-                    Color.FromArgb(
-                        64,
-                        91,
-                        115);
+                EstilosBotones.AplicarNavegacion(
+                    boton);
             }
 
             btnCerrarSesion.StateCommon.Content
                 .ShortText.Color1 =
-                Color.FromArgb(
-                    197,
-                    208,
-                    217);
+                PaletaColores.Borde;
+
+            btnCerrarSesion.StateCommon.Content
+                .ShortText.Color2 =
+                PaletaColores.Borde;
+        }
+
+        private void ConfigurarBotonesVentana()
+        {
+            EstilosBotones.AplicarControlVentana(
+                btnMinimizar);
+
+            EstilosBotones.AplicarControlVentana(
+                btnMaximizar);
+
+            EstilosBotones.AplicarCerrarVentana(
+                btnCerrar);
         }
 
         private void ConfigurarIconos()
@@ -710,24 +668,8 @@ namespace ControlAutobuses.Presentacion.Formularios
         {
             RestablecerBotonesNavegacion();
 
-            botonSeleccionado.StateCommon.Back.Color1 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            botonSeleccionado.StateCommon.Back.Color2 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            botonSeleccionado.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    13,
-                    13,
-                    13);
+            EstilosBotones.AplicarNavegacionSeleccionada(
+                botonSeleccionado);
 
             lblTituloVista.Text =
                 titulo;
@@ -750,21 +692,8 @@ namespace ControlAutobuses.Presentacion.Formularios
 
             foreach (KryptonButton boton in botones)
             {
-                boton.StateCommon.Back.Color1 =
-                    Color.FromArgb(
-                        20,
-                        33,
-                        61);
-
-                boton.StateCommon.Back.Color2 =
-                    Color.FromArgb(
-                        20,
-                        33,
-                        61);
-
-                boton.StateCommon.Content
-                    .ShortText.Color1 =
-                    Color.White;
+                EstilosBotones.AplicarNavegacion(
+                    boton);
             }
         }
 

@@ -97,13 +97,19 @@ namespace ControlAutobuses.Presentacion.Dialogos
             cmbEstado.SelectedIndex = -1;
         }
 
-        private void CargarAutobus()
+        private void CargarAutobus(
+            bool conservarMensaje = false)
         {
-            OcultarError();
+            if (!conservarMensaje)
+            {
+                OcultarError();
+            }
 
             try
             {
                 EstablecerCargando(true);
+
+                _autobusActual = null;
 
                 _autobusActual =
                     _autobusControlador.ObtenerPorId(
@@ -143,7 +149,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 MostrarError(ex.Message);
                 btnGuardar.Enabled = false;
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cargar la información del autobús.");
@@ -280,12 +286,13 @@ namespace ControlAutobuses.Presentacion.Dialogos
             catch (ExcepcionNegocio ex)
             {
                 MostrarError(ex.Message);
+                CargarAutobus(true);
             }
             catch (UnauthorizedAccessException ex)
             {
                 MostrarError(ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cambiar el estado operativo del autobús.");

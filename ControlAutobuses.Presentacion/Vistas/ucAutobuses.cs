@@ -6,6 +6,7 @@ using ControlAutobuses.Presentacion.Dialogos;
 using Krypton.Toolkit;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -81,18 +82,6 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             btnEstadoOperativo.Click +=
                 btnEstadoOperativo_Click;
-        }
-
-        private void ucAutobuses_Load(
-            object sender,
-            EventArgs e)
-        {
-            if (_autobusControlador == null)
-            {
-                return;
-            }
-
-            CargarAutobuses();
         }
 
         private void ucAutobuses_SizeChanged(
@@ -282,7 +271,7 @@ namespace ControlAutobuses.Presentacion.Vistas
             {
                 MostrarError(ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No se pudieron cargar los autobuses.");
@@ -503,7 +492,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 MostrarError(ex.Message);
                 MostrarDetalle(null);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No se pudo cargar el detalle del autobús.");
@@ -817,7 +806,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 MostrarError(ex.Message);
                 ActualizarAcciones(autobus);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cambiar el estado administrativo del autobús.");

@@ -637,9 +637,6 @@
                 new System.Windows.Forms.Padding(24);
             this.Size =
                 new System.Drawing.Size(1100, 700);
-            this.Load +=
-                new System.EventHandler(
-                    this.ucAutobuses_Load);
             this.SizeChanged +=
                 new System.EventHandler(
                     this.ucAutobuses_SizeChanged);

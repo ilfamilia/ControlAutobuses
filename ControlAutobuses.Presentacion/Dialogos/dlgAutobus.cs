@@ -111,6 +111,8 @@ namespace ControlAutobuses.Presentacion.Dialogos
             nudKilometraje.ThousandsSeparator = true;
 
             dtpFechaAdquisicion.ShowCheckBox = true;
+            dtpFechaAdquisicion.MaxDate =
+                DateTime.Today;
             dtpFechaAdquisicion.Checked = false;
             dtpFechaAdquisicion.Value =
                 DateTime.Today;
@@ -184,7 +186,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 MostrarError(ex.Message);
                 btnGuardar.Enabled = false;
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cargar la información del autobús.");
@@ -307,7 +309,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
             {
                 MostrarError(ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     EsEdicion
@@ -393,6 +395,16 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     "El kilometraje no puede ser negativo.");
 
                 nudKilometraje.Focus();
+                return false;
+            }
+
+            if (dtpFechaAdquisicion.Checked &&
+                dtpFechaAdquisicion.Value.Date > DateTime.Today)
+            {
+                MostrarError(
+                    "La fecha de adquisición del autobús no puede ser futura.");
+
+                dtpFechaAdquisicion.Focus();
                 return false;
             }
 

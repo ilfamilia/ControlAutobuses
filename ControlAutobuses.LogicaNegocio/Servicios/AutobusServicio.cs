@@ -220,6 +220,13 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
                     "El kilometraje del autobús no puede ser negativo.");
             }
 
+            if (autobus.FechaAdquisicion.HasValue &&
+                autobus.FechaAdquisicion.Value.Date > DateTime.Today)
+            {
+                throw new ExcepcionNegocio(
+                    "La fecha de adquisición del autobús no puede ser futura.");
+            }
+
             if (string.IsNullOrWhiteSpace(autobus.Estado))
             {
                 throw new ExcepcionNegocio(

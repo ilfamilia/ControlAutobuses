@@ -2,6 +2,7 @@
 using ControlAutobuses.Controladores.Seguridad;
 using ControlAutobuses.Controladores.Sesion;
 using ControlAutobuses.Presentacion.Dialogos;
+using ControlAutobuses.Presentacion.Estilos;
 using ControlAutobuses.Presentacion.Vistas;
 using Krypton.Toolkit;
 using System;
@@ -40,6 +41,7 @@ namespace ControlAutobuses.Presentacion.Formularios
         {
             InitializeComponent();
             ConfigurarBotonesNavegacion();
+            ConfigurarIconos();
         }
 
         public frmPrincipal(
@@ -219,6 +221,10 @@ namespace ControlAutobuses.Presentacion.Formularios
                     .ShortText.TextH =
                     PaletteRelativeAlign.Near;
 
+                boton.StateCommon.Content
+                    .Image.ImageH =
+                    PaletteRelativeAlign.Near;
+
                 boton.StateCommon.Content.Padding =
                     new Padding(
                         12,
@@ -245,6 +251,62 @@ namespace ControlAutobuses.Presentacion.Formularios
                     197,
                     208,
                     217);
+        }
+
+        private void ConfigurarIconos()
+        {
+            btnDashboard.Values.Image =
+                Iconos.Navegacion.Dashboard;
+
+            btnAsignaciones.Values.Image =
+                Iconos.Navegacion.Asignaciones;
+
+            btnChoferes.Values.Image =
+                Iconos.Navegacion.Choferes;
+
+            btnAutobuses.Values.Image =
+                Iconos.Navegacion.Autobuses;
+
+            btnRutas.Values.Image =
+                Iconos.Navegacion.Rutas;
+
+            btnUsuarios.Values.Image =
+                Iconos.Navegacion.Usuarios;
+
+            btnCambiarContrasena.Values.Image =
+                Iconos.Navegacion.CambiarContrasena;
+
+            btnCerrarSesion.Values.Image =
+                Iconos.Navegacion.CerrarSesion;
+
+            btnMinimizar.Values.Text =
+                string.Empty;
+
+            btnMaximizar.Values.Text =
+                string.Empty;
+
+            btnCerrar.Values.Text =
+                string.Empty;
+
+            btnMinimizar.Values.Image =
+                Iconos.Ventana.Minimizar;
+
+            btnCerrar.Values.Image =
+                Iconos.Ventana.Cerrar;
+
+            btnMinimizar.StateCommon.Content
+                .Image.ImageH =
+                PaletteRelativeAlign.Center;
+
+            btnMaximizar.StateCommon.Content
+                .Image.ImageH =
+                PaletteRelativeAlign.Center;
+
+            btnCerrar.StateCommon.Content
+                .Image.ImageH =
+                PaletteRelativeAlign.Center;
+
+            ActualizarBotonMaximizar();
         }
 
         private void frmPrincipal_Load(
@@ -336,11 +398,11 @@ namespace ControlAutobuses.Presentacion.Formularios
 
         private void ActualizarBotonMaximizar()
         {
-            btnMaximizar.Values.Text =
+            btnMaximizar.Values.Image =
                 WindowState ==
                 FormWindowState.Maximized
-                    ? "❐"
-                    : "□";
+                    ? Iconos.Ventana.Restaurar
+                    : Iconos.Ventana.Maximizar;
         }
 
         private void btnCerrar_Click(

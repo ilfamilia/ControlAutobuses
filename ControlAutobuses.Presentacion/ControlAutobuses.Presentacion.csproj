@@ -219,6 +219,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
@@ -257,10 +258,22 @@
     <Folder Include="Recursos\Iconos\Acciones\" />
     <Folder Include="Recursos\Iconos\Estados\" />
     <Folder Include="Recursos\Iconos\Fuente\" />
-    <Folder Include="Recursos\Iconos\Navegacion\" />
-    <Folder Include="Recursos\Iconos\Ventana\" />
     <Folder Include="Recursos\Imagenes\" />
     <Folder Include="Recursos\Logo\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Recursos\Iconos\Navegacion\asignaciones.png" />
+    <Content Include="Recursos\Iconos\Navegacion\autobuses.png" />
+    <Content Include="Recursos\Iconos\Navegacion\cambiar-contrasena.png" />
+    <Content Include="Recursos\Iconos\Navegacion\cerrar-sesion.png" />
+    <Content Include="Recursos\Iconos\Navegacion\choferes.png" />
+    <Content Include="Recursos\Iconos\Navegacion\dashboard.png" />
+    <Content Include="Recursos\Iconos\Navegacion\rutas.png" />
+    <Content Include="Recursos\Iconos\Navegacion\usuarios.png" />
+    <Content Include="Recursos\Iconos\Ventana\cerrar.png" />
+    <Content Include="Recursos\Iconos\Ventana\maximizar.png" />
+    <Content Include="Recursos\Iconos\Ventana\minimizar.png" />
+    <Content Include="Recursos\Iconos\Ventana\restaurar.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

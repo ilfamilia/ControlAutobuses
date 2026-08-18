@@ -126,6 +126,8 @@ namespace ControlAutobuses.Presentacion.Dialogos
         {
             OcultarMensaje();
 
+            bool cargaExitosa = false;
+
             try
             {
                 _cargandoRecursos = true;
@@ -148,6 +150,8 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 CargarChoferes(choferes);
                 CargarAutobuses(autobuses);
                 CargarRutas(rutas);
+
+                cargaExitosa = true;
             }
             catch (ExcepcionNegocio ex)
             {
@@ -171,7 +175,14 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 ActualizarResumenAutobus();
                 ActualizarResumenRuta();
 
-                ActualizarEstadoFormulario();
+                if (cargaExitosa)
+                {
+                    ActualizarEstadoFormulario();
+                }
+                else
+                {
+                    btnCrear.Enabled = false;
+                }
             }
         }
 

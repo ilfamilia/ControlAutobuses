@@ -63,6 +63,13 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 MostrarError(ex.Message);
                 btnCambiarContrasena.Enabled = true;
             }
+            catch (SqlException)
+            {
+                MostrarError(
+                    "No fue posible cambiar la contraseña. Inténtalo nuevamente.");
+
+                btnCambiarContrasena.Enabled = true;
+            }
         }
 
         private void btnMostrarContrasenas_Click(

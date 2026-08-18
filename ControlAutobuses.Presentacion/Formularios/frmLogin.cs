@@ -4,6 +4,7 @@ using ControlAutobuses.LogicaNegocio.Excepciones;
 using ControlAutobuses.Presentacion.Dialogos;
 using Krypton.Toolkit;
 using System;
+using System.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace ControlAutobuses.Presentacion.Formularios
@@ -65,6 +66,16 @@ namespace ControlAutobuses.Presentacion.Formularios
             catch (ExcepcionNegocio ex)
             {
                 MostrarError(ex.Message);
+
+                btnIniciarSesion.Enabled = true;
+
+                txtContrasena.Clear();
+                txtContrasena.Focus();
+            }
+            catch (SqlException)
+            {
+                MostrarError(
+                    "No fue posible iniciar sesión. Verifica la conexión con la base de datos e inténtalo nuevamente.");
 
                 btnIniciarSesion.Enabled = true;
 

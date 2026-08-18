@@ -4,6 +4,7 @@ using ControlAutobuses.LogicaNegocio.Excepciones;
 using Krypton.Toolkit;
 using System;
 using System.Data.SqlClient;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace ControlAutobuses.Presentacion.Formularios
@@ -49,6 +50,13 @@ namespace ControlAutobuses.Presentacion.Formularios
                 MostrarError(ex.Message);
                 btnCrearAdministrador.Enabled = true;
             }
+            catch (SqlException)
+            {
+                MostrarError(
+                    "No fue posible completar la configuración inicial. Verifica la conexión con la base de datos e inténtalo nuevamente.");
+
+                btnCrearAdministrador.Enabled = true;
+            }
         }
 
         private void MostrarResultado()
@@ -79,10 +87,22 @@ namespace ControlAutobuses.Presentacion.Formularios
                 return;
             }
 
-            Clipboard.SetText(
-                _credencialTemporal.ContrasenaTemporal);
+            try
+            {
+                Clipboard.SetText(
+                    _credencialTemporal.ContrasenaTemporal);
 
-            btnCopiar.Values.Text = "Copiada";
+                btnCopiar.Values.Text = "Copiada";
+            }
+            catch (ExternalException)
+            {
+                MessageBox.Show(
+                    this,
+                    "No fue posible copiar la contraseña temporal al portapapeles.",
+                    "No se pudo copiar",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
         }
 
         private void btnFinalizar_Click(

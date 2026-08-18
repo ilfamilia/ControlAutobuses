@@ -79,6 +79,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
             EventArgs e)
         {
             ActualizarDescripcionEstado();
+            ActualizarEstadoBotonGuardar();
         }
 
         private void ConfigurarEstados()
@@ -442,9 +443,28 @@ namespace ControlAutobuses.Presentacion.Dialogos
             }
             else
             {
-                btnGuardar.Enabled =
-                    _autobusActual != null;
+                ActualizarEstadoBotonGuardar();
             }
+        }
+
+        private void ActualizarEstadoBotonGuardar()
+        {
+            if (_guardando ||
+                _autobusActual == null ||
+                cmbEstado.SelectedIndex < 0)
+            {
+                btnGuardar.Enabled = false;
+                return;
+            }
+
+            EstadoAutobus estadoSeleccionado =
+                ObtenerEstadoSeleccionado();
+
+            btnGuardar.Enabled =
+                !string.Equals(
+                    _autobusActual.Estado,
+                    estadoSeleccionado.ToString(),
+                    StringComparison.OrdinalIgnoreCase);
         }
 
         private void ConfigurarEstilos()

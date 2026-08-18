@@ -483,7 +483,6 @@
             this.Controls.Add(this.pnlBarraSuperior);
             this.Name = "ucUsuarios";
             this.Size = new System.Drawing.Size(1180, 720);
-            this.Load += new System.EventHandler(this.ucUsuarios_Load);
             this.SizeChanged += new System.EventHandler(this.ucUsuarios_SizeChanged);
             this.pnlBarraSuperior.ResumeLayout(false);
             this.pnlBarraSuperior.PerformLayout();

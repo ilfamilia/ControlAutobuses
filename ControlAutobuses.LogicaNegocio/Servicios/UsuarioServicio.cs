@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using ControlAutobuses.AccesoDatos.Contratos;
 using ControlAutobuses.Entidades.DTOs;
 using ControlAutobuses.Entidades.Entidades;
@@ -34,8 +35,25 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
 
             usuario.DebeCambiarContrasena = true;
 
-            int idUsuario =
-                _usuarioRepositorio.Insertar(usuario);
+            int idUsuario;
+
+            try
+            {
+                idUsuario =
+                    _usuarioRepositorio.Insertar(usuario);
+            }
+            catch (SqlException ex)
+                when (ex.Number == 50004)
+            {
+                throw new ExcepcionNegocio(
+                    "El nombre de usuario ya se encuentra registrado.");
+            }
+            catch (SqlException ex)
+                when (ex.Number == 50005)
+            {
+                throw new ExcepcionNegocio(
+                    "El rol especificado no existe.");
+            }
 
             return new CredencialTemporalDto
             {
@@ -56,7 +74,28 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
             ValidarIdUsuario(usuario.IdUsuario);
             ValidarUsuario(usuario);
 
-            _usuarioRepositorio.Actualizar(usuario);
+            try
+            {
+                _usuarioRepositorio.Actualizar(usuario);
+            }
+            catch (SqlException ex)
+                when (ex.Number == 50006)
+            {
+                throw new ExcepcionNegocio(
+                    "El usuario especificado no existe.");
+            }
+            catch (SqlException ex)
+                when (ex.Number == 50009)
+            {
+                throw new ExcepcionNegocio(
+                    "El nombre de usuario ya pertenece a otro usuario.");
+            }
+            catch (SqlException ex)
+                when (ex.Number == 50010)
+            {
+                throw new ExcepcionNegocio(
+                    "El rol especificado no existe.");
+            }
         }
 
         public void CambiarEstado(
@@ -65,9 +104,18 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
         {
             ValidarIdUsuario(idUsuario);
 
-            _usuarioRepositorio.CambiarEstado(
-                idUsuario,
-                estaActivo);
+            try
+            {
+                _usuarioRepositorio.CambiarEstado(
+                    idUsuario,
+                    estaActivo);
+            }
+            catch (SqlException ex)
+                when (ex.Number == 50011)
+            {
+                throw new ExcepcionNegocio(
+                    "El usuario especificado no existe.");
+            }
         }
 
         public void CambiarMiContrasena(
@@ -160,9 +208,18 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
                 ContrasenaHash.Generar(
                     contrasenaTemporal);
 
-            _usuarioRepositorio.RestablecerContrasena(
-                idUsuario,
-                hashTemporal);
+            try
+            {
+                _usuarioRepositorio.RestablecerContrasena(
+                    idUsuario,
+                    hashTemporal);
+            }
+            catch (SqlException ex)
+                when (ex.Number == 50015)
+            {
+                throw new ExcepcionNegocio(
+                    "El usuario especificado no existe.");
+            }
 
             return new CredencialTemporalDto
             {
@@ -283,9 +340,20 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
                 DebeCambiarContrasena = true
             };
 
-            int idUsuario =
-                _usuarioRepositorio
-                    .CrearAdministradorInicial(usuario);
+            int idUsuario;
+
+            try
+            {
+                idUsuario =
+                    _usuarioRepositorio
+                        .CrearAdministradorInicial(usuario);
+            }
+            catch (SqlException ex)
+                when (ex.Number == 50021)
+            {
+                throw new ExcepcionNegocio(
+                    "La configuración inicial ya fue completada.");
+            }
 
             return new CredencialTemporalDto
             {

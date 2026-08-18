@@ -8,6 +8,7 @@ using ControlAutobuses.Presentacion.Dialogos;
 using Krypton.Toolkit;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -89,19 +90,6 @@ namespace ControlAutobuses.Presentacion.Vistas
             {
                 CargarDatos();
             }
-        }
-
-        private void ucUsuarios_Load(
-            object sender,
-            EventArgs e)
-        {
-            if (_usuarioControlador == null ||
-                _rolControlador == null)
-            {
-                return;
-            }
-
-            CargarDatos();
         }
 
         private void ucUsuarios_SizeChanged(
@@ -257,7 +245,7 @@ namespace ControlAutobuses.Presentacion.Vistas
             {
                 MostrarError(ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No se pudieron cargar los usuarios.");
@@ -498,7 +486,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 MostrarError(ex.Message);
                 MostrarDetalle(null);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No se pudo cargar el detalle del usuario.");
@@ -723,8 +711,6 @@ namespace ControlAutobuses.Presentacion.Vistas
                     string nombreUsuario =
                         dialogo.NombreUsuarioGuardado;
 
-                    CargarDatos();
-
                     if (credencial == null ||
                         string.IsNullOrWhiteSpace(
                             nombreUsuario))
@@ -732,6 +718,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                         MostrarError(
                             "El usuario fue registrado, pero no fue posible mostrar su credencial temporal.");
 
+                        CargarDatos();
                         return;
                     }
 
@@ -744,6 +731,8 @@ namespace ControlAutobuses.Presentacion.Vistas
                         dialogoCredencial.ShowDialog(
                             FindForm());
                     }
+
+                    CargarDatos();
                 }
             }
             catch (ExcepcionNegocio ex)
@@ -754,7 +743,7 @@ namespace ControlAutobuses.Presentacion.Vistas
             {
                 MostrarError(ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible completar el registro del usuario.");
@@ -811,7 +800,7 @@ namespace ControlAutobuses.Presentacion.Vistas
             {
                 MostrarError(ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible actualizar el usuario.");
@@ -884,10 +873,6 @@ namespace ControlAutobuses.Presentacion.Vistas
                     return;
                 }
 
-                CargarDatos();
-                SeleccionarUsuario(
-                    usuario.IdUsuario);
-
                 using (dlgCredencialTemporal
                     dialogoCredencial =
                         new dlgCredencialTemporal(
@@ -897,6 +882,10 @@ namespace ControlAutobuses.Presentacion.Vistas
                     dialogoCredencial.ShowDialog(
                         FindForm());
                 }
+
+                CargarDatos();
+                SeleccionarUsuario(
+                    usuario.IdUsuario);
             }
             catch (ExcepcionNegocio ex)
             {
@@ -908,7 +897,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 MostrarError(ex.Message);
                 ActualizarAcciones(usuario);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible restablecer la contraseña del usuario.");
@@ -1023,7 +1012,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 MostrarError(ex.Message);
                 ActualizarAcciones(usuario);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cambiar el estado del usuario.");

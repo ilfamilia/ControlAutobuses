@@ -2,6 +2,7 @@
 using Krypton.Toolkit;
 using System;
 using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace ControlAutobuses.Presentacion.Dialogos
@@ -90,7 +91,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     "Contraseña copiada al portapapeles.",
                     true);
             }
-            catch (Exception)
+            catch (ExternalException)
             {
                 MostrarEstado(
                     "No fue posible copiar la contraseña al portapapeles.",

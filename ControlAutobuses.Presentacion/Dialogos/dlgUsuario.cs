@@ -6,6 +6,7 @@ using ControlAutobuses.LogicaNegocio.Excepciones;
 using Krypton.Toolkit;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -174,7 +175,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 MostrarError(
                     ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cargar los datos necesarios para el usuario.");
@@ -361,7 +362,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 btnGuardar.Enabled =
                     true;
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     EsEdicion

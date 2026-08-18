@@ -236,7 +236,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 btnGuardar.Enabled =
                     false;
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cargar los datos de la ruta.");
@@ -306,7 +306,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 btnGuardar.Enabled =
                     true;
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     EsEdicion

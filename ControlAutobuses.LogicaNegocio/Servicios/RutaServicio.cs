@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using ControlAutobuses.AccesoDatos.Contratos;
 using ControlAutobuses.Entidades.Entidades;
 using ControlAutobuses.LogicaNegocio.Excepciones;
@@ -56,9 +57,18 @@ namespace ControlAutobuses.LogicaNegocio.Servicios
         {
             ValidarIdRuta(idRuta);
 
-            _rutaRepositorio.CambiarEstado(
-                idRuta,
-                estaActiva);
+            try
+            {
+                _rutaRepositorio.CambiarEstado(
+                    idRuta,
+                    estaActiva);
+            }
+            catch (SqlException ex)
+                when (ex.Number == 50317)
+            {
+                throw new ExcepcionNegocio(
+                    "No se puede desactivar la ruta porque tiene una asignación activa.");
+            }
         }
 
         public Ruta ObtenerPorId(int idRuta)

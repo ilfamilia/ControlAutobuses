@@ -6,6 +6,7 @@ using ControlAutobuses.Presentacion.Dialogos;
 using Krypton.Toolkit;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -69,18 +70,6 @@ namespace ControlAutobuses.Presentacion.Vistas
             {
                 CargarRutas();
             }
-        }
-
-        private void ucRutas_Load(
-            object sender,
-            EventArgs e)
-        {
-            if (_rutaControlador == null)
-            {
-                return;
-            }
-
-            CargarRutas();
         }
 
         private void ucRutas_SizeChanged(
@@ -189,7 +178,7 @@ namespace ControlAutobuses.Presentacion.Vistas
             {
                 MostrarError(ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No se pudieron cargar las rutas.");
@@ -367,7 +356,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 MostrarError(ex.Message);
                 MostrarDetalle(null);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No se pudo cargar el detalle de la ruta.");
@@ -652,7 +641,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 MostrarError(ex.Message);
                 ActualizarAcciones(ruta);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cambiar el estado de la ruta.");

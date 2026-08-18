@@ -473,7 +473,6 @@
             this.Controls.Add(this.pnlBarraSuperior);
             this.Name = "ucRutas";
             this.Size = new System.Drawing.Size(1100, 700);
-            this.Load += new System.EventHandler(this.ucRutas_Load);
             this.SizeChanged += new System.EventHandler(this.ucRutas_SizeChanged);
             this.pnlBarraSuperior.ResumeLayout(false);
             this.pnlBarraSuperior.PerformLayout();

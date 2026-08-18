@@ -6,6 +6,7 @@ using ControlAutobuses.Presentacion.Dialogos;
 using Krypton.Toolkit;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -36,6 +37,7 @@ namespace ControlAutobuses.Presentacion.Vistas
             _asignaciones;
 
         private bool _cargandoTabla;
+        private bool _actualizandoFiltroEstado;
 
         public ucAsignaciones()
         {
@@ -119,18 +121,6 @@ namespace ControlAutobuses.Presentacion.Vistas
                 btnCancelar_Click;
         }
 
-        private void ucAsignaciones_Load(
-            object sender,
-            EventArgs e)
-        {
-            if (_asignacionControlador == null)
-            {
-                return;
-            }
-
-            CargarAsignaciones();
-        }
-
         private void ucAsignaciones_SizeChanged(
             object sender,
             EventArgs e)
@@ -184,6 +174,11 @@ namespace ControlAutobuses.Presentacion.Vistas
             object sender,
             EventArgs e)
         {
+            if (_actualizandoFiltroEstado)
+            {
+                return;
+            }
+
             AplicarFiltros();
         }
 
@@ -353,7 +348,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 MostrarError(
                     ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No se pudieron cargar las asignaciones.");
@@ -389,37 +384,49 @@ namespace ControlAutobuses.Presentacion.Vistas
                         x => x)
                     .ToList();
 
+            _actualizandoFiltroEstado =
+                true;
+
             cmbEstado.BeginUpdate();
-            cmbEstado.Items.Clear();
 
-            cmbEstado.Items.Add(
-                "Todos");
-
-            foreach (string estado in estados)
+            try
             {
+                cmbEstado.Items.Clear();
+
                 cmbEstado.Items.Add(
-                    estado);
-            }
+                    "Todos");
 
-            if (!string.IsNullOrWhiteSpace(
-                    estadoSeleccionado))
+                foreach (string estado in estados)
+                {
+                    cmbEstado.Items.Add(
+                        estado);
+                }
+
+                if (!string.IsNullOrWhiteSpace(
+                        estadoSeleccionado))
+                {
+                    int indice =
+                        BuscarIndiceEstado(
+                            estadoSeleccionado);
+
+                    cmbEstado.SelectedIndex =
+                        indice >= 0
+                            ? indice
+                            : 0;
+                }
+                else
+                {
+                    cmbEstado.SelectedIndex =
+                        0;
+                }
+            }
+            finally
             {
-                int indice =
-                    BuscarIndiceEstado(
-                        estadoSeleccionado);
+                cmbEstado.EndUpdate();
 
-                cmbEstado.SelectedIndex =
-                    indice >= 0
-                        ? indice
-                        : 0;
+                _actualizandoFiltroEstado =
+                    false;
             }
-            else
-            {
-                cmbEstado.SelectedIndex =
-                    0;
-            }
-
-            cmbEstado.EndUpdate();
         }
 
         private int BuscarIndiceEstado(
@@ -626,7 +633,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 MostrarDetalle(
                     null);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No se pudo cargar el detalle de la asignación.");

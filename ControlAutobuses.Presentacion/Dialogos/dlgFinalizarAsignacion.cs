@@ -3,6 +3,7 @@ using ControlAutobuses.Entidades.DTOs;
 using ControlAutobuses.LogicaNegocio.Excepciones;
 using Krypton.Toolkit;
 using System;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -70,9 +71,13 @@ namespace ControlAutobuses.Presentacion.Dialogos
             FinalizarAsignacion();
         }
 
-        private void CargarAsignacion()
+        private void CargarAsignacion(
+            bool conservarMensaje = false)
         {
-            OcultarMensaje();
+            if (!conservarMensaje)
+            {
+                OcultarMensaje();
+            }
 
             try
             {
@@ -81,6 +86,9 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
                 btnFinalizar.Enabled =
                     false;
+
+                _asignacion =
+                    null;
 
                 _asignacion =
                     _asignacionControlador
@@ -122,7 +130,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 MostrarError(
                     ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cargar la asignación seleccionada.");
@@ -226,13 +234,16 @@ namespace ControlAutobuses.Presentacion.Dialogos
             {
                 MostrarError(
                     ex.Message);
+
+                CargarAsignacion(
+                    true);
             }
             catch (UnauthorizedAccessException ex)
             {
                 MostrarError(
                     ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible finalizar la asignación.");
@@ -249,7 +260,12 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     DialogResult.OK)
                 {
                     btnFinalizar.Enabled =
-                        true;
+                        _asignacion != null
+                        &&
+                        string.Equals(
+                            _asignacion.Estado,
+                            "Activa",
+                            StringComparison.OrdinalIgnoreCase);
                 }
             }
         }

@@ -932,10 +932,6 @@
                     1100,
                     700);
 
-            this.Load +=
-                new System.EventHandler(
-                    this.ucAsignaciones_Load);
-
             this.SizeChanged +=
                 new System.EventHandler(
                     this.ucAsignaciones_SizeChanged);

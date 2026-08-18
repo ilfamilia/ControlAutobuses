@@ -3,6 +3,7 @@ using ControlAutobuses.Entidades.DTOs;
 using ControlAutobuses.LogicaNegocio.Excepciones;
 using Krypton.Toolkit;
 using System;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -74,14 +75,21 @@ namespace ControlAutobuses.Presentacion.Dialogos
             CancelarAsignacion();
         }
 
-        private void CargarAsignacion()
+        private void CargarAsignacion(
+            bool conservarMensaje = false)
         {
-            OcultarMensaje();
+            if (!conservarMensaje)
+            {
+                OcultarMensaje();
+            }
 
             try
             {
                 Cursor = Cursors.WaitCursor;
                 btnCancelarAsignacion.Enabled = false;
+
+                _asignacion =
+                    null;
 
                 _asignacion =
                     _asignacionControlador
@@ -119,7 +127,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
             {
                 MostrarError(ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cargar la asignación seleccionada.");
@@ -258,12 +266,15 @@ namespace ControlAutobuses.Presentacion.Dialogos
             catch (ExcepcionNegocio ex)
             {
                 MostrarError(ex.Message);
+
+                CargarAsignacion(
+                    true);
             }
             catch (UnauthorizedAccessException ex)
             {
                 MostrarError(ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cancelar la asignación.");

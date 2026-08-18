@@ -149,7 +149,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
             {
                 MostrarError(ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cargar el historial de la asignación.");
@@ -195,7 +195,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
             {
                 MostrarError(ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cargar los movimientos recientes.");

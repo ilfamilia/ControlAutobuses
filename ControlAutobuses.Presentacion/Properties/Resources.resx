@@ -118,6 +118,9 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="IconoActualizar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Recursos\Iconos\Acciones\actualizar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="IconoAsignaciones" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Recursos\Iconos\Navegacion\asignaciones.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -126,6 +129,12 @@
   </data>
   <data name="IconoCambiarContrasena" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Recursos\Iconos\Navegacion\cambiar-contrasena.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="IconoCambiarEstado" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Recursos\Iconos\Acciones\cambiar-estado.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="IconoCancelar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Recursos\Iconos\Acciones\cancelar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="IconoCerrar" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Recursos\Iconos\Ventana\cerrar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -139,11 +148,29 @@
   <data name="IconoDashboard" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Recursos\Iconos\Navegacion\dashboard.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="IconoEditar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Recursos\Iconos\Acciones\editar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="IconoEstadoOperativo" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Recursos\Iconos\Acciones\estado-operativo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="IconoFinalizar" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Recursos\Iconos\Acciones\finalizar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="IconoHistorial" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Recursos\Iconos\Acciones\historial.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="IconoMaximizar" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Recursos\Iconos\Ventana\maximizar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="IconoMinimizar" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Recursos\Iconos\Ventana\minimizar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="IconoNuevo" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Recursos\Iconos\Acciones\nuevo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="IconoRestablecerContrasena" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Recursos\Iconos\Acciones\restablecer-contrasena.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="IconoRestaurar" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Recursos\Iconos\Ventana\restaurar.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>

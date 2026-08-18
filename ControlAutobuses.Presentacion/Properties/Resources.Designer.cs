@@ -63,6 +63,16 @@ namespace ControlAutobuses.Presentacion.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap IconoActualizar {
+            get {
+                object obj = ResourceManager.GetObject("IconoActualizar", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap IconoAsignaciones {
             get {
                 object obj = ResourceManager.GetObject("IconoAsignaciones", resourceCulture);
@@ -86,6 +96,26 @@ namespace ControlAutobuses.Presentacion.Properties {
         internal static System.Drawing.Bitmap IconoCambiarContrasena {
             get {
                 object obj = ResourceManager.GetObject("IconoCambiarContrasena", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap IconoCambiarEstado {
+            get {
+                object obj = ResourceManager.GetObject("IconoCambiarEstado", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap IconoCancelar {
+            get {
+                object obj = ResourceManager.GetObject("IconoCancelar", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -133,6 +163,46 @@ namespace ControlAutobuses.Presentacion.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap IconoEditar {
+            get {
+                object obj = ResourceManager.GetObject("IconoEditar", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap IconoEstadoOperativo {
+            get {
+                object obj = ResourceManager.GetObject("IconoEstadoOperativo", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap IconoFinalizar {
+            get {
+                object obj = ResourceManager.GetObject("IconoFinalizar", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap IconoHistorial {
+            get {
+                object obj = ResourceManager.GetObject("IconoHistorial", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap IconoMaximizar {
             get {
                 object obj = ResourceManager.GetObject("IconoMaximizar", resourceCulture);
@@ -146,6 +216,26 @@ namespace ControlAutobuses.Presentacion.Properties {
         internal static System.Drawing.Bitmap IconoMinimizar {
             get {
                 object obj = ResourceManager.GetObject("IconoMinimizar", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap IconoNuevo {
+            get {
+                object obj = ResourceManager.GetObject("IconoNuevo", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap IconoRestablecerContrasena {
+            get {
+                object obj = ResourceManager.GetObject("IconoRestablecerContrasena", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

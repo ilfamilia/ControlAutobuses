@@ -255,13 +255,29 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Recursos\Iconos\Acciones\" />
     <Folder Include="Recursos\Iconos\Estados\" />
-    <Folder Include="Recursos\Iconos\Fuente\" />
     <Folder Include="Recursos\Imagenes\" />
     <Folder Include="Recursos\Logo\" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Recursos\Iconos\Acciones\actualizar.png" />
+    <Content Include="Recursos\Iconos\Acciones\cambiar-estado.png" />
+    <Content Include="Recursos\Iconos\Acciones\cancelar.png" />
+    <Content Include="Recursos\Iconos\Acciones\editar.png" />
+    <Content Include="Recursos\Iconos\Acciones\estado-operativo.png" />
+    <Content Include="Recursos\Iconos\Acciones\finalizar.png" />
+    <Content Include="Recursos\Iconos\Acciones\historial.png" />
+    <Content Include="Recursos\Iconos\Acciones\nuevo.png" />
+    <Content Include="Recursos\Iconos\Acciones\restablecer-contrasena.png" />
+    <Content Include="Recursos\Iconos\Fuente\Acciones\actualizar.svg" />
+    <Content Include="Recursos\Iconos\Fuente\Acciones\cambiar-estado.svg" />
+    <Content Include="Recursos\Iconos\Fuente\Acciones\cancelar.svg" />
+    <Content Include="Recursos\Iconos\Fuente\Acciones\editar.svg" />
+    <Content Include="Recursos\Iconos\Fuente\Acciones\estado-operativo.svg" />
+    <Content Include="Recursos\Iconos\Fuente\Acciones\finalizar.svg" />
+    <Content Include="Recursos\Iconos\Fuente\Acciones\historial.svg" />
+    <Content Include="Recursos\Iconos\Fuente\Acciones\nuevo.svg" />
+    <Content Include="Recursos\Iconos\Fuente\Acciones\restablecer-contrasena.svg" />
     <Content Include="Recursos\Iconos\Navegacion\asignaciones.png" />
     <Content Include="Recursos\Iconos\Navegacion\autobuses.png" />
     <Content Include="Recursos\Iconos\Navegacion\cambiar-contrasena.png" />

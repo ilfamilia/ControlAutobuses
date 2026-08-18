@@ -180,7 +180,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 MostrarError(ex.Message);
                 btnGuardar.Enabled = false;
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cargar la información del chofer.");
@@ -283,7 +283,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
             {
                 MostrarError(ex.Message);
             }
-            catch (Exception)
+            catch (SqlException)
             {
                 MostrarError(
                     EsEdicion

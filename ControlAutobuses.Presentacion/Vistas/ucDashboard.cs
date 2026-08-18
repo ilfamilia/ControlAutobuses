@@ -1,6 +1,7 @@
 ﻿using ControlAutobuses.Controladores.Controladores;
 using ControlAutobuses.Entidades.DTOs;
 using ControlAutobuses.LogicaNegocio.Excepciones;
+using ControlAutobuses.Presentacion.Estilos;
 using Krypton.Toolkit;
 using System;
 using System.Collections.Generic;
@@ -247,6 +248,10 @@ namespace ControlAutobuses.Presentacion.Vistas
         private void ConfigurarBotonActualizar()
         {
             btnActualizar.Cursor = Cursors.Hand;
+
+            btnActualizar.Values.Image =
+                Iconos.Acciones.Actualizar(
+                    Iconos.RolVisual.Secundario);
 
             btnActualizar.StateCommon.Back.Color1 =
                 Color.White;

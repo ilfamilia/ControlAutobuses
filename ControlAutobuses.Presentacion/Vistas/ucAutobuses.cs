@@ -3,6 +3,7 @@ using ControlAutobuses.Controladores.Seguridad;
 using ControlAutobuses.Entidades.Entidades;
 using ControlAutobuses.LogicaNegocio.Excepciones;
 using ControlAutobuses.Presentacion.Dialogos;
+using ControlAutobuses.Presentacion.Estilos;
 using Krypton.Toolkit;
 using System;
 using System.Collections.Generic;
@@ -694,6 +695,10 @@ namespace ControlAutobuses.Presentacion.Vistas
                 ConfigurarBotonSecundario(
                     btnCambiarEstadoActivo);
 
+                btnCambiarEstadoActivo.Values.Image =
+                    Iconos.Acciones.CambiarEstado(
+                        Iconos.RolVisual.Secundario);
+
                 return;
             }
 
@@ -704,6 +709,10 @@ namespace ControlAutobuses.Presentacion.Vistas
 
                 ConfigurarBotonPeligro(
                     btnCambiarEstadoActivo);
+
+                btnCambiarEstadoActivo.Values.Image =
+                    Iconos.Acciones.CambiarEstado(
+                        Iconos.RolVisual.Peligro);
             }
             else
             {
@@ -712,6 +721,10 @@ namespace ControlAutobuses.Presentacion.Vistas
 
                 ConfigurarBotonPrincipal(
                     btnCambiarEstadoActivo);
+
+                btnCambiarEstadoActivo.Values.Image =
+                    Iconos.Acciones.CambiarEstado(
+                        Iconos.RolVisual.Principal);
             }
 
             btnEstadoOperativo.Visible =
@@ -835,6 +848,26 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             ConfigurarBotonSecundario(
                 btnCambiarEstadoActivo);
+
+            btnNuevoAutobus.Values.Image =
+                Iconos.Acciones.Nuevo(
+                    Iconos.RolVisual.Principal);
+
+            btnActualizar.Values.Image =
+                Iconos.Acciones.Actualizar(
+                    Iconos.RolVisual.Secundario);
+
+            btnEditar.Values.Image =
+                Iconos.Acciones.Editar(
+                    Iconos.RolVisual.Secundario);
+
+            btnEstadoOperativo.Values.Image =
+                Iconos.Acciones.EstadoOperativo(
+                    Iconos.RolVisual.Secundario);
+
+            btnCambiarEstadoActivo.Values.Image =
+                Iconos.Acciones.CambiarEstado(
+                    Iconos.RolVisual.Secundario);
 
             ConfigurarEtiquetasDetalle();
 

@@ -3,6 +3,7 @@ using ControlAutobuses.Controladores.Seguridad;
 using ControlAutobuses.Entidades.DTOs;
 using ControlAutobuses.LogicaNegocio.Excepciones;
 using ControlAutobuses.Presentacion.Dialogos;
+using ControlAutobuses.Presentacion.Estilos;
 using Krypton.Toolkit;
 using System;
 using System.Collections.Generic;
@@ -799,17 +800,37 @@ namespace ControlAutobuses.Presentacion.Vistas
             ConfigurarBotonPrincipal(
                 btnNuevaAsignacion);
 
+            btnNuevaAsignacion.Values.Image =
+                Iconos.Acciones.Nuevo(
+                    Iconos.RolVisual.Principal);
+
             ConfigurarBotonSecundario(
                 btnActualizar);
+
+            btnActualizar.Values.Image =
+                Iconos.Acciones.Actualizar(
+                    Iconos.RolVisual.Secundario);
 
             ConfigurarBotonSecundario(
                 btnHistorial);
 
+            btnHistorial.Values.Image =
+                Iconos.Acciones.Historial(
+                    Iconos.RolVisual.Secundario);
+
             ConfigurarBotonSecundario(
                 btnFinalizar);
 
+            btnFinalizar.Values.Image =
+                Iconos.Acciones.Finalizar(
+                    Iconos.RolVisual.Secundario);
+
             ConfigurarBotonPeligro(
                 btnCancelar);
+
+            btnCancelar.Values.Image =
+                Iconos.Acciones.Cancelar(
+                    Iconos.RolVisual.Peligro);
 
             ConfigurarEtiquetasDetalle();
 

@@ -155,6 +155,7 @@
     <Compile Include="Dialogos\dlgUsuario.Designer.cs">
       <DependentUpon>dlgUsuario.cs</DependentUpon>
     </Compile>
+    <Compile Include="Estilos\Iconos.cs" />
     <Compile Include="Formularios\frmConfiguracionInicial.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -254,7 +255,6 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Estilos\" />
     <Folder Include="Recursos\Iconos\Acciones\" />
     <Folder Include="Recursos\Iconos\Estados\" />
     <Folder Include="Recursos\Iconos\Fuente\" />

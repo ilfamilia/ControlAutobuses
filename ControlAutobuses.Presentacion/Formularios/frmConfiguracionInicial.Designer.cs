@@ -144,7 +144,7 @@
             this.lblTitulo.ForeColor =
                 System.Drawing.Color.FromArgb(13, 13, 13);
             this.lblTitulo.Location =
-                new System.Drawing.Point(38, 34);
+                new System.Drawing.Point(40, 34);
             this.lblTitulo.Name = "lblTitulo";
             this.lblTitulo.Size =
                 new System.Drawing.Size(268, 32);
@@ -252,8 +252,10 @@
             this.lblError.Location =
                 new System.Drawing.Point(0, 177);
             this.lblError.Name = "lblError";
+            this.lblError.Padding =
+                new System.Windows.Forms.Padding(12, 8, 12, 8);
             this.lblError.Size =
-                new System.Drawing.Size(400, 42);
+                new System.Drawing.Size(400, 44);
             this.lblError.Text = "Error";
             this.lblError.Visible = false;
 
@@ -266,24 +268,6 @@
                 "btnCrearAdministrador";
             this.btnCrearAdministrador.Size =
                 new System.Drawing.Size(400, 44);
-            this.btnCrearAdministrador.StateCommon.Back.Color1 =
-                System.Drawing.Color.FromArgb(252, 163, 17);
-            this.btnCrearAdministrador.StateCommon.Back.Color2 =
-                System.Drawing.Color.FromArgb(252, 163, 17);
-            this.btnCrearAdministrador.StateCommon.Border.Color1 =
-                System.Drawing.Color.FromArgb(252, 163, 17);
-            this.btnCrearAdministrador.StateCommon.Border.Rounding = 8F;
-            this.btnCrearAdministrador.StateCommon.Content.ShortText.Color1 =
-                System.Drawing.Color.FromArgb(13, 13, 13);
-            this.btnCrearAdministrador.StateCommon.Content.ShortText.Font =
-                new System.Drawing.Font(
-                    "Segoe UI Semibold",
-                    10F,
-                    System.Drawing.FontStyle.Bold);
-            this.btnCrearAdministrador.StateTracking.Back.Color1 =
-                System.Drawing.Color.FromArgb(232, 146, 0);
-            this.btnCrearAdministrador.StateTracking.Back.Color2 =
-                System.Drawing.Color.FromArgb(232, 146, 0);
             this.btnCrearAdministrador.TabIndex = 2;
             this.btnCrearAdministrador.Values.Text =
                 "Crear administrador";
@@ -355,7 +339,7 @@
 
             // lblContrasenaTemporal
             this.lblContrasenaTemporal.BackColor =
-                System.Drawing.Color.FromArgb(242, 242, 242);
+                System.Drawing.Color.FromArgb(255, 243, 214);
             this.lblContrasenaTemporal.BorderStyle =
                 System.Windows.Forms.BorderStyle.FixedSingle;
             this.lblContrasenaTemporal.Font =
@@ -372,7 +356,7 @@
             this.lblContrasenaTemporal.Padding =
                 new System.Windows.Forms.Padding(10);
             this.lblContrasenaTemporal.Size =
-                new System.Drawing.Size(285, 46);
+                new System.Drawing.Size(275, 46);
             this.lblContrasenaTemporal.TextAlign =
                 System.Drawing.ContentAlignment.MiddleLeft;
 
@@ -380,24 +364,10 @@
             this.btnCopiar.Cursor =
                 System.Windows.Forms.Cursors.Hand;
             this.btnCopiar.Location =
-                new System.Drawing.Point(295, 123);
+                new System.Drawing.Point(285, 123);
             this.btnCopiar.Name = "btnCopiar";
             this.btnCopiar.Size =
-                new System.Drawing.Size(105, 46);
-            this.btnCopiar.StateCommon.Back.Color1 =
-                System.Drawing.Color.White;
-            this.btnCopiar.StateCommon.Back.Color2 =
-                System.Drawing.Color.White;
-            this.btnCopiar.StateCommon.Border.Color1 =
-                System.Drawing.Color.FromArgb(197, 208, 217);
-            this.btnCopiar.StateCommon.Border.Rounding = 8F;
-            this.btnCopiar.StateCommon.Content.ShortText.Color1 =
-                System.Drawing.Color.FromArgb(20, 33, 61);
-            this.btnCopiar.StateCommon.Content.ShortText.Font =
-                new System.Drawing.Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    System.Drawing.FontStyle.Bold);
+                new System.Drawing.Size(115, 46);
             this.btnCopiar.Values.Text = "Copiar";
             this.btnCopiar.Click +=
                 new System.EventHandler(this.btnCopiar_Click);
@@ -408,11 +378,13 @@
             this.lblAdvertencia.ForeColor =
                 System.Drawing.Color.FromArgb(183, 110, 0);
             this.lblAdvertencia.Location =
-                new System.Drawing.Point(0, 188);
+                new System.Drawing.Point(0, 184);
             this.lblAdvertencia.Name =
                 "lblAdvertencia";
+            this.lblAdvertencia.Padding =
+                new System.Windows.Forms.Padding(12, 8, 12, 8);
             this.lblAdvertencia.Size =
-                new System.Drawing.Size(400, 48);
+                new System.Drawing.Size(400, 58);
             this.lblAdvertencia.Text =
                 "Esta contraseña solo se mostrará una vez. Al iniciar sesión será obligatorio establecer una nueva.";
 
@@ -420,24 +392,10 @@
             this.btnFinalizar.Cursor =
                 System.Windows.Forms.Cursors.Hand;
             this.btnFinalizar.Location =
-                new System.Drawing.Point(0, 260);
+                new System.Drawing.Point(0, 258);
             this.btnFinalizar.Name = "btnFinalizar";
             this.btnFinalizar.Size =
                 new System.Drawing.Size(400, 44);
-            this.btnFinalizar.StateCommon.Back.Color1 =
-                System.Drawing.Color.FromArgb(252, 163, 17);
-            this.btnFinalizar.StateCommon.Back.Color2 =
-                System.Drawing.Color.FromArgb(252, 163, 17);
-            this.btnFinalizar.StateCommon.Border.Color1 =
-                System.Drawing.Color.FromArgb(252, 163, 17);
-            this.btnFinalizar.StateCommon.Border.Rounding = 8F;
-            this.btnFinalizar.StateCommon.Content.ShortText.Color1 =
-                System.Drawing.Color.FromArgb(13, 13, 13);
-            this.btnFinalizar.StateCommon.Content.ShortText.Font =
-                new System.Drawing.Font(
-                    "Segoe UI Semibold",
-                    10F,
-                    System.Drawing.FontStyle.Bold);
             this.btnFinalizar.Values.Text =
                 "Finalizar configuración";
             this.btnFinalizar.Click +=

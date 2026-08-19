@@ -1,6 +1,7 @@
 ﻿using ControlAutobuses.Controladores.Controladores;
 using ControlAutobuses.Entidades.DTOs;
 using ControlAutobuses.LogicaNegocio.Excepciones;
+using ControlAutobuses.Presentacion.Estilos;
 using Krypton.Toolkit;
 using System;
 using System.Data.SqlClient;
@@ -17,6 +18,7 @@ namespace ControlAutobuses.Presentacion.Formularios
         public frmConfiguracionInicial()
         {
             InitializeComponent();
+            ConfigurarEstilos();
         }
 
         public frmConfiguracionInicial(
@@ -57,6 +59,99 @@ namespace ControlAutobuses.Presentacion.Formularios
 
                 btnCrearAdministrador.Enabled = true;
             }
+        }
+
+        private void ConfigurarEstilos()
+        {
+            BackColor =
+                PaletaColores.FondoAplicacion;
+
+            pnlMarca.BackColor =
+                PaletaColores.Navy;
+
+            pnlContenido.BackColor =
+                PaletaColores.FondoAplicacion;
+
+            pnlTarjeta.BackColor =
+                PaletaColores.Superficie;
+
+            pnlDatos.BackColor =
+                PaletaColores.Superficie;
+
+            pnlResultado.BackColor =
+                PaletaColores.Superficie;
+
+            lblMarcaSistema.ForeColor =
+                PaletaColores.AccionPrincipal;
+
+            lblMarcaTitulo.ForeColor =
+                PaletaColores.TextoSobreOscuro;
+
+            lblMarcaSubtitulo.ForeColor =
+                PaletaColores.Borde;
+
+            lblTitulo.ForeColor =
+                PaletaColores.TextoPrincipal;
+
+            lblDescripcion.ForeColor =
+                PaletaColores.TextoSecundario;
+
+            lblNombreCompleto.ForeColor =
+                PaletaColores.TextoPrincipal;
+
+            lblNombreUsuario.ForeColor =
+                PaletaColores.TextoPrincipal;
+
+            lblError.BackColor =
+                PaletaColores.FondoError;
+
+            lblError.ForeColor =
+                PaletaColores.Error;
+
+            lblResultadoTitulo.ForeColor =
+                PaletaColores.Exito;
+
+            lblResultadoDescripcion.ForeColor =
+                PaletaColores.TextoSecundario;
+
+            lblTemporalTitulo.ForeColor =
+                PaletaColores.TextoPrincipal;
+
+            lblContrasenaTemporal.BackColor =
+                PaletaColores.FondoAdvertencia;
+
+            lblContrasenaTemporal.ForeColor =
+                PaletaColores.Navy;
+
+            lblAdvertencia.BackColor =
+                PaletaColores.FondoAdvertencia;
+
+            lblAdvertencia.ForeColor =
+                PaletaColores.Advertencia;
+
+            txtNombreCompleto.StateCommon.Border.Color1 =
+                PaletaColores.Borde;
+
+            txtNombreCompleto.StateCommon.Border.Color2 =
+                PaletaColores.Borde;
+
+            txtNombreUsuario.StateCommon.Border.Color1 =
+                PaletaColores.Borde;
+
+            txtNombreUsuario.StateCommon.Border.Color2 =
+                PaletaColores.Borde;
+
+            EstilosBotones.AplicarPrincipal(
+                btnCrearAdministrador);
+
+            EstilosBotones.AplicarSecundario(
+                btnCopiar);
+
+            EstilosBotones.AplicarPrincipal(
+                btnFinalizar);
+
+            lblError.Visible =
+                false;
         }
 
         private void MostrarResultado()

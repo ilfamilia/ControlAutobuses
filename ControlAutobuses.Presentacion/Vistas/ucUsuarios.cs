@@ -27,6 +27,7 @@ namespace ControlAutobuses.Presentacion.Vistas
         private List<Rol> _roles;
         private bool _cargandoTabla;
         private bool _cargandoFiltros;
+        private bool _reiniciandoVista;
         private string _ultimaActualizacion;
 
         public event EventHandler UltimaActualizacionCambiada;
@@ -107,6 +108,70 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
         }
 
+        public void ReiniciarVista()
+        {
+            _reiniciandoVista =
+                true;
+
+            try
+            {
+                txtBuscar.Clear();
+
+                if (cmbRol.Items.Count > 0)
+                {
+                    cmbRol.SelectedIndex =
+                        0;
+                }
+
+                if (cmbEstado.Items.Count > 0)
+                {
+                    cmbEstado.SelectedIndex =
+                        0;
+                }
+            }
+            finally
+            {
+                _reiniciandoVista =
+                    false;
+            }
+
+            Recargar();
+            RestablecerEstadoVisual();
+        }
+
+        private void RestablecerEstadoVisual()
+        {
+            _cargandoTabla =
+                true;
+
+            try
+            {
+                dgvUsuarios.ClearSelection();
+                dgvUsuarios.CurrentCell = null;
+
+                if (dgvUsuarios.Rows.Count > 0)
+                {
+                    dgvUsuarios
+                        .FirstDisplayedScrollingRowIndex =
+                        0;
+                }
+            }
+            finally
+            {
+                _cargandoTabla =
+                    false;
+            }
+
+            MostrarDetalle(
+                null);
+
+            pnlDetalle.AutoScrollPosition =
+                Point.Empty;
+
+            AutoScrollPosition =
+                Point.Empty;
+        }
+
         private void ucUsuarios_SizeChanged(
             object sender,
             EventArgs e)
@@ -125,6 +190,11 @@ namespace ControlAutobuses.Presentacion.Vistas
             object sender,
             EventArgs e)
         {
+            if (_reiniciandoVista)
+            {
+                return;
+            }
+
             AplicarFiltros();
         }
 
@@ -132,7 +202,8 @@ namespace ControlAutobuses.Presentacion.Vistas
             object sender,
             EventArgs e)
         {
-            if (_cargandoFiltros)
+            if (_cargandoFiltros ||
+                _reiniciandoVista)
             {
                 return;
             }
@@ -144,6 +215,11 @@ namespace ControlAutobuses.Presentacion.Vistas
             object sender,
             EventArgs e)
         {
+            if (_reiniciandoVista)
+            {
+                return;
+            }
+
             AplicarFiltros();
         }
 

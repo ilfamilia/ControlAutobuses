@@ -39,6 +39,7 @@ namespace ControlAutobuses.Presentacion.Vistas
 
         private bool _cargandoTabla;
         private bool _actualizandoFiltroEstado;
+        private bool _reiniciandoVista;
         private string _ultimaActualizacion;
 
         public event EventHandler UltimaActualizacionCambiada;
@@ -192,6 +193,11 @@ namespace ControlAutobuses.Presentacion.Vistas
             object sender,
             EventArgs e)
         {
+            if (_reiniciandoVista)
+            {
+                return;
+            }
+
             AplicarFiltros();
         }
 
@@ -199,7 +205,8 @@ namespace ControlAutobuses.Presentacion.Vistas
             object sender,
             EventArgs e)
         {
-            if (_actualizandoFiltroEstado)
+            if (_actualizandoFiltroEstado ||
+                _reiniciandoVista)
             {
                 return;
             }
@@ -225,6 +232,64 @@ namespace ControlAutobuses.Presentacion.Vistas
             {
                 CargarAsignaciones();
             }
+        }
+
+        public void ReiniciarVista()
+        {
+            _reiniciandoVista =
+                true;
+
+            try
+            {
+                txtBuscar.Clear();
+
+                if (cmbEstado.Items.Count > 0)
+                {
+                    cmbEstado.SelectedIndex =
+                        0;
+                }
+            }
+            finally
+            {
+                _reiniciandoVista =
+                    false;
+            }
+
+            Recargar();
+            RestablecerEstadoVisual();
+        }
+
+        private void RestablecerEstadoVisual()
+        {
+            _cargandoTabla =
+                true;
+
+            try
+            {
+                dgvAsignaciones.ClearSelection();
+                dgvAsignaciones.CurrentCell = null;
+
+                if (dgvAsignaciones.Rows.Count > 0)
+                {
+                    dgvAsignaciones
+                        .FirstDisplayedScrollingRowIndex =
+                        0;
+                }
+            }
+            finally
+            {
+                _cargandoTabla =
+                    false;
+            }
+
+            MostrarDetalle(
+                null);
+
+            pnlDetalle.AutoScrollPosition =
+                Point.Empty;
+
+            AutoScrollPosition =
+                Point.Empty;
         }
 
         private void AbrirNuevaAsignacion()

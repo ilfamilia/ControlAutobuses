@@ -21,6 +21,7 @@ namespace ControlAutobuses.Presentacion.Vistas
 
         private List<Chofer> _choferes;
         private bool _cargandoTabla;
+        private bool _reiniciandoVista;
         private string _ultimaActualizacion;
 
         public event EventHandler UltimaActualizacionCambiada;
@@ -87,6 +88,64 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
         }
 
+        public void ReiniciarVista()
+        {
+            _reiniciandoVista =
+                true;
+
+            try
+            {
+                txtBuscar.Clear();
+
+                if (cmbEstado.Items.Count > 0)
+                {
+                    cmbEstado.SelectedIndex =
+                        0;
+                }
+            }
+            finally
+            {
+                _reiniciandoVista =
+                    false;
+            }
+
+            Recargar();
+            RestablecerEstadoVisual();
+        }
+
+        private void RestablecerEstadoVisual()
+        {
+            _cargandoTabla =
+                true;
+
+            try
+            {
+                dgvChoferes.ClearSelection();
+                dgvChoferes.CurrentCell = null;
+
+                if (dgvChoferes.Rows.Count > 0)
+                {
+                    dgvChoferes
+                        .FirstDisplayedScrollingRowIndex =
+                        0;
+                }
+            }
+            finally
+            {
+                _cargandoTabla =
+                    false;
+            }
+
+            MostrarDetalle(
+                null);
+
+            pnlDetalle.AutoScrollPosition =
+                Point.Empty;
+
+            AutoScrollPosition =
+                Point.Empty;
+        }
+
         private void ConfigurarEventos()
         {
             btnNuevoChofer.Click +=
@@ -117,6 +176,11 @@ namespace ControlAutobuses.Presentacion.Vistas
             object sender,
             EventArgs e)
         {
+            if (_reiniciandoVista)
+            {
+                return;
+            }
+
             AplicarFiltros();
         }
 
@@ -124,6 +188,11 @@ namespace ControlAutobuses.Presentacion.Vistas
             object sender,
             EventArgs e)
         {
+            if (_reiniciandoVista)
+            {
+                return;
+            }
+
             AplicarFiltros();
         }
 

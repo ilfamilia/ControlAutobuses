@@ -1865,7 +1865,7 @@ namespace ControlAutobuses.Presentacion.Formularios
             CargarVista(
                 _vistaDashboard);
 
-            _vistaDashboard.Recargar();
+            _vistaDashboard.ReiniciarVista();
         }
 
         private void vistaDashboard_UltimaActualizacionCambiada(
@@ -1921,7 +1921,7 @@ namespace ControlAutobuses.Presentacion.Formularios
             CargarVista(
                 _vistaAsignaciones);
 
-            _vistaAsignaciones.Recargar();
+            _vistaAsignaciones.ReiniciarVista();
         }
 
         private void vistaAsignaciones_UltimaActualizacionCambiada(
@@ -1973,7 +1973,7 @@ namespace ControlAutobuses.Presentacion.Formularios
             CargarVista(
                 _vistaChoferes);
 
-            _vistaChoferes.Recargar();
+            _vistaChoferes.ReiniciarVista();
         }
 
         private void vistaChoferes_UltimaActualizacionCambiada(
@@ -2025,7 +2025,7 @@ namespace ControlAutobuses.Presentacion.Formularios
             CargarVista(
                 _vistaAutobuses);
 
-            _vistaAutobuses.Recargar();
+            _vistaAutobuses.ReiniciarVista();
         }
 
         private void vistaAutobuses_UltimaActualizacionCambiada(
@@ -2077,7 +2077,7 @@ namespace ControlAutobuses.Presentacion.Formularios
             CargarVista(
                 _vistaRutas);
 
-            _vistaRutas.Recargar();
+            _vistaRutas.ReiniciarVista();
         }
 
         private void vistaRutas_UltimaActualizacionCambiada(
@@ -2131,7 +2131,7 @@ namespace ControlAutobuses.Presentacion.Formularios
             CargarVista(
                 _vistaUsuarios);
 
-            _vistaUsuarios.Recargar();
+            _vistaUsuarios.ReiniciarVista();
         }
 
         private void vistaUsuarios_UltimaActualizacionCambiada(

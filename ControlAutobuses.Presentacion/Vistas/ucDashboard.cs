@@ -69,6 +69,38 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
         }
 
+        public void ReiniciarVista()
+        {
+            Recargar();
+            RestablecerEstadoVisual();
+        }
+
+        private void RestablecerEstadoVisual()
+        {
+            dgvAsignaciones.ClearSelection();
+            dgvAsignaciones.CurrentCell = null;
+
+            if (dgvAsignaciones.Rows.Count > 0)
+            {
+                dgvAsignaciones
+                    .FirstDisplayedScrollingRowIndex =
+                    0;
+            }
+
+            dgvAutobuses.ClearSelection();
+            dgvAutobuses.CurrentCell = null;
+
+            if (dgvAutobuses.Rows.Count > 0)
+            {
+                dgvAutobuses
+                    .FirstDisplayedScrollingRowIndex =
+                    0;
+            }
+
+            AutoScrollPosition =
+                Point.Empty;
+        }
+
         private void CargarDashboard()
         {
             OcultarError();

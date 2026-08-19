@@ -528,6 +528,9 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
         private void ConfigurarEstilos()
         {
+            Icon =
+                Properties.Resources.IconoAplicacion;
+
             BackColor =
                 PaletaColores.FondoAplicacion;
 

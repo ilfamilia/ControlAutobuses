@@ -478,7 +478,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 PaletaColores.Advertencia;
 
             lblError.BackColor =
-                PaletaColores.FondoError;
+                PaletaColores.FondoAplicacion;
 
             lblError.ForeColor =
                 PaletaColores.Error;
@@ -489,8 +489,11 @@ namespace ControlAutobuses.Presentacion.Dialogos
             EstilosBotones.AplicarSecundario(
                 btnCancelar);
 
+            lblError.Text =
+                string.Empty;
+
             lblError.Visible =
-                false;
+                true;
 
             lblAvisoCuentaActual.Visible =
                 false;
@@ -499,6 +502,9 @@ namespace ControlAutobuses.Presentacion.Dialogos
         private void MostrarError(
             string mensaje)
         {
+            lblError.BackColor =
+                PaletaColores.FondoError;
+
             lblError.Text =
                 mensaje;
 
@@ -508,8 +514,14 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
         private void OcultarError()
         {
+            lblError.BackColor =
+                PaletaColores.FondoAplicacion;
+
+            lblError.Text =
+                string.Empty;
+
             lblError.Visible =
-                false;
+                true;
         }
     }
 }

@@ -317,7 +317,7 @@
             // 
             // lblError
             // 
-            this.lblError.BackColor = System.Drawing.Color.FromArgb(255, 235, 238);
+            this.lblError.BackColor = System.Drawing.Color.FromArgb(242, 242, 242);
             this.lblError.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblError.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblError.ForeColor = System.Drawing.Color.FromArgb(198, 40, 40);
@@ -326,8 +326,7 @@
             this.lblError.Padding = new System.Windows.Forms.Padding(32, 8, 32, 8);
             this.lblError.Size = new System.Drawing.Size(650, 44);
             this.lblError.TabIndex = 2;
-            this.lblError.Text = "Error";
-            this.lblError.Visible = false;
+            this.lblError.Text = "";
             // 
             // pnlAcciones
             // 

@@ -19,9 +19,6 @@
             this.pnlHerramientas =
                 new System.Windows.Forms.Panel();
 
-            this.lblUltimaActualizacion =
-                new System.Windows.Forms.Label();
-
             this.btnActualizar =
                 new Krypton.Toolkit.KryptonButton();
 
@@ -129,9 +126,6 @@
 
             // pnlHerramientas
             this.pnlHerramientas.Controls.Add(
-                this.lblUltimaActualizacion);
-
-            this.pnlHerramientas.Controls.Add(
                 this.btnActualizar);
 
             this.pnlHerramientas.Dock =
@@ -147,37 +141,6 @@
                 new System.Drawing.Size(952, 44);
 
             this.pnlHerramientas.TabIndex = 0;
-
-            // lblUltimaActualizacion
-            this.lblUltimaActualizacion.Anchor =
-                System.Windows.Forms.AnchorStyles.Top |
-                System.Windows.Forms.AnchorStyles.Right;
-
-            this.lblUltimaActualizacion.Font =
-                new System.Drawing.Font(
-                    "Segoe UI",
-                    8.5F);
-
-            this.lblUltimaActualizacion.ForeColor =
-                System.Drawing.Color.FromArgb(
-                    123,
-                    146,
-                    166);
-
-            this.lblUltimaActualizacion.Location =
-                new System.Drawing.Point(650, 12);
-
-            this.lblUltimaActualizacion.Name =
-                "lblUltimaActualizacion";
-
-            this.lblUltimaActualizacion.Size =
-                new System.Drawing.Size(180, 20);
-
-            this.lblUltimaActualizacion.Text =
-                "Sin actualizar";
-
-            this.lblUltimaActualizacion.TextAlign =
-                System.Drawing.ContentAlignment.MiddleRight;
 
             // btnActualizar
             this.btnActualizar.Anchor =
@@ -999,7 +962,6 @@
         }
 
         private System.Windows.Forms.Panel pnlHerramientas;
-        private System.Windows.Forms.Label lblUltimaActualizacion;
         private Krypton.Toolkit.KryptonButton btnActualizar;
 
         private System.Windows.Forms.Label lblError;

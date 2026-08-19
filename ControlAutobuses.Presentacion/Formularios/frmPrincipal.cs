@@ -597,6 +597,69 @@ namespace ControlAutobuses.Presentacion.Formularios
             ActualizarBotonMaximizar();
         }
 
+        private void ActualizarIconoNavegacion(
+            KryptonButton boton,
+            bool seleccionado)
+        {
+            if (boton == btnDashboard)
+            {
+                boton.Values.Image =
+                    seleccionado
+                        ? Iconos.Navegacion.DashboardSeleccionado
+                        : Iconos.Navegacion.Dashboard;
+
+                return;
+            }
+
+            if (boton == btnAsignaciones)
+            {
+                boton.Values.Image =
+                    seleccionado
+                        ? Iconos.Navegacion.AsignacionesSeleccionado
+                        : Iconos.Navegacion.Asignaciones;
+
+                return;
+            }
+
+            if (boton == btnChoferes)
+            {
+                boton.Values.Image =
+                    seleccionado
+                        ? Iconos.Navegacion.ChoferesSeleccionado
+                        : Iconos.Navegacion.Choferes;
+
+                return;
+            }
+
+            if (boton == btnAutobuses)
+            {
+                boton.Values.Image =
+                    seleccionado
+                        ? Iconos.Navegacion.AutobusesSeleccionado
+                        : Iconos.Navegacion.Autobuses;
+
+                return;
+            }
+
+            if (boton == btnRutas)
+            {
+                boton.Values.Image =
+                    seleccionado
+                        ? Iconos.Navegacion.RutasSeleccionado
+                        : Iconos.Navegacion.Rutas;
+
+                return;
+            }
+
+            if (boton == btnUsuarios)
+            {
+                boton.Values.Image =
+                    seleccionado
+                        ? Iconos.Navegacion.UsuariosSeleccionado
+                        : Iconos.Navegacion.Usuarios;
+            }
+        }
+
         private void ConfigurarRedimensionVentana()
         {
             if (_filtroRedimensionVentana != null)
@@ -1774,12 +1837,39 @@ namespace ControlAutobuses.Presentacion.Formularios
 
                 _vistaDashboard.Dock =
                     DockStyle.Fill;
+
+                _vistaDashboard.UltimaActualizacionCambiada +=
+                    vistaDashboard_UltimaActualizacionCambiada;
             }
+
+            lblUltimaActualizacionVista.Text =
+                _vistaDashboard.UltimaActualizacion;
+
+            lblUltimaActualizacionVista.Visible =
+                true;
 
             CargarVista(
                 _vistaDashboard);
 
             _vistaDashboard.Recargar();
+        }
+
+        private void vistaDashboard_UltimaActualizacionCambiada(
+            object sender,
+            EventArgs e)
+        {
+            if (_vistaDashboard == null
+                ||
+                _vistaDashboard.IsDisposed)
+            {
+                return;
+            }
+
+            lblUltimaActualizacionVista.Text =
+                _vistaDashboard.UltimaActualizacion;
+
+            lblUltimaActualizacionVista.Visible =
+                true;
         }
 
         private void MostrarAsignaciones()
@@ -1803,12 +1893,39 @@ namespace ControlAutobuses.Presentacion.Formularios
 
                 _vistaAsignaciones.Dock =
                     DockStyle.Fill;
+
+                _vistaAsignaciones.UltimaActualizacionCambiada +=
+                    vistaAsignaciones_UltimaActualizacionCambiada;
             }
+
+            lblUltimaActualizacionVista.Text =
+                _vistaAsignaciones.UltimaActualizacion;
+
+            lblUltimaActualizacionVista.Visible =
+                true;
 
             CargarVista(
                 _vistaAsignaciones);
 
             _vistaAsignaciones.Recargar();
+        }
+
+        private void vistaAsignaciones_UltimaActualizacionCambiada(
+            object sender,
+            EventArgs e)
+        {
+            if (_vistaAsignaciones == null
+                ||
+                _vistaAsignaciones.IsDisposed)
+            {
+                return;
+            }
+
+            lblUltimaActualizacionVista.Text =
+                _vistaAsignaciones.UltimaActualizacion;
+
+            lblUltimaActualizacionVista.Visible =
+                true;
         }
 
         private void MostrarChoferes()
@@ -1828,12 +1945,39 @@ namespace ControlAutobuses.Presentacion.Formularios
 
                 _vistaChoferes.Dock =
                     DockStyle.Fill;
+
+                _vistaChoferes.UltimaActualizacionCambiada +=
+                    vistaChoferes_UltimaActualizacionCambiada;
             }
+
+            lblUltimaActualizacionVista.Text =
+                _vistaChoferes.UltimaActualizacion;
+
+            lblUltimaActualizacionVista.Visible =
+                true;
 
             CargarVista(
                 _vistaChoferes);
 
             _vistaChoferes.Recargar();
+        }
+
+        private void vistaChoferes_UltimaActualizacionCambiada(
+            object sender,
+            EventArgs e)
+        {
+            if (_vistaChoferes == null
+                ||
+                _vistaChoferes.IsDisposed)
+            {
+                return;
+            }
+
+            lblUltimaActualizacionVista.Text =
+                _vistaChoferes.UltimaActualizacion;
+
+            lblUltimaActualizacionVista.Visible =
+                true;
         }
 
         private void MostrarAutobuses()
@@ -1853,12 +1997,39 @@ namespace ControlAutobuses.Presentacion.Formularios
 
                 _vistaAutobuses.Dock =
                     DockStyle.Fill;
+
+                _vistaAutobuses.UltimaActualizacionCambiada +=
+                    vistaAutobuses_UltimaActualizacionCambiada;
             }
+
+            lblUltimaActualizacionVista.Text =
+                _vistaAutobuses.UltimaActualizacion;
+
+            lblUltimaActualizacionVista.Visible =
+                true;
 
             CargarVista(
                 _vistaAutobuses);
 
             _vistaAutobuses.Recargar();
+        }
+
+        private void vistaAutobuses_UltimaActualizacionCambiada(
+            object sender,
+            EventArgs e)
+        {
+            if (_vistaAutobuses == null
+                ||
+                _vistaAutobuses.IsDisposed)
+            {
+                return;
+            }
+
+            lblUltimaActualizacionVista.Text =
+                _vistaAutobuses.UltimaActualizacion;
+
+            lblUltimaActualizacionVista.Visible =
+                true;
         }
 
         private void MostrarRutas()
@@ -1878,12 +2049,39 @@ namespace ControlAutobuses.Presentacion.Formularios
 
                 _vistaRutas.Dock =
                     DockStyle.Fill;
+
+                _vistaRutas.UltimaActualizacionCambiada +=
+                    vistaRutas_UltimaActualizacionCambiada;
             }
+
+            lblUltimaActualizacionVista.Text =
+                _vistaRutas.UltimaActualizacion;
+
+            lblUltimaActualizacionVista.Visible =
+                true;
 
             CargarVista(
                 _vistaRutas);
 
             _vistaRutas.Recargar();
+        }
+
+        private void vistaRutas_UltimaActualizacionCambiada(
+            object sender,
+            EventArgs e)
+        {
+            if (_vistaRutas == null
+                ||
+                _vistaRutas.IsDisposed)
+            {
+                return;
+            }
+
+            lblUltimaActualizacionVista.Text =
+                _vistaRutas.UltimaActualizacion;
+
+            lblUltimaActualizacionVista.Visible =
+                true;
         }
 
         private void MostrarUsuarios()
@@ -1905,12 +2103,39 @@ namespace ControlAutobuses.Presentacion.Formularios
 
                 _vistaUsuarios.Dock =
                     DockStyle.Fill;
+
+                _vistaUsuarios.UltimaActualizacionCambiada +=
+                    vistaUsuarios_UltimaActualizacionCambiada;
             }
+
+            lblUltimaActualizacionVista.Text =
+                _vistaUsuarios.UltimaActualizacion;
+
+            lblUltimaActualizacionVista.Visible =
+                true;
 
             CargarVista(
                 _vistaUsuarios);
 
             _vistaUsuarios.Recargar();
+        }
+
+        private void vistaUsuarios_UltimaActualizacionCambiada(
+            object sender,
+            EventArgs e)
+        {
+            if (_vistaUsuarios == null
+                ||
+                _vistaUsuarios.IsDisposed)
+            {
+                return;
+            }
+
+            lblUltimaActualizacionVista.Text =
+                _vistaUsuarios.UltimaActualizacion;
+
+            lblUltimaActualizacionVista.Visible =
+                true;
         }
 
         private void MostrarModuloPendiente(
@@ -1978,6 +2203,10 @@ namespace ControlAutobuses.Presentacion.Formularios
             EstilosBotones.AplicarNavegacionSeleccionada(
                 botonSeleccionado);
 
+            ActualizarIconoNavegacion(
+                botonSeleccionado,
+                true);
+
             AplicarPresentacionBotonSidebar(
                 botonSeleccionado);
 
@@ -1986,6 +2215,12 @@ namespace ControlAutobuses.Presentacion.Formularios
 
             lblDescripcionVista.Text =
                 descripcion;
+
+            lblUltimaActualizacionVista.Text =
+                "Sin actualizar";
+
+            lblUltimaActualizacionVista.Visible =
+                false;
         }
 
         private void RestablecerBotonesNavegacion()
@@ -2004,6 +2239,10 @@ namespace ControlAutobuses.Presentacion.Formularios
             {
                 EstilosBotones.AplicarNavegacion(
                     boton);
+
+                ActualizarIconoNavegacion(
+                    boton,
+                    false);
 
                 AplicarPresentacionBotonSidebar(
                     boton);

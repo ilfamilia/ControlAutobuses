@@ -14,10 +14,24 @@ namespace ControlAutobuses.Presentacion.Vistas
     public partial class ucDashboard : UserControl
     {
         private readonly DashboardControlador _dashboardControlador;
+        private string _ultimaActualizacion;
+
+        public event EventHandler UltimaActualizacionCambiada;
+
+        public string UltimaActualizacion
+        {
+            get
+            {
+                return _ultimaActualizacion;
+            }
+        }
 
         public ucDashboard()
         {
             InitializeComponent();
+
+            _ultimaActualizacion =
+                "Sin actualizar";
 
             ConfigurarEstilos();
             ConfigurarTablas();
@@ -79,9 +93,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 MostrarAsignaciones(asignaciones);
                 MostrarAutobusesNoDisponibles(autobuses);
 
-                lblUltimaActualizacion.Text =
-                    "Actualizado " +
-                    DateTime.Now.ToString("HH:mm");
+                ActualizarUltimaActualizacion();
             }
             catch (ExcepcionNegocio ex)
             {
@@ -96,6 +108,24 @@ namespace ControlAutobuses.Presentacion.Vistas
             {
                 btnActualizar.Enabled = true;
                 Cursor = Cursors.Default;
+            }
+        }
+
+        private void ActualizarUltimaActualizacion()
+        {
+            _ultimaActualizacion =
+                "Actualizado " +
+                DateTime.Now.ToString(
+                    "HH:mm");
+
+            EventHandler manejador =
+                UltimaActualizacionCambiada;
+
+            if (manejador != null)
+            {
+                manejador(
+                    this,
+                    EventArgs.Empty);
             }
         }
 

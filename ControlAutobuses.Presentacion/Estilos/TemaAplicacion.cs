@@ -12,6 +12,14 @@ namespace ControlAutobuses.Presentacion.Estilos
             BotonesRegistrados =
                 new HashSet<KryptonButton>();
 
+        private static readonly HashSet<KryptonButton>
+            BotonesNavegacion =
+                new HashSet<KryptonButton>();
+
+        private static readonly HashSet<KryptonButton>
+            BotonesControlVentana =
+                new HashSet<KryptonButton>();
+
         private static readonly Dictionary
             <KryptonButton, EstadoInteraccionBoton>
             EstadosInteraccion =
@@ -52,6 +60,36 @@ namespace ControlAutobuses.Presentacion.Estilos
                 boton);
 
             boton.Invalidate();
+        }
+
+        internal static void ActualizarBotonNavegacion(
+            KryptonButton boton)
+        {
+            if (boton == null)
+            {
+                return;
+            }
+
+            BotonesNavegacion.Add(
+                boton);
+
+            ActualizarBoton(
+                boton);
+        }
+
+        internal static void ActualizarBotonControlVentana(
+            KryptonButton boton)
+        {
+            if (boton == null)
+            {
+                return;
+            }
+
+            BotonesControlVentana.Add(
+                boton);
+
+            ActualizarBoton(
+                boton);
         }
 
         private static void RegistrarBoton(
@@ -308,6 +346,12 @@ namespace ControlAutobuses.Presentacion.Estilos
             BotonesRegistrados.Remove(
                 boton);
 
+            BotonesNavegacion.Remove(
+                boton);
+
+            BotonesControlVentana.Remove(
+                boton);
+
             EstadosInteraccion.Remove(
                 boton);
         }
@@ -347,6 +391,14 @@ namespace ControlAutobuses.Presentacion.Estilos
                 ObtenerEstado(
                     boton);
 
+            bool esNavegacion =
+                BotonesNavegacion.Contains(
+                    boton);
+
+            bool esControlVentana =
+                BotonesControlVentana.Contains(
+                    boton);
+
             AparienciaBoton aparienciaNormal =
                 ObtenerApariencia(
                     boton,
@@ -355,21 +407,30 @@ namespace ControlAutobuses.Presentacion.Estilos
             AparienciaBoton aparienciaFocus =
                 ObtenerAparienciaFocus(
                     boton,
-                    estado);
+                    estado,
+                    esNavegacion);
+
+            bool mostrarIndicadorFoco =
+                !esNavegacion
+                &&
+                !esControlVentana;
 
             ConfigurarOverride(
                 boton.OverrideDefault,
-                aparienciaNormal);
+                aparienciaNormal,
+                mostrarIndicadorFoco);
 
             ConfigurarOverride(
                 boton.OverrideFocus,
-                aparienciaFocus);
+                aparienciaFocus,
+                mostrarIndicadorFoco);
         }
 
         private static AparienciaBoton
             ObtenerAparienciaFocus(
                 KryptonButton boton,
-                EstadoInteraccionBoton estado)
+                EstadoInteraccionBoton estado,
+                bool esNavegacion)
         {
             if (!boton.Enabled)
             {
@@ -389,6 +450,14 @@ namespace ControlAutobuses.Presentacion.Estilos
 
             if (estado != null &&
                 estado.MouseDentro)
+            {
+                return ObtenerApariencia(
+                    boton,
+                    EstadoVisual.Hover);
+            }
+
+            if (esNavegacion &&
+                boton.Focused)
             {
                 return ObtenerApariencia(
                     boton,
@@ -546,7 +615,8 @@ namespace ControlAutobuses.Presentacion.Estilos
 
         private static void ConfigurarOverride(
             PaletteTripleRedirect overrideVisual,
-            AparienciaBoton apariencia)
+            AparienciaBoton apariencia,
+            bool mostrarIndicadorFoco)
         {
             overrideVisual.Back.Color1 =
                 apariencia.Fondo1;
@@ -557,23 +627,46 @@ namespace ControlAutobuses.Presentacion.Estilos
             overrideVisual.Back.ColorStyle =
                 PaletteColorStyle.Solid;
 
-            overrideVisual.Border.Color1 =
-                apariencia.ColorFoco;
+            if (mostrarIndicadorFoco)
+            {
+                overrideVisual.Border.Color1 =
+                    apariencia.ColorFoco;
 
-            overrideVisual.Border.Color2 =
-                apariencia.ColorFoco;
+                overrideVisual.Border.Color2 =
+                    apariencia.ColorFoco;
 
-            overrideVisual.Border.ColorStyle =
-                PaletteColorStyle.Solid;
+                overrideVisual.Border.ColorStyle =
+                    PaletteColorStyle.Solid;
 
-            overrideVisual.Border.DrawBorders =
-                PaletteDrawBorders.All;
+                overrideVisual.Border.DrawBorders =
+                    PaletteDrawBorders.All;
 
-            overrideVisual.Border.Rounding =
-                apariencia.Redondeo;
+                overrideVisual.Border.Rounding =
+                    apariencia.Redondeo;
 
-            overrideVisual.Border.Width =
-                2;
+                overrideVisual.Border.Width =
+                    2;
+            }
+            else
+            {
+                overrideVisual.Border.Color1 =
+                    apariencia.Fondo1;
+
+                overrideVisual.Border.Color2 =
+                    apariencia.Fondo2;
+
+                overrideVisual.Border.ColorStyle =
+                    PaletteColorStyle.Solid;
+
+                overrideVisual.Border.DrawBorders =
+                    PaletteDrawBorders.All;
+
+                overrideVisual.Border.Rounding =
+                    apariencia.Redondeo;
+
+                overrideVisual.Border.Width =
+                    1;
+            }
 
             overrideVisual.Content
                 .ShortText.Color1 =

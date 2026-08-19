@@ -39,6 +39,17 @@ namespace ControlAutobuses.Presentacion.Vistas
 
         private bool _cargandoTabla;
         private bool _actualizandoFiltroEstado;
+        private string _ultimaActualizacion;
+
+        public event EventHandler UltimaActualizacionCambiada;
+
+        public string UltimaActualizacion
+        {
+            get
+            {
+                return _ultimaActualizacion;
+            }
+        }
 
         public ucAsignaciones()
         {
@@ -46,6 +57,9 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             _asignaciones =
                 new List<AsignacionListadoDto>();
+
+            _ultimaActualizacion =
+                "Sin actualizar";
 
             ConfigurarEstilos();
             ConfigurarTabla();
@@ -334,10 +348,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 ConfigurarEstadosDisponibles();
                 AplicarFiltros();
 
-                lblUltimaActualizacion.Text =
-                    "Actualizado " +
-                    DateTime.Now.ToString(
-                        "HH:mm");
+                ActualizarUltimaActualizacion();
             }
             catch (ExcepcionNegocio ex)
             {
@@ -792,6 +803,24 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             ActualizarAcciones(
                 null);
+        }
+
+        private void ActualizarUltimaActualizacion()
+        {
+            _ultimaActualizacion =
+                "Actualizado " +
+                DateTime.Now.ToString(
+                    "HH:mm");
+
+            EventHandler manejador =
+                UltimaActualizacionCambiada;
+
+            if (manejador != null)
+            {
+                manejador(
+                    this,
+                    EventArgs.Empty);
+            }
         }
 
         private void ConfigurarEstilos()

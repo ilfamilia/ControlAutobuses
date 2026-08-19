@@ -79,6 +79,9 @@
             this.lblDescripcionVista =
                 new System.Windows.Forms.Label();
 
+            this.lblUltimaActualizacionVista =
+                new System.Windows.Forms.Label();
+
             this.pnlContenido =
                 new System.Windows.Forms.Panel();
 
@@ -656,6 +659,9 @@
             this.pnlEncabezadoVista.Controls.Add(
                 this.lblDescripcionVista);
 
+            this.pnlEncabezadoVista.Controls.Add(
+                this.lblUltimaActualizacionVista);
+
             this.pnlEncabezadoVista.Dock =
                 System.Windows.Forms.DockStyle.Top;
 
@@ -716,6 +722,47 @@
 
             this.lblDescripcionVista.Text =
                 "Resumen general de la operación.";
+
+            // lblUltimaActualizacionVista
+            this.lblUltimaActualizacionVista.Anchor =
+                System.Windows.Forms.AnchorStyles.Top |
+                System.Windows.Forms.AnchorStyles.Right;
+
+            this.lblUltimaActualizacionVista.Font =
+                new System.Drawing.Font(
+                    "Segoe UI",
+                    8.5F);
+
+            this.lblUltimaActualizacionVista.ForeColor =
+                System.Drawing.Color.FromArgb(
+                    123,
+                    146,
+                    166);
+
+            this.lblUltimaActualizacionVista.Location =
+                new System.Drawing.Point(
+                    790,
+                    18);
+
+            this.lblUltimaActualizacionVista.Name =
+                "lblUltimaActualizacionVista";
+
+            this.lblUltimaActualizacionVista.Size =
+                new System.Drawing.Size(
+                    226,
+                    20);
+
+            this.lblUltimaActualizacionVista.TabIndex =
+                2;
+
+            this.lblUltimaActualizacionVista.Text =
+                "Sin actualizar";
+
+            this.lblUltimaActualizacionVista.TextAlign =
+                System.Drawing.ContentAlignment.MiddleRight;
+
+            this.lblUltimaActualizacionVista.Visible =
+                false;
 
             // pnlContenido
             this.pnlContenido.BackColor =
@@ -854,6 +901,7 @@
         private System.Windows.Forms.Panel pnlEncabezadoVista;
         private System.Windows.Forms.Label lblTituloVista;
         private System.Windows.Forms.Label lblDescripcionVista;
+        private System.Windows.Forms.Label lblUltimaActualizacionVista;
         private System.Windows.Forms.Panel pnlContenido;
         private System.Windows.Forms.Label lblContenidoPendiente;
     }

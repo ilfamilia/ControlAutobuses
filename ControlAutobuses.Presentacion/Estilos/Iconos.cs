@@ -11,9 +11,23 @@ namespace ControlAutobuses.Presentacion.Estilos
             _cacheAcciones =
                 new Dictionary<string, Image>();
 
+        private static readonly Dictionary<string, Image>
+            _cacheNavegacion =
+                new Dictionary<string, Image>();
+
         private static readonly object
             _bloqueoCacheAcciones =
                 new object();
+
+        private static readonly object
+            _bloqueoCacheNavegacion =
+                new object();
+
+        private enum EstadoIconoNavegacion
+        {
+            Normal,
+            Seleccionado
+        }
 
         internal enum RolVisual
         {
@@ -28,7 +42,21 @@ namespace ControlAutobuses.Presentacion.Estilos
             {
                 get
                 {
-                    return Properties.Resources.IconoDashboard;
+                    return ObtenerIconoNavegacion(
+                        "Dashboard",
+                        Properties.Resources.IconoDashboard,
+                        EstadoIconoNavegacion.Normal);
+                }
+            }
+
+            internal static Image DashboardSeleccionado
+            {
+                get
+                {
+                    return ObtenerIconoNavegacion(
+                        "Dashboard",
+                        Properties.Resources.IconoDashboard,
+                        EstadoIconoNavegacion.Seleccionado);
                 }
             }
 
@@ -36,7 +64,21 @@ namespace ControlAutobuses.Presentacion.Estilos
             {
                 get
                 {
-                    return Properties.Resources.IconoAsignaciones;
+                    return ObtenerIconoNavegacion(
+                        "Asignaciones",
+                        Properties.Resources.IconoAsignaciones,
+                        EstadoIconoNavegacion.Normal);
+                }
+            }
+
+            internal static Image AsignacionesSeleccionado
+            {
+                get
+                {
+                    return ObtenerIconoNavegacion(
+                        "Asignaciones",
+                        Properties.Resources.IconoAsignaciones,
+                        EstadoIconoNavegacion.Seleccionado);
                 }
             }
 
@@ -44,7 +86,21 @@ namespace ControlAutobuses.Presentacion.Estilos
             {
                 get
                 {
-                    return Properties.Resources.IconoChoferes;
+                    return ObtenerIconoNavegacion(
+                        "Choferes",
+                        Properties.Resources.IconoChoferes,
+                        EstadoIconoNavegacion.Normal);
+                }
+            }
+
+            internal static Image ChoferesSeleccionado
+            {
+                get
+                {
+                    return ObtenerIconoNavegacion(
+                        "Choferes",
+                        Properties.Resources.IconoChoferes,
+                        EstadoIconoNavegacion.Seleccionado);
                 }
             }
 
@@ -52,7 +108,21 @@ namespace ControlAutobuses.Presentacion.Estilos
             {
                 get
                 {
-                    return Properties.Resources.IconoAutobuses;
+                    return ObtenerIconoNavegacion(
+                        "Autobuses",
+                        Properties.Resources.IconoAutobuses,
+                        EstadoIconoNavegacion.Normal);
+                }
+            }
+
+            internal static Image AutobusesSeleccionado
+            {
+                get
+                {
+                    return ObtenerIconoNavegacion(
+                        "Autobuses",
+                        Properties.Resources.IconoAutobuses,
+                        EstadoIconoNavegacion.Seleccionado);
                 }
             }
 
@@ -60,7 +130,21 @@ namespace ControlAutobuses.Presentacion.Estilos
             {
                 get
                 {
-                    return Properties.Resources.IconoRutas;
+                    return ObtenerIconoNavegacion(
+                        "Rutas",
+                        Properties.Resources.IconoRutas,
+                        EstadoIconoNavegacion.Normal);
+                }
+            }
+
+            internal static Image RutasSeleccionado
+            {
+                get
+                {
+                    return ObtenerIconoNavegacion(
+                        "Rutas",
+                        Properties.Resources.IconoRutas,
+                        EstadoIconoNavegacion.Seleccionado);
                 }
             }
 
@@ -68,7 +152,21 @@ namespace ControlAutobuses.Presentacion.Estilos
             {
                 get
                 {
-                    return Properties.Resources.IconoUsuarios;
+                    return ObtenerIconoNavegacion(
+                        "Usuarios",
+                        Properties.Resources.IconoUsuarios,
+                        EstadoIconoNavegacion.Normal);
+                }
+            }
+
+            internal static Image UsuariosSeleccionado
+            {
+                get
+                {
+                    return ObtenerIconoNavegacion(
+                        "Usuarios",
+                        Properties.Resources.IconoUsuarios,
+                        EstadoIconoNavegacion.Seleccionado);
                 }
             }
 
@@ -76,7 +174,10 @@ namespace ControlAutobuses.Presentacion.Estilos
             {
                 get
                 {
-                    return Properties.Resources.IconoCambiarContrasena;
+                    return ObtenerIconoNavegacion(
+                        "CambiarContrasena",
+                        Properties.Resources.IconoCambiarContrasena,
+                        EstadoIconoNavegacion.Normal);
                 }
             }
 
@@ -84,7 +185,10 @@ namespace ControlAutobuses.Presentacion.Estilos
             {
                 get
                 {
-                    return Properties.Resources.IconoCerrarSesion;
+                    return ObtenerIconoNavegacion(
+                        "CerrarSesion",
+                        Properties.Resources.IconoCerrarSesion,
+                        EstadoIconoNavegacion.Normal);
                 }
             }
         }
@@ -205,6 +309,46 @@ namespace ControlAutobuses.Presentacion.Estilos
                     "RestablecerContrasena",
                     Properties.Resources.IconoRestablecerContrasena,
                     rol);
+            }
+        }
+
+        private static Image ObtenerIconoNavegacion(
+            string nombre,
+            Image iconoMaestro,
+            EstadoIconoNavegacion estado)
+        {
+            string clave =
+                nombre +
+                "|" +
+                estado.ToString();
+
+            lock (_bloqueoCacheNavegacion)
+            {
+                Image iconoCacheado;
+
+                if (_cacheNavegacion.TryGetValue(
+                        clave,
+                        out iconoCacheado))
+                {
+                    return iconoCacheado;
+                }
+
+                Color color =
+                    estado ==
+                    EstadoIconoNavegacion.Seleccionado
+                        ? PaletaColores.Navy
+                        : PaletaColores.TextoSobreOscuro;
+
+                Image icono =
+                    Recolorear(
+                        iconoMaestro,
+                        color);
+
+                _cacheNavegacion.Add(
+                    clave,
+                    icono);
+
+                return icono;
             }
         }
 

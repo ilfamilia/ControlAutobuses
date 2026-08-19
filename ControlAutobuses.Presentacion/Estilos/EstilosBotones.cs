@@ -72,6 +72,9 @@ namespace ControlAutobuses.Presentacion.Estilos
             boton.StateTracking.Border.Width =
                 0;
 
+            boton.StateTracking.Border.DrawBorders =
+                PaletteDrawBorders.None;
+
             boton.StateTracking.Content
                 .ShortText.Color1 =
                 PaletaColores.TextoPrincipal;
@@ -97,6 +100,9 @@ namespace ControlAutobuses.Presentacion.Estilos
 
             boton.StatePressed.Border.Width =
                 0;
+
+            boton.StatePressed.Border.DrawBorders =
+                PaletteDrawBorders.None;
 
             boton.StatePressed.Content
                 .ShortText.Color1 =
@@ -317,7 +323,7 @@ namespace ControlAutobuses.Presentacion.Estilos
                 PaletaColores.TextoSecundario,
                 PaletaColores.TextoSobreOscuro);
 
-            TemaAplicacion.ActualizarBoton(
+            TemaAplicacion.ActualizarBotonNavegacion(
                 boton);
         }
 
@@ -337,7 +343,7 @@ namespace ControlAutobuses.Presentacion.Estilos
                 PaletaColores.AccionPrincipalPresionado,
                 PaletaColores.TextoPrincipal);
 
-            TemaAplicacion.ActualizarBoton(
+            TemaAplicacion.ActualizarBotonNavegacion(
                 boton);
         }
 
@@ -355,7 +361,7 @@ namespace ControlAutobuses.Presentacion.Estilos
                 PaletaColores.TextoSecundario,
                 PaletaColores.TextoSecundario);
 
-            TemaAplicacion.ActualizarBoton(
+            TemaAplicacion.ActualizarBotonControlVentana(
                 boton);
         }
 
@@ -373,7 +379,7 @@ namespace ControlAutobuses.Presentacion.Estilos
                 PaletaColores.Error,
                 PaletaColores.Error);
 
-            TemaAplicacion.ActualizarBoton(
+            TemaAplicacion.ActualizarBotonControlVentana(
                 boton);
         }
 
@@ -387,7 +393,34 @@ namespace ControlAutobuses.Presentacion.Estilos
                 8F;
 
             boton.StateCommon.Border.Width =
-                0;
+                1;
+
+            boton.StateCommon.Border.DrawBorders =
+                PaletteDrawBorders.All;
+
+            boton.StateNormal.Border.Width =
+                1;
+
+            boton.StateNormal.Border.DrawBorders =
+                PaletteDrawBorders.All;
+
+            boton.StateTracking.Border.Width =
+                1;
+
+            boton.StateTracking.Border.DrawBorders =
+                PaletteDrawBorders.All;
+
+            boton.StatePressed.Border.Width =
+                1;
+
+            boton.StatePressed.Border.DrawBorders =
+                PaletteDrawBorders.All;
+
+            boton.StateDisabled.Border.Width =
+                1;
+
+            boton.StateDisabled.Border.DrawBorders =
+                PaletteDrawBorders.All;
 
             boton.StateCommon.Content
                 .ShortText.Font =
@@ -428,11 +461,17 @@ namespace ControlAutobuses.Presentacion.Estilos
             boton.StateCommon.Border.Color2 =
                 fondoNormal;
 
+            boton.StateCommon.Border.DrawBorders =
+                PaletteDrawBorders.All;
+
             boton.StateCommon.Border.Rounding =
                 8F;
 
+            boton.StateCommon.Border.ColorStyle =
+                PaletteColorStyle.Solid;
+
             boton.StateCommon.Border.Width =
-                0;
+                1;
 
             boton.StateCommon.Content
                 .ShortText.Color1 =
@@ -454,11 +493,17 @@ namespace ControlAutobuses.Presentacion.Estilos
             boton.StateTracking.Border.Color2 =
                 fondoHover;
 
+            boton.StateTracking.Border.DrawBorders =
+                PaletteDrawBorders.All;
+
             boton.StateTracking.Border.Rounding =
                 8F;
 
+            boton.StateTracking.Border.ColorStyle =
+                PaletteColorStyle.Solid;
+
             boton.StateTracking.Border.Width =
-                0;
+                1;
 
             boton.StateTracking.Content
                 .ShortText.Color1 =
@@ -480,11 +525,17 @@ namespace ControlAutobuses.Presentacion.Estilos
             boton.StatePressed.Border.Color2 =
                 fondoPresionado;
 
+            boton.StatePressed.Border.DrawBorders =
+                PaletteDrawBorders.All;
+
             boton.StatePressed.Border.Rounding =
                 8F;
 
+            boton.StatePressed.Border.ColorStyle =
+                PaletteColorStyle.Solid;
+
             boton.StatePressed.Border.Width =
-                0;
+                1;
 
             boton.StatePressed.Content
                 .ShortText.Color1 =
@@ -501,20 +552,71 @@ namespace ControlAutobuses.Presentacion.Estilos
             boton.Cursor =
                 Cursors.Hand;
 
+            boton.TabStop =
+                false;
+
+            boton.CausesValidation =
+                false;
+
             boton.StateCommon.Back.Color1 =
                 PaletaColores.Navy;
 
             boton.StateCommon.Back.Color2 =
                 PaletaColores.Navy;
 
+            boton.StateCommon.Border.Color1 =
+                PaletaColores.Navy;
+
+            boton.StateCommon.Border.Color2 =
+                PaletaColores.Navy;
+
+            boton.StateCommon.Border.ColorStyle =
+                PaletteColorStyle.Solid;
+
             boton.StateCommon.Border.Width =
-                0;
+                1;
+
+            boton.StateCommon.Border.DrawBorders =
+                PaletteDrawBorders.All;
+
+            boton.StateNormal.Border.Width =
+                1;
+
+            boton.StateNormal.Border.Color1 =
+                PaletaColores.Navy;
+
+            boton.StateNormal.Border.Color2 =
+                PaletaColores.Navy;
+
+            boton.StateNormal.Border.ColorStyle =
+                PaletteColorStyle.Solid;
+
+            boton.StateNormal.Border.DrawBorders =
+                PaletteDrawBorders.All;
 
             boton.StateTracking.Border.Width =
-                0;
+                1;
+
+            boton.StateTracking.Border.DrawBorders =
+                PaletteDrawBorders.All;
 
             boton.StatePressed.Border.Width =
-                0;
+                1;
+
+            boton.StatePressed.Border.DrawBorders =
+                PaletteDrawBorders.All;
+
+            boton.StateDisabled.Border.Width =
+                1;
+
+            boton.StateDisabled.Border.Color1 =
+                PaletaColores.Navy;
+
+            boton.StateDisabled.Border.Color2 =
+                PaletaColores.Navy;
+
+            boton.StateDisabled.Border.DrawBorders =
+                PaletteDrawBorders.All;
         }
 
         private static void ConfigurarEstadosControlVentana(
@@ -528,11 +630,41 @@ namespace ControlAutobuses.Presentacion.Estilos
             boton.StateTracking.Back.Color2 =
                 fondoHover;
 
+            boton.StateTracking.Border.Color1 =
+                fondoHover;
+
+            boton.StateTracking.Border.Color2 =
+                fondoHover;
+
+            boton.StateTracking.Border.ColorStyle =
+                PaletteColorStyle.Solid;
+
+            boton.StateTracking.Border.Width =
+                1;
+
+            boton.StateTracking.Border.DrawBorders =
+                PaletteDrawBorders.All;
+
             boton.StatePressed.Back.Color1 =
                 fondoPresionado;
 
             boton.StatePressed.Back.Color2 =
                 fondoPresionado;
+
+            boton.StatePressed.Border.Color1 =
+                fondoPresionado;
+
+            boton.StatePressed.Border.Color2 =
+                fondoPresionado;
+
+            boton.StatePressed.Border.ColorStyle =
+                PaletteColorStyle.Solid;
+
+            boton.StatePressed.Border.Width =
+                1;
+
+            boton.StatePressed.Border.DrawBorders =
+                PaletteDrawBorders.All;
         }
 
         private static void ConfigurarBase(

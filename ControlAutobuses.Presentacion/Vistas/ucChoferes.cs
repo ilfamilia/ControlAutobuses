@@ -21,12 +21,26 @@ namespace ControlAutobuses.Presentacion.Vistas
 
         private List<Chofer> _choferes;
         private bool _cargandoTabla;
+        private string _ultimaActualizacion;
+
+        public event EventHandler UltimaActualizacionCambiada;
+
+        public string UltimaActualizacion
+        {
+            get
+            {
+                return _ultimaActualizacion;
+            }
+        }
 
         public ucChoferes()
         {
             InitializeComponent();
 
             _choferes = new List<Chofer>();
+
+            _ultimaActualizacion =
+                "Sin actualizar";
 
             ConfigurarFiltros();
             ConfigurarEstilos();
@@ -200,9 +214,7 @@ namespace ControlAutobuses.Presentacion.Vistas
 
                 AplicarFiltros();
 
-                lblUltimaActualizacion.Text =
-                    "Actualizado " +
-                    DateTime.Now.ToString("HH:mm");
+                ActualizarUltimaActualizacion();
             }
             catch (ExcepcionNegocio ex)
             {
@@ -677,6 +689,24 @@ namespace ControlAutobuses.Presentacion.Vistas
             finally
             {
                 Cursor = Cursors.Default;
+            }
+        }
+
+        private void ActualizarUltimaActualizacion()
+        {
+            _ultimaActualizacion =
+                "Actualizado " +
+                DateTime.Now.ToString(
+                    "HH:mm");
+
+            EventHandler manejador =
+                UltimaActualizacionCambiada;
+
+            if (manejador != null)
+            {
+                manejador(
+                    this,
+                    EventArgs.Empty);
             }
         }
 

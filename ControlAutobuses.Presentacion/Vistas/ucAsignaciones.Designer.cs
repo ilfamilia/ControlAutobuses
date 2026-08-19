@@ -16,13 +16,16 @@
 
         private void InitializeComponent()
         {
-            this.flpHerramientas = new System.Windows.Forms.FlowLayoutPanel();
+            this.tlpHerramientas = new System.Windows.Forms.TableLayoutPanel();
+            this.tlpFiltros = new System.Windows.Forms.TableLayoutPanel();
+            this.lblBuscar = new System.Windows.Forms.Label();
             this.txtBuscar = new System.Windows.Forms.TextBox();
+            this.lblEstadoFiltro = new System.Windows.Forms.Label();
             this.cmbEstado = new System.Windows.Forms.ComboBox();
-            this.btnActualizar = new Krypton.Toolkit.KryptonButton();
-            this.btnNuevaAsignacion = new Krypton.Toolkit.KryptonButton();
+            this.flpAccionesSuperiores = new System.Windows.Forms.FlowLayoutPanel();
             this.btnHistorial = new Krypton.Toolkit.KryptonButton();
-            this.lblUltimaActualizacion = new System.Windows.Forms.Label();
+            this.btnNuevaAsignacion = new Krypton.Toolkit.KryptonButton();
+            this.btnActualizar = new Krypton.Toolkit.KryptonButton();
             this.lblError = new System.Windows.Forms.Label();
             this.tlpPrincipal = new System.Windows.Forms.TableLayoutPanel();
             this.pnlTabla = new System.Windows.Forms.Panel();
@@ -60,7 +63,9 @@
             this.lblChofer = new System.Windows.Forms.Label();
             this.lblTituloDetalle = new System.Windows.Forms.Label();
 
-            this.flpHerramientas.SuspendLayout();
+            this.tlpHerramientas.SuspendLayout();
+            this.tlpFiltros.SuspendLayout();
+            this.flpAccionesSuperiores.SuspendLayout();
             this.tlpPrincipal.SuspendLayout();
             this.pnlTabla.SuspendLayout();
 
@@ -73,34 +78,133 @@
 
             this.SuspendLayout();
 
-            // flpHerramientas
-            this.flpHerramientas.AutoSize = true;
-            this.flpHerramientas.Controls.Add(this.txtBuscar);
-            this.flpHerramientas.Controls.Add(this.cmbEstado);
-            this.flpHerramientas.Controls.Add(this.btnActualizar);
-            this.flpHerramientas.Controls.Add(this.btnNuevaAsignacion);
-            this.flpHerramientas.Controls.Add(this.btnHistorial);
-            this.flpHerramientas.Controls.Add(this.lblUltimaActualizacion);
-            this.flpHerramientas.Dock = System.Windows.Forms.DockStyle.Top;
-            this.flpHerramientas.Location = new System.Drawing.Point(24, 24);
-            this.flpHerramientas.Name = "flpHerramientas";
+            // tlpHerramientas
+            this.tlpHerramientas.ColumnCount =
+                2;
 
-            this.flpHerramientas.Padding =
+            this.tlpHerramientas.ColumnStyles.Add(
+                new System.Windows.Forms.ColumnStyle(
+                    System.Windows.Forms.SizeType.Percent,
+                    100F));
+
+            this.tlpHerramientas.ColumnStyles.Add(
+                new System.Windows.Forms.ColumnStyle(
+                    System.Windows.Forms.SizeType.AutoSize));
+
+            this.tlpHerramientas.Controls.Add(
+                this.lblBuscar,
+                0,
+                0);
+
+            this.tlpHerramientas.Controls.Add(
+                this.txtBuscar,
+                0,
+                1);
+
+            this.tlpHerramientas.Controls.Add(
+                this.flpAccionesSuperiores,
+                1,
+                1);
+
+            this.tlpHerramientas.Controls.Add(
+                this.tlpFiltros,
+                0,
+                2);
+
+            this.tlpHerramientas.SetColumnSpan(
+                this.tlpFiltros,
+                2);
+
+            this.tlpHerramientas.Dock =
+                System.Windows.Forms.DockStyle.Top;
+
+            this.tlpHerramientas.Location =
+                new System.Drawing.Point(
+                    24,
+                    24);
+
+            this.tlpHerramientas.Margin =
+                new System.Windows.Forms.Padding(
+                    0);
+
+            this.tlpHerramientas.Name =
+                "tlpHerramientas";
+
+            this.tlpHerramientas.RowCount =
+                3;
+
+            this.tlpHerramientas.RowStyles.Add(
+                new System.Windows.Forms.RowStyle(
+                    System.Windows.Forms.SizeType.Absolute,
+                    20F));
+
+            this.tlpHerramientas.RowStyles.Add(
+                new System.Windows.Forms.RowStyle(
+                    System.Windows.Forms.SizeType.Absolute,
+                    44F));
+
+            this.tlpHerramientas.RowStyles.Add(
+                new System.Windows.Forms.RowStyle(
+                    System.Windows.Forms.SizeType.Absolute,
+                    60F));
+
+            this.tlpHerramientas.Size =
+                new System.Drawing.Size(
+                    1052,
+                    124);
+
+            this.tlpHerramientas.TabIndex =
+                0;
+
+            // lblBuscar
+            this.lblBuscar.Dock =
+                System.Windows.Forms.DockStyle.Fill;
+
+            this.lblBuscar.Font =
+                new System.Drawing.Font(
+                    "Segoe UI Semibold",
+                    8.5F,
+                    System.Drawing.FontStyle.Bold);
+
+            this.lblBuscar.ForeColor =
+                System.Drawing.Color.FromArgb(
+                    64,
+                    91,
+                    115);
+
+            this.lblBuscar.Location =
+                new System.Drawing.Point(
+                    0,
+                    0);
+
+            this.lblBuscar.Margin =
                 new System.Windows.Forms.Padding(
                     0,
                     0,
-                    0,
-                    12);
+                    16,
+                    0);
 
-            this.flpHerramientas.Size =
+            this.lblBuscar.Name =
+                "lblBuscar";
+
+            this.lblBuscar.Size =
                 new System.Drawing.Size(
-                    1052,
-                    56);
+                    642,
+                    20);
 
-            this.flpHerramientas.TabIndex = 0;
-            this.flpHerramientas.WrapContents = true;
+            this.lblBuscar.TabIndex =
+                0;
+
+            this.lblBuscar.Text =
+                "Buscar";
+
+            this.lblBuscar.TextAlign =
+                System.Drawing.ContentAlignment.BottomLeft;
 
             // txtBuscar
+            this.txtBuscar.Dock =
+                System.Windows.Forms.DockStyle.Fill;
+
             this.txtBuscar.Font =
                 new System.Drawing.Font(
                     "Segoe UI",
@@ -109,76 +213,87 @@
             this.txtBuscar.Location =
                 new System.Drawing.Point(
                     0,
-                    3);
+                    27);
 
             this.txtBuscar.Margin =
                 new System.Windows.Forms.Padding(
                     0,
-                    3,
-                    12,
-                    3);
+                    7,
+                    16,
+                    7);
 
-            this.txtBuscar.Name = "txtBuscar";
+            this.txtBuscar.Name =
+                "txtBuscar";
 
             this.txtBuscar.Size =
                 new System.Drawing.Size(
-                    290,
+                    642,
                     30);
 
-            this.txtBuscar.TabIndex = 0;
+            this.txtBuscar.TabIndex =
+                2;
 
             this.txtBuscar.TextChanged +=
                 new System.EventHandler(
                     this.txtBuscar_TextChanged);
 
-            // cmbEstado
-            this.cmbEstado.DropDownStyle =
-                System.Windows.Forms.ComboBoxStyle.DropDownList;
+            // flpAccionesSuperiores
+            this.flpAccionesSuperiores.AutoSize =
+                true;
 
-            this.cmbEstado.Font =
-                new System.Drawing.Font(
-                    "Segoe UI",
-                    10F);
+            this.flpAccionesSuperiores.AutoSizeMode =
+                System.Windows.Forms.AutoSizeMode.GrowAndShrink;
 
-            this.cmbEstado.FormattingEnabled = true;
+            this.flpAccionesSuperiores.Controls.Add(
+                this.btnActualizar);
 
-            this.cmbEstado.Location =
+            this.flpAccionesSuperiores.Controls.Add(
+                this.btnNuevaAsignacion);
+
+            this.flpAccionesSuperiores.Controls.Add(
+                this.btnHistorial);
+
+            this.flpAccionesSuperiores.Dock =
+                System.Windows.Forms.DockStyle.Fill;
+
+            this.flpAccionesSuperiores.FlowDirection =
+                System.Windows.Forms.FlowDirection.LeftToRight;
+
+            this.flpAccionesSuperiores.Location =
                 new System.Drawing.Point(
-                    302,
-                    3);
+                    658,
+                    20);
 
-            this.cmbEstado.Margin =
+            this.flpAccionesSuperiores.Margin =
                 new System.Windows.Forms.Padding(
-                    0,
-                    3,
-                    12,
-                    3);
+                    0);
 
-            this.cmbEstado.Name = "cmbEstado";
+            this.flpAccionesSuperiores.Name =
+                "flpAccionesSuperiores";
 
-            this.cmbEstado.Size =
+            this.flpAccionesSuperiores.Size =
                 new System.Drawing.Size(
-                    145,
-                    31);
+                    394,
+                    44);
 
-            this.cmbEstado.TabIndex = 1;
+            this.flpAccionesSuperiores.TabIndex =
+                3;
 
-            this.cmbEstado.SelectedIndexChanged +=
-                new System.EventHandler(
-                    this.cmbEstado_SelectedIndexChanged);
+            this.flpAccionesSuperiores.WrapContents =
+                false;
 
             // btnActualizar
             this.btnActualizar.Location =
                 new System.Drawing.Point(
-                    459,
-                    0);
+                    0,
+                    2);
 
             this.btnActualizar.Margin =
                 new System.Windows.Forms.Padding(
                     0,
-                    0,
+                    2,
                     12,
-                    0);
+                    2);
 
             this.btnActualizar.Name =
                 "btnActualizar";
@@ -189,7 +304,7 @@
                     40);
 
             this.btnActualizar.TabIndex =
-                2;
+                0;
 
             this.btnActualizar.Values.Text =
                 "Actualizar";
@@ -201,15 +316,15 @@
             // btnNuevaAsignacion
             this.btnNuevaAsignacion.Location =
                 new System.Drawing.Point(
-                    581,
-                    0);
+                    122,
+                    2);
 
             this.btnNuevaAsignacion.Margin =
                 new System.Windows.Forms.Padding(
                     0,
-                    0,
+                    2,
                     12,
-                    0);
+                    2);
 
             this.btnNuevaAsignacion.Name =
                 "btnNuevaAsignacion";
@@ -220,7 +335,7 @@
                     40);
 
             this.btnNuevaAsignacion.TabIndex =
-                3;
+                1;
 
             this.btnNuevaAsignacion.Values.Text =
                 "Nueva asignación";
@@ -228,15 +343,15 @@
             // btnHistorial
             this.btnHistorial.Location =
                 new System.Drawing.Point(
-                    743,
-                    0);
+                    284,
+                    2);
 
             this.btnHistorial.Margin =
                 new System.Windows.Forms.Padding(
                     0,
+                    2,
                     0,
-                    12,
-                    0);
+                    2);
 
             this.btnHistorial.Name =
                 "btnHistorial";
@@ -247,45 +362,146 @@
                     40);
 
             this.btnHistorial.TabIndex =
-                4;
+                2;
 
             this.btnHistorial.Values.Text =
                 "Historial";
 
-            // lblUltimaActualizacion
-            this.lblUltimaActualizacion.Font =
-                new System.Drawing.Font(
-                    "Segoe UI",
-                    8.5F);
+            // tlpFiltros
+            this.tlpFiltros.ColumnCount =
+                1;
 
-            this.lblUltimaActualizacion.ForeColor =
-                System.Drawing.Color.FromArgb(
-                    123,
-                    146,
-                    166);
+            this.tlpFiltros.ColumnStyles.Add(
+                new System.Windows.Forms.ColumnStyle(
+                    System.Windows.Forms.SizeType.Absolute,
+                    180F));
 
-            this.lblUltimaActualizacion.Location =
+            this.tlpFiltros.Controls.Add(
+                this.lblEstadoFiltro,
+                0,
+                0);
+
+            this.tlpFiltros.Controls.Add(
+                this.cmbEstado,
+                0,
+                1);
+
+            this.tlpFiltros.Location =
                 new System.Drawing.Point(
-                    865,
+                    0,
+                    72);
+
+            this.tlpFiltros.Margin =
+                new System.Windows.Forms.Padding(
+                    0,
+                    8,
+                    0,
                     0);
 
-            this.lblUltimaActualizacion.Margin =
+            this.tlpFiltros.Name =
+                "tlpFiltros";
+
+            this.tlpFiltros.RowCount =
+                2;
+
+            this.tlpFiltros.RowStyles.Add(
+                new System.Windows.Forms.RowStyle(
+                    System.Windows.Forms.SizeType.Absolute,
+                    20F));
+
+            this.tlpFiltros.RowStyles.Add(
+                new System.Windows.Forms.RowStyle(
+                    System.Windows.Forms.SizeType.Absolute,
+                    32F));
+
+            this.tlpFiltros.Size =
+                new System.Drawing.Size(
+                    180,
+                    52);
+
+            this.tlpFiltros.TabIndex =
+                4;
+
+            // lblEstadoFiltro
+            this.lblEstadoFiltro.Dock =
+                System.Windows.Forms.DockStyle.Fill;
+
+            this.lblEstadoFiltro.Font =
+                new System.Drawing.Font(
+                    "Segoe UI Semibold",
+                    8.5F,
+                    System.Drawing.FontStyle.Bold);
+
+            this.lblEstadoFiltro.ForeColor =
+                System.Drawing.Color.FromArgb(
+                    64,
+                    91,
+                    115);
+
+            this.lblEstadoFiltro.Location =
+                new System.Drawing.Point(
+                    0,
+                    0);
+
+            this.lblEstadoFiltro.Margin =
                 new System.Windows.Forms.Padding(
                     0);
 
-            this.lblUltimaActualizacion.Name =
-                "lblUltimaActualizacion";
+            this.lblEstadoFiltro.Name =
+                "lblEstadoFiltro";
 
-            this.lblUltimaActualizacion.Size =
+            this.lblEstadoFiltro.Size =
                 new System.Drawing.Size(
-                    150,
-                    40);
+                    180,
+                    20);
 
-            this.lblUltimaActualizacion.Text =
-                "Sin actualizar";
+            this.lblEstadoFiltro.TabIndex =
+                0;
 
-            this.lblUltimaActualizacion.TextAlign =
-                System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblEstadoFiltro.Text =
+                "Estado";
+
+            this.lblEstadoFiltro.TextAlign =
+                System.Drawing.ContentAlignment.BottomLeft;
+
+            // cmbEstado
+            this.cmbEstado.Dock =
+                System.Windows.Forms.DockStyle.Fill;
+
+            this.cmbEstado.DropDownStyle =
+                System.Windows.Forms.ComboBoxStyle.DropDownList;
+
+            this.cmbEstado.Font =
+                new System.Drawing.Font(
+                    "Segoe UI",
+                    10F);
+
+            this.cmbEstado.FormattingEnabled =
+                true;
+
+            this.cmbEstado.Location =
+                new System.Drawing.Point(
+                    0,
+                    20);
+
+            this.cmbEstado.Margin =
+                new System.Windows.Forms.Padding(
+                    0);
+
+            this.cmbEstado.Name =
+                "cmbEstado";
+
+            this.cmbEstado.Size =
+                new System.Drawing.Size(
+                    180,
+                    31);
+
+            this.cmbEstado.TabIndex =
+                1;
+
+            this.cmbEstado.SelectedIndexChanged +=
+                new System.EventHandler(
+                    this.cmbEstado_SelectedIndexChanged);
 
             // lblError
             this.lblError.Dock =
@@ -305,7 +521,7 @@
             this.lblError.Location =
                 new System.Drawing.Point(
                     24,
-                    80);
+                    148);
 
             this.lblError.Name =
                 "lblError";
@@ -358,7 +574,7 @@
             this.tlpPrincipal.Location =
                 new System.Drawing.Point(
                     24,
-                    116);
+                    184);
 
             this.tlpPrincipal.Name =
                 "tlpPrincipal";
@@ -374,7 +590,7 @@
             this.tlpPrincipal.Size =
                 new System.Drawing.Size(
                     1052,
-                    560);
+                    492);
 
             this.tlpPrincipal.TabIndex =
                 2;
@@ -918,7 +1134,7 @@
                 this.lblError);
 
             this.Controls.Add(
-                this.flpHerramientas);
+                this.tlpHerramientas);
 
             this.Name =
                 "ucAsignaciones";
@@ -936,8 +1152,10 @@
                 new System.EventHandler(
                     this.ucAsignaciones_SizeChanged);
 
-            this.flpHerramientas.ResumeLayout(false);
-            this.flpHerramientas.PerformLayout();
+            this.tlpHerramientas.ResumeLayout(false);
+            this.tlpFiltros.ResumeLayout(false);
+            this.tlpFiltros.PerformLayout();
+            this.flpAccionesSuperiores.ResumeLayout(false);
 
             this.tlpPrincipal.ResumeLayout(false);
 
@@ -957,13 +1175,16 @@
             this.PerformLayout();
         }
 
-        private System.Windows.Forms.FlowLayoutPanel flpHerramientas;
+        private System.Windows.Forms.TableLayoutPanel tlpHerramientas;
+        private System.Windows.Forms.TableLayoutPanel tlpFiltros;
+        private System.Windows.Forms.Label lblBuscar;
         private System.Windows.Forms.TextBox txtBuscar;
+        private System.Windows.Forms.Label lblEstadoFiltro;
         private System.Windows.Forms.ComboBox cmbEstado;
+        private System.Windows.Forms.FlowLayoutPanel flpAccionesSuperiores;
         private Krypton.Toolkit.KryptonButton btnActualizar;
         private Krypton.Toolkit.KryptonButton btnNuevaAsignacion;
         private Krypton.Toolkit.KryptonButton btnHistorial;
-        private System.Windows.Forms.Label lblUltimaActualizacion;
 
         private System.Windows.Forms.Label lblError;
 

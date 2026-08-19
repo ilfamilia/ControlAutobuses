@@ -27,6 +27,17 @@ namespace ControlAutobuses.Presentacion.Vistas
         private List<Rol> _roles;
         private bool _cargandoTabla;
         private bool _cargandoFiltros;
+        private string _ultimaActualizacion;
+
+        public event EventHandler UltimaActualizacionCambiada;
+
+        public string UltimaActualizacion
+        {
+            get
+            {
+                return _ultimaActualizacion;
+            }
+        }
 
         public ucUsuarios()
         {
@@ -34,6 +45,9 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             _usuarios = new List<UsuarioListadoDto>();
             _roles = new List<Rol>();
+
+            _ultimaActualizacion =
+                "Sin actualizar";
 
             ConfigurarFiltros();
             ConfigurarEstilos();
@@ -234,9 +248,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 CargarFiltroRoles();
                 AplicarFiltros();
 
-                lblUltimaActualizacion.Text =
-                    "Actualizado " +
-                    DateTime.Now.ToString("HH:mm");
+                ActualizarUltimaActualizacion();
             }
             catch (ExcepcionNegocio ex)
             {
@@ -1060,6 +1072,24 @@ namespace ControlAutobuses.Presentacion.Vistas
                 &&
                 usuario.IdUsuario ==
                 _sesionUsuario.UsuarioActual.IdUsuario;
+        }
+
+        private void ActualizarUltimaActualizacion()
+        {
+            _ultimaActualizacion =
+                "Actualizado " +
+                DateTime.Now.ToString(
+                    "HH:mm");
+
+            EventHandler manejador =
+                UltimaActualizacionCambiada;
+
+            if (manejador != null)
+            {
+                manejador(
+                    this,
+                    EventArgs.Empty);
+            }
         }
 
         private void ConfigurarEstilos()

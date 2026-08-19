@@ -130,7 +130,7 @@
             this.pnlEncabezado.Size =
                 new System.Drawing.Size(
                     720,
-                    92);
+                    88);
 
             this.pnlEncabezado.TabIndex =
                 0;
@@ -150,8 +150,8 @@
 
             this.lblTitulo.Location =
                 new System.Drawing.Point(
-                    28,
-                    18);
+                    32,
+                    16);
 
             this.lblTitulo.Name =
                 "lblTitulo";
@@ -184,8 +184,8 @@
 
             this.lblDescripcion.Location =
                 new System.Drawing.Point(
-                    31,
-                    58);
+                    32,
+                    54);
 
             this.lblDescripcion.Name =
                 "lblDescripcion";
@@ -223,7 +223,7 @@
             this.pnlContenido.Location =
                 new System.Drawing.Point(
                     0,
-                    92);
+                    88);
 
             this.pnlContenido.Name =
                 "pnlContenido";
@@ -231,7 +231,7 @@
             this.pnlContenido.Size =
                 new System.Drawing.Size(
                     720,
-                    554);
+                    480);
 
             this.pnlContenido.TabIndex =
                 1;
@@ -293,16 +293,16 @@
 
             this.pnlFormulario.Location =
                 new System.Drawing.Point(
-                    28,
-                    28);
+                    32,
+                    20);
 
             this.pnlFormulario.Name =
                 "pnlFormulario";
 
             this.pnlFormulario.Size =
                 new System.Drawing.Size(
-                    664,
-                    442);
+                    656,
+                    366);
 
             this.pnlFormulario.TabIndex =
                 0;
@@ -360,7 +360,7 @@
             this.lblNombres.Location =
                 new System.Drawing.Point(
                     20,
-                    48);
+                    44);
 
             this.lblNombres.Name =
                 "lblNombres";
@@ -384,8 +384,8 @@
 
             this.txtNombres.Location =
                 new System.Drawing.Point(
-                    24,
-                    72);
+                    20,
+                    68);
 
             this.txtNombres.MaxLength =
                 80;
@@ -420,7 +420,7 @@
             this.lblApellidos.Location =
                 new System.Drawing.Point(
                     342,
-                    48);
+                    44);
 
             this.lblApellidos.Name =
                 "lblApellidos";
@@ -444,8 +444,8 @@
 
             this.txtApellidos.Location =
                 new System.Drawing.Point(
-                    346,
-                    72);
+                    342,
+                    68);
 
             this.txtApellidos.MaxLength =
                 80;
@@ -480,7 +480,7 @@
             this.lblCedula.Location =
                 new System.Drawing.Point(
                     20,
-                    124);
+                    110);
 
             this.lblCedula.Name =
                 "lblCedula";
@@ -504,8 +504,8 @@
 
             this.txtCedula.Location =
                 new System.Drawing.Point(
-                    24,
-                    148);
+                    20,
+                    134);
 
             this.txtCedula.MaxLength =
                 11;
@@ -544,7 +544,7 @@
             this.lblFechaNacimiento.Location =
                 new System.Drawing.Point(
                     342,
-                    124);
+                    110);
 
             this.lblFechaNacimiento.Name =
                 "lblFechaNacimiento";
@@ -571,8 +571,8 @@
 
             this.dtpFechaNacimiento.Location =
                 new System.Drawing.Point(
-                    346,
-                    148);
+                    342,
+                    134);
 
             this.dtpFechaNacimiento.Name =
                 "dtpFechaNacimiento";
@@ -604,7 +604,7 @@
             this.lblNumeroLicencia.Location =
                 new System.Drawing.Point(
                     20,
-                    200);
+                    176);
 
             this.lblNumeroLicencia.Name =
                 "lblNumeroLicencia";
@@ -628,8 +628,8 @@
 
             this.txtNumeroLicencia.Location =
                 new System.Drawing.Point(
-                    24,
-                    224);
+                    20,
+                    200);
 
             this.txtNumeroLicencia.MaxLength =
                 30;
@@ -664,7 +664,7 @@
             this.lblVencimientoLicencia.Location =
                 new System.Drawing.Point(
                     342,
-                    200);
+                    176);
 
             this.lblVencimientoLicencia.Name =
                 "lblVencimientoLicencia";
@@ -691,8 +691,8 @@
 
             this.dtpVencimientoLicencia.Location =
                 new System.Drawing.Point(
-                    346,
-                    224);
+                    342,
+                    200);
 
             this.dtpVencimientoLicencia.Name =
                 "dtpVencimientoLicencia";
@@ -724,7 +724,7 @@
             this.lblTelefono.Location =
                 new System.Drawing.Point(
                     20,
-                    276);
+                    242);
 
             this.lblTelefono.Name =
                 "lblTelefono";
@@ -748,8 +748,8 @@
 
             this.txtTelefono.Location =
                 new System.Drawing.Point(
-                    24,
-                    300);
+                    20,
+                    266);
 
             this.txtTelefono.MaxLength =
                 20;
@@ -784,7 +784,7 @@
             this.lblDireccion.Location =
                 new System.Drawing.Point(
                     342,
-                    276);
+                    242);
 
             this.lblDireccion.Name =
                 "lblDireccion";
@@ -808,8 +808,8 @@
 
             this.txtDireccion.Location =
                 new System.Drawing.Point(
-                    346,
-                    300);
+                    342,
+                    266);
 
             this.txtDireccion.MaxLength =
                 200;
@@ -826,7 +826,7 @@
             this.txtDireccion.Size =
                 new System.Drawing.Size(
                     294,
-                    96);
+                    80);
 
             this.txtDireccion.TabIndex =
                 7;
@@ -846,22 +846,22 @@
             this.lblError.Location =
                 new System.Drawing.Point(
                     32,
-                    484);
+                    400);
 
             this.lblError.Name =
                 "lblError";
 
             this.lblError.Padding =
                 new System.Windows.Forms.Padding(
-                    10,
+                    12,
                     8,
-                    10,
+                    12,
                     8);
 
             this.lblError.Size =
                 new System.Drawing.Size(
                     656,
-                    52);
+                    44);
 
             this.lblError.TabIndex =
                 1;
@@ -888,7 +888,7 @@
             this.pnlAcciones.Location =
                 new System.Drawing.Point(
                     0,
-                    646);
+                    568);
 
             this.pnlAcciones.Name =
                 "pnlAcciones";
@@ -896,7 +896,7 @@
             this.pnlAcciones.Size =
                 new System.Drawing.Size(
                     720,
-                    74);
+                    72);
 
             this.pnlAcciones.TabIndex =
                 2;
@@ -909,14 +909,14 @@
             this.btnCancelar.Location =
                 new System.Drawing.Point(
                     406,
-                    17);
+                    16);
 
             this.btnCancelar.Name =
                 "btnCancelar";
 
             this.btnCancelar.Size =
                 new System.Drawing.Size(
-                    130,
+                    120,
                     40);
 
             this.btnCancelar.TabIndex =
@@ -936,15 +936,15 @@
 
             this.btnGuardar.Location =
                 new System.Drawing.Point(
-                    548,
-                    17);
+                    538,
+                    16);
 
             this.btnGuardar.Name =
                 "btnGuardar";
 
             this.btnGuardar.Size =
                 new System.Drawing.Size(
-                    144,
+                    150,
                     40);
 
             this.btnGuardar.TabIndex =
@@ -976,7 +976,7 @@
             this.ClientSize =
                 new System.Drawing.Size(
                     720,
-                    720);
+                    640);
 
             this.Controls.Add(
                 this.pnlContenido);

@@ -120,7 +120,7 @@
             this.pnlEncabezado.Name =
                 "pnlEncabezado";
             this.pnlEncabezado.Size =
-                new System.Drawing.Size(760, 92);
+                new System.Drawing.Size(760, 88);
             this.pnlEncabezado.TabIndex = 0;
 
             // lblTitulo
@@ -133,7 +133,7 @@
             this.lblTitulo.ForeColor =
                 System.Drawing.Color.White;
             this.lblTitulo.Location =
-                new System.Drawing.Point(28, 18);
+                new System.Drawing.Point(32, 16);
             this.lblTitulo.Name =
                 "lblTitulo";
             this.lblTitulo.Size =
@@ -154,7 +154,7 @@
                     208,
                     217);
             this.lblDescripcion.Location =
-                new System.Drawing.Point(31, 58);
+                new System.Drawing.Point(32, 54);
             this.lblDescripcion.Name =
                 "lblDescripcion";
             this.lblDescripcion.Size =
@@ -177,11 +177,11 @@
             this.pnlContenido.Dock =
                 System.Windows.Forms.DockStyle.Fill;
             this.pnlContenido.Location =
-                new System.Drawing.Point(0, 92);
+                new System.Drawing.Point(0, 88);
             this.pnlContenido.Name =
                 "pnlContenido";
             this.pnlContenido.Size =
-                new System.Drawing.Size(760, 574);
+                new System.Drawing.Size(760, 480);
             this.pnlContenido.TabIndex = 1;
 
             // pnlFormulario
@@ -236,11 +236,11 @@
                 this.nudKilometraje);
 
             this.pnlFormulario.Location =
-                new System.Drawing.Point(28, 28);
+                new System.Drawing.Point(32, 20);
             this.pnlFormulario.Name =
                 "pnlFormulario";
             this.pnlFormulario.Size =
-                new System.Drawing.Size(704, 460);
+                new System.Drawing.Size(696, 382);
             this.pnlFormulario.TabIndex = 0;
 
             // lblCamposObligatorios
@@ -277,7 +277,7 @@
                     33,
                     61);
             this.lblMarca.Location =
-                new System.Drawing.Point(20, 48);
+                new System.Drawing.Point(20, 44);
             this.lblMarca.Name =
                 "lblMarca";
             this.lblMarca.Text =
@@ -289,7 +289,7 @@
                     "Segoe UI",
                     10F);
             this.txtMarca.Location =
-                new System.Drawing.Point(24, 72);
+                new System.Drawing.Point(20, 68);
             this.txtMarca.MaxLength = 50;
             this.txtMarca.Name =
                 "txtMarca";
@@ -310,7 +310,7 @@
                     33,
                     61);
             this.lblModelo.Location =
-                new System.Drawing.Point(362, 48);
+                new System.Drawing.Point(362, 44);
             this.lblModelo.Name =
                 "lblModelo";
             this.lblModelo.Text =
@@ -322,7 +322,7 @@
                     "Segoe UI",
                     10F);
             this.txtModelo.Location =
-                new System.Drawing.Point(366, 72);
+                new System.Drawing.Point(362, 68);
             this.txtModelo.MaxLength = 50;
             this.txtModelo.Name =
                 "txtModelo";
@@ -343,7 +343,7 @@
                     33,
                     61);
             this.lblPlaca.Location =
-                new System.Drawing.Point(20, 124);
+                new System.Drawing.Point(20, 110);
             this.lblPlaca.Name =
                 "lblPlaca";
             this.lblPlaca.Text =
@@ -357,7 +357,7 @@
                     "Segoe UI",
                     10F);
             this.txtPlaca.Location =
-                new System.Drawing.Point(24, 148);
+                new System.Drawing.Point(20, 134);
             this.txtPlaca.MaxLength = 15;
             this.txtPlaca.Name =
                 "txtPlaca";
@@ -378,7 +378,7 @@
                     33,
                     61);
             this.lblColor.Location =
-                new System.Drawing.Point(362, 124);
+                new System.Drawing.Point(362, 110);
             this.lblColor.Name =
                 "lblColor";
             this.lblColor.Text =
@@ -390,7 +390,7 @@
                     "Segoe UI",
                     10F);
             this.txtColor.Location =
-                new System.Drawing.Point(366, 148);
+                new System.Drawing.Point(362, 134);
             this.txtColor.MaxLength = 30;
             this.txtColor.Name =
                 "txtColor";
@@ -411,7 +411,7 @@
                     33,
                     61);
             this.lblAnio.Location =
-                new System.Drawing.Point(20, 200);
+                new System.Drawing.Point(20, 176);
             this.lblAnio.Name =
                 "lblAnio";
             this.lblAnio.Text =
@@ -423,7 +423,7 @@
                     "Segoe UI",
                     10F);
             this.nudAnio.Location =
-                new System.Drawing.Point(24, 224);
+                new System.Drawing.Point(20, 200);
             this.nudAnio.Name =
                 "nudAnio";
             this.nudAnio.Size =
@@ -443,7 +443,7 @@
                     33,
                     61);
             this.lblNumeroChasis.Location =
-                new System.Drawing.Point(362, 200);
+                new System.Drawing.Point(362, 176);
             this.lblNumeroChasis.Name =
                 "lblNumeroChasis";
             this.lblNumeroChasis.Text =
@@ -457,7 +457,7 @@
                     "Segoe UI",
                     10F);
             this.txtNumeroChasis.Location =
-                new System.Drawing.Point(366, 224);
+                new System.Drawing.Point(362, 200);
             this.txtNumeroChasis.MaxLength = 50;
             this.txtNumeroChasis.Name =
                 "txtNumeroChasis";
@@ -478,7 +478,7 @@
                     33,
                     61);
             this.lblCapacidad.Location =
-                new System.Drawing.Point(20, 276);
+                new System.Drawing.Point(20, 242);
             this.lblCapacidad.Name =
                 "lblCapacidad";
             this.lblCapacidad.Text =
@@ -490,7 +490,7 @@
                     "Segoe UI",
                     10F);
             this.nudCapacidad.Location =
-                new System.Drawing.Point(24, 300);
+                new System.Drawing.Point(20, 266);
             this.nudCapacidad.Name =
                 "nudCapacidad";
             this.nudCapacidad.Size =
@@ -510,7 +510,7 @@
                     33,
                     61);
             this.lblFechaAdquisicion.Location =
-                new System.Drawing.Point(362, 276);
+                new System.Drawing.Point(362, 242);
             this.lblFechaAdquisicion.Name =
                 "lblFechaAdquisicion";
             this.lblFechaAdquisicion.Text =
@@ -524,7 +524,7 @@
             this.dtpFechaAdquisicion.Format =
                 System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpFechaAdquisicion.Location =
-                new System.Drawing.Point(366, 300);
+                new System.Drawing.Point(362, 266);
             this.dtpFechaAdquisicion.Name =
                 "dtpFechaAdquisicion";
             this.dtpFechaAdquisicion.Size =
@@ -544,7 +544,7 @@
                     33,
                     61);
             this.lblKilometraje.Location =
-                new System.Drawing.Point(20, 352);
+                new System.Drawing.Point(20, 308);
             this.lblKilometraje.Name =
                 "lblKilometraje";
             this.lblKilometraje.Text =
@@ -556,7 +556,7 @@
                     "Segoe UI",
                     10F);
             this.nudKilometraje.Location =
-                new System.Drawing.Point(24, 376);
+                new System.Drawing.Point(20, 332);
             this.nudKilometraje.Name =
                 "nudKilometraje";
             this.nudKilometraje.Size =
@@ -574,17 +574,17 @@
                     40,
                     40);
             this.lblError.Location =
-                new System.Drawing.Point(32, 502);
+                new System.Drawing.Point(32, 416);
             this.lblError.Name =
                 "lblError";
             this.lblError.Padding =
                 new System.Windows.Forms.Padding(
-                    10,
+                    12,
                     8,
-                    10,
+                    12,
                     8);
             this.lblError.Size =
-                new System.Drawing.Size(696, 52);
+                new System.Drawing.Size(696, 44);
             this.lblError.TabIndex = 1;
             this.lblError.Text =
                 "Error";
@@ -600,11 +600,11 @@
             this.pnlAcciones.Dock =
                 System.Windows.Forms.DockStyle.Bottom;
             this.pnlAcciones.Location =
-                new System.Drawing.Point(0, 666);
+                new System.Drawing.Point(0, 568);
             this.pnlAcciones.Name =
                 "pnlAcciones";
             this.pnlAcciones.Size =
-                new System.Drawing.Size(760, 74);
+                new System.Drawing.Size(760, 72);
             this.pnlAcciones.TabIndex = 2;
 
             // btnCancelar
@@ -612,11 +612,11 @@
                 System.Windows.Forms.AnchorStyles.Top |
                 System.Windows.Forms.AnchorStyles.Right;
             this.btnCancelar.Location =
-                new System.Drawing.Point(446, 17);
+                new System.Drawing.Point(446, 16);
             this.btnCancelar.Name =
                 "btnCancelar";
             this.btnCancelar.Size =
-                new System.Drawing.Size(130, 40);
+                new System.Drawing.Size(120, 40);
             this.btnCancelar.TabIndex = 0;
             this.btnCancelar.Values.Text =
                 "Cancelar";
@@ -629,11 +629,11 @@
                 System.Windows.Forms.AnchorStyles.Top |
                 System.Windows.Forms.AnchorStyles.Right;
             this.btnGuardar.Location =
-                new System.Drawing.Point(588, 17);
+                new System.Drawing.Point(578, 16);
             this.btnGuardar.Name =
                 "btnGuardar";
             this.btnGuardar.Size =
-                new System.Drawing.Size(144, 40);
+                new System.Drawing.Size(150, 40);
             this.btnGuardar.TabIndex = 1;
             this.btnGuardar.Values.Text =
                 "Registrar autobús";
@@ -654,7 +654,7 @@
             this.CancelButton =
                 this.btnCancelar;
             this.ClientSize =
-                new System.Drawing.Size(760, 740);
+                new System.Drawing.Size(760, 640);
             this.Controls.Add(
                 this.pnlContenido);
             this.Controls.Add(

@@ -1,10 +1,10 @@
 ﻿using ControlAutobuses.Controladores.Controladores;
 using ControlAutobuses.Entidades.Entidades;
 using ControlAutobuses.LogicaNegocio.Excepciones;
+using ControlAutobuses.Presentacion.Estilos;
 using Krypton.Toolkit;
 using System;
 using System.Data.SqlClient;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace ControlAutobuses.Presentacion.Dialogos
@@ -389,148 +389,34 @@ namespace ControlAutobuses.Presentacion.Dialogos
         private void ConfigurarEstilos()
         {
             BackColor =
-                Color.FromArgb(
-                    242,
-                    242,
-                    242);
+                PaletaColores.FondoAplicacion;
 
             pnlEncabezado.BackColor =
-                Color.FromArgb(
-                    20,
-                    33,
-                    61);
+                PaletaColores.Navy;
 
             pnlContenido.BackColor =
-                Color.White;
+                PaletaColores.Superficie;
+
+            pnlAcciones.BackColor =
+                PaletaColores.Superficie;
 
             lblTitulo.ForeColor =
-                Color.White;
+                PaletaColores.TextoSobreOscuro;
 
             lblDescripcionTitulo.ForeColor =
-                Color.FromArgb(
-                    197,
-                    208,
-                    217);
+                PaletaColores.Borde;
 
             lblError.BackColor =
-                Color.FromArgb(
-                    255,
-                    235,
-                    238);
+                PaletaColores.FondoError;
 
             lblError.ForeColor =
-                Color.FromArgb(
-                    198,
-                    40,
-                    40);
+                PaletaColores.Error;
 
-            ConfigurarBotonPrincipal(
+            EstilosBotones.AplicarPrincipal(
                 btnGuardar);
 
-            ConfigurarBotonSecundario(
+            EstilosBotones.AplicarSecundario(
                 btnCancelar);
-        }
-
-        private static void ConfigurarBotonPrincipal(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            boton.StateCommon.Back.Color2 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                0;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    13,
-                    13,
-                    13);
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    232,
-                    146,
-                    0);
-
-            boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    232,
-                    146,
-                    0);
-        }
-
-        private static void ConfigurarBotonSecundario(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                Color.White;
-
-            boton.StateCommon.Back.Color2 =
-                Color.White;
-
-            boton.StateCommon.Border.Color1 =
-                Color.FromArgb(
-                    197,
-                    208,
-                    217);
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                1;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    20,
-                    33,
-                    61);
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
-
-            boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
         }
 
         private void MostrarError(

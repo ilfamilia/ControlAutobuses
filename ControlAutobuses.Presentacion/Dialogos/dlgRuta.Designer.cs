@@ -57,8 +57,8 @@
             this.pnlEncabezado.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlEncabezado.Location = new System.Drawing.Point(0, 0);
             this.pnlEncabezado.Name = "pnlEncabezado";
-            this.pnlEncabezado.Padding = new System.Windows.Forms.Padding(28, 20, 28, 18);
-            this.pnlEncabezado.Size = new System.Drawing.Size(650, 98);
+            this.pnlEncabezado.Padding = new System.Windows.Forms.Padding(32, 16, 32, 14);
+            this.pnlEncabezado.Size = new System.Drawing.Size(650, 88);
             this.pnlEncabezado.TabIndex = 0;
             // 
             // lblDescripcionTitulo
@@ -66,7 +66,7 @@
             this.lblDescripcionTitulo.AutoSize = true;
             this.lblDescripcionTitulo.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblDescripcionTitulo.ForeColor = System.Drawing.Color.FromArgb(197, 208, 217);
-            this.lblDescripcionTitulo.Location = new System.Drawing.Point(28, 58);
+            this.lblDescripcionTitulo.Location = new System.Drawing.Point(32, 54);
             this.lblDescripcionTitulo.Name = "lblDescripcionTitulo";
             this.lblDescripcionTitulo.Size = new System.Drawing.Size(336, 20);
             this.lblDescripcionTitulo.TabIndex = 1;
@@ -75,9 +75,9 @@
             // lblTitulo
             // 
             this.lblTitulo.AutoSize = true;
-            this.lblTitulo.Font = new System.Drawing.Font("Segoe UI Semibold", 15F, System.Drawing.FontStyle.Bold);
+            this.lblTitulo.Font = new System.Drawing.Font("Segoe UI Semibold", 16F, System.Drawing.FontStyle.Bold);
             this.lblTitulo.ForeColor = System.Drawing.Color.White;
-            this.lblTitulo.Location = new System.Drawing.Point(26, 17);
+            this.lblTitulo.Location = new System.Drawing.Point(32, 16);
             this.lblTitulo.Name = "lblTitulo";
             this.lblTitulo.Size = new System.Drawing.Size(137, 35);
             this.lblTitulo.TabIndex = 0;
@@ -85,6 +85,7 @@
             // 
             // pnlContenido
             // 
+            this.pnlContenido.AutoScroll = true;
             this.pnlContenido.BackColor = System.Drawing.Color.White;
             this.pnlContenido.Controls.Add(this.lblDuracionAyuda);
             this.pnlContenido.Controls.Add(this.nudDuracion);
@@ -103,10 +104,10 @@
             this.pnlContenido.Controls.Add(this.lblCodigo);
             this.pnlContenido.Controls.Add(this.txtCodigo);
             this.pnlContenido.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlContenido.Location = new System.Drawing.Point(0, 98);
+            this.pnlContenido.Location = new System.Drawing.Point(0, 88);
             this.pnlContenido.Name = "pnlContenido";
-            this.pnlContenido.Padding = new System.Windows.Forms.Padding(28);
-            this.pnlContenido.Size = new System.Drawing.Size(650, 505);
+            this.pnlContenido.Padding = new System.Windows.Forms.Padding(28, 16, 28, 16);
+            this.pnlContenido.Size = new System.Drawing.Size(650, 436);
             this.pnlContenido.TabIndex = 1;
             // 
             // lblDuracionAyuda
@@ -114,7 +115,7 @@
             this.lblDuracionAyuda.AutoSize = true;
             this.lblDuracionAyuda.Font = new System.Drawing.Font("Segoe UI", 8F);
             this.lblDuracionAyuda.ForeColor = System.Drawing.Color.FromArgb(123, 146, 166);
-            this.lblDuracionAyuda.Location = new System.Drawing.Point(340, 466);
+            this.lblDuracionAyuda.Location = new System.Drawing.Point(340, 390);
             this.lblDuracionAyuda.Name = "lblDuracionAyuda";
             this.lblDuracionAyuda.Size = new System.Drawing.Size(62, 19);
             this.lblDuracionAyuda.TabIndex = 15;
@@ -124,7 +125,7 @@
             // 
             this.nudDuracion.Enabled = false;
             this.nudDuracion.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.nudDuracion.Location = new System.Drawing.Point(340, 429);
+            this.nudDuracion.Location = new System.Drawing.Point(340, 354);
             this.nudDuracion.Maximum = new decimal(new int[] {
             32767,
             0,
@@ -149,7 +150,7 @@
             this.chkDuracion.AutoSize = true;
             this.chkDuracion.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
             this.chkDuracion.ForeColor = System.Drawing.Color.FromArgb(64, 91, 115);
-            this.chkDuracion.Location = new System.Drawing.Point(340, 397);
+            this.chkDuracion.Location = new System.Drawing.Point(340, 326);
             this.chkDuracion.Name = "chkDuracion";
             this.chkDuracion.Size = new System.Drawing.Size(234, 24);
             this.chkDuracion.TabIndex = 13;
@@ -162,7 +163,7 @@
             this.lblDistanciaAyuda.AutoSize = true;
             this.lblDistanciaAyuda.Font = new System.Drawing.Font("Segoe UI", 8F);
             this.lblDistanciaAyuda.ForeColor = System.Drawing.Color.FromArgb(123, 146, 166);
-            this.lblDistanciaAyuda.Location = new System.Drawing.Point(28, 466);
+            this.lblDistanciaAyuda.Location = new System.Drawing.Point(28, 390);
             this.lblDistanciaAyuda.Name = "lblDistanciaAyuda";
             this.lblDistanciaAyuda.Size = new System.Drawing.Size(75, 19);
             this.lblDistanciaAyuda.TabIndex = 12;
@@ -178,7 +179,7 @@
             0,
             0,
             131072});
-            this.nudDistancia.Location = new System.Drawing.Point(28, 429);
+            this.nudDistancia.Location = new System.Drawing.Point(28, 354);
             this.nudDistancia.Maximum = new decimal(new int[] {
             99999999,
             0,
@@ -204,7 +205,7 @@
             this.chkDistancia.AutoSize = true;
             this.chkDistancia.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
             this.chkDistancia.ForeColor = System.Drawing.Color.FromArgb(64, 91, 115);
-            this.chkDistancia.Location = new System.Drawing.Point(28, 397);
+            this.chkDistancia.Location = new System.Drawing.Point(28, 326);
             this.chkDistancia.Name = "chkDistancia";
             this.chkDistancia.Size = new System.Drawing.Size(159, 24);
             this.chkDistancia.TabIndex = 10;
@@ -217,7 +218,7 @@
             this.lblDescripcion.AutoSize = true;
             this.lblDescripcion.Font = new System.Drawing.Font("Segoe UI Semibold", 8.5F, System.Drawing.FontStyle.Bold);
             this.lblDescripcion.ForeColor = System.Drawing.Color.FromArgb(64, 91, 115);
-            this.lblDescripcion.Location = new System.Drawing.Point(28, 274);
+            this.lblDescripcion.Location = new System.Drawing.Point(28, 226);
             this.lblDescripcion.Name = "lblDescripcion";
             this.lblDescripcion.Size = new System.Drawing.Size(167, 20);
             this.lblDescripcion.TabIndex = 9;
@@ -226,12 +227,12 @@
             // txtDescripcion
             // 
             this.txtDescripcion.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtDescripcion.Location = new System.Drawing.Point(28, 300);
+            this.txtDescripcion.Location = new System.Drawing.Point(28, 250);
             this.txtDescripcion.MaxLength = 250;
             this.txtDescripcion.Multiline = true;
             this.txtDescripcion.Name = "txtDescripcion";
             this.txtDescripcion.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtDescripcion.Size = new System.Drawing.Size(592, 78);
+            this.txtDescripcion.Size = new System.Drawing.Size(592, 58);
             this.txtDescripcion.TabIndex = 8;
             // 
             // lblDestino
@@ -239,7 +240,7 @@
             this.lblDestino.AutoSize = true;
             this.lblDestino.Font = new System.Drawing.Font("Segoe UI Semibold", 8.5F, System.Drawing.FontStyle.Bold);
             this.lblDestino.ForeColor = System.Drawing.Color.FromArgb(64, 91, 115);
-            this.lblDestino.Location = new System.Drawing.Point(340, 190);
+            this.lblDestino.Location = new System.Drawing.Point(340, 156);
             this.lblDestino.Name = "lblDestino";
             this.lblDestino.Size = new System.Drawing.Size(57, 20);
             this.lblDestino.TabIndex = 7;
@@ -248,7 +249,7 @@
             // txtDestino
             // 
             this.txtDestino.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtDestino.Location = new System.Drawing.Point(340, 216);
+            this.txtDestino.Location = new System.Drawing.Point(340, 180);
             this.txtDestino.MaxLength = 100;
             this.txtDestino.Name = "txtDestino";
             this.txtDestino.Size = new System.Drawing.Size(280, 30);
@@ -259,7 +260,7 @@
             this.lblOrigen.AutoSize = true;
             this.lblOrigen.Font = new System.Drawing.Font("Segoe UI Semibold", 8.5F, System.Drawing.FontStyle.Bold);
             this.lblOrigen.ForeColor = System.Drawing.Color.FromArgb(64, 91, 115);
-            this.lblOrigen.Location = new System.Drawing.Point(28, 190);
+            this.lblOrigen.Location = new System.Drawing.Point(28, 156);
             this.lblOrigen.Name = "lblOrigen";
             this.lblOrigen.Size = new System.Drawing.Size(52, 20);
             this.lblOrigen.TabIndex = 5;
@@ -268,7 +269,7 @@
             // txtOrigen
             // 
             this.txtOrigen.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtOrigen.Location = new System.Drawing.Point(28, 216);
+            this.txtOrigen.Location = new System.Drawing.Point(28, 180);
             this.txtOrigen.MaxLength = 100;
             this.txtOrigen.Name = "txtOrigen";
             this.txtOrigen.Size = new System.Drawing.Size(280, 30);
@@ -279,7 +280,7 @@
             this.lblNombre.AutoSize = true;
             this.lblNombre.Font = new System.Drawing.Font("Segoe UI Semibold", 8.5F, System.Drawing.FontStyle.Bold);
             this.lblNombre.ForeColor = System.Drawing.Color.FromArgb(64, 91, 115);
-            this.lblNombre.Location = new System.Drawing.Point(28, 106);
+            this.lblNombre.Location = new System.Drawing.Point(28, 86);
             this.lblNombre.Name = "lblNombre";
             this.lblNombre.Size = new System.Drawing.Size(63, 20);
             this.lblNombre.TabIndex = 3;
@@ -288,7 +289,7 @@
             // txtNombre
             // 
             this.txtNombre.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtNombre.Location = new System.Drawing.Point(28, 132);
+            this.txtNombre.Location = new System.Drawing.Point(28, 110);
             this.txtNombre.MaxLength = 100;
             this.txtNombre.Name = "txtNombre";
             this.txtNombre.Size = new System.Drawing.Size(592, 30);
@@ -299,7 +300,7 @@
             this.lblCodigo.AutoSize = true;
             this.lblCodigo.Font = new System.Drawing.Font("Segoe UI Semibold", 8.5F, System.Drawing.FontStyle.Bold);
             this.lblCodigo.ForeColor = System.Drawing.Color.FromArgb(64, 91, 115);
-            this.lblCodigo.Location = new System.Drawing.Point(28, 22);
+            this.lblCodigo.Location = new System.Drawing.Point(28, 16);
             this.lblCodigo.Name = "lblCodigo";
             this.lblCodigo.Size = new System.Drawing.Size(56, 20);
             this.lblCodigo.TabIndex = 1;
@@ -308,7 +309,7 @@
             // txtCodigo
             // 
             this.txtCodigo.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtCodigo.Location = new System.Drawing.Point(28, 48);
+            this.txtCodigo.Location = new System.Drawing.Point(28, 40);
             this.txtCodigo.MaxLength = 20;
             this.txtCodigo.Name = "txtCodigo";
             this.txtCodigo.Size = new System.Drawing.Size(592, 30);
@@ -320,39 +321,39 @@
             this.lblError.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblError.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblError.ForeColor = System.Drawing.Color.FromArgb(198, 40, 40);
-            this.lblError.Location = new System.Drawing.Point(0, 603);
+            this.lblError.Location = new System.Drawing.Point(0, 524);
             this.lblError.Name = "lblError";
-            this.lblError.Padding = new System.Windows.Forms.Padding(28, 9, 28, 9);
-            this.lblError.Size = new System.Drawing.Size(650, 46);
+            this.lblError.Padding = new System.Windows.Forms.Padding(32, 8, 32, 8);
+            this.lblError.Size = new System.Drawing.Size(650, 44);
             this.lblError.TabIndex = 2;
             this.lblError.Text = "Error";
             this.lblError.Visible = false;
             // 
             // pnlAcciones
             // 
-            this.pnlAcciones.BackColor = System.Drawing.Color.FromArgb(242, 242, 242);
+            this.pnlAcciones.BackColor = System.Drawing.Color.White;
             this.pnlAcciones.Controls.Add(this.btnCancelar);
             this.pnlAcciones.Controls.Add(this.btnGuardar);
             this.pnlAcciones.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlAcciones.Location = new System.Drawing.Point(0, 649);
+            this.pnlAcciones.Location = new System.Drawing.Point(0, 568);
             this.pnlAcciones.Name = "pnlAcciones";
             this.pnlAcciones.Size = new System.Drawing.Size(650, 72);
             this.pnlAcciones.TabIndex = 3;
             // 
             // btnCancelar
             // 
-            this.btnCancelar.Location = new System.Drawing.Point(336, 16);
+            this.btnCancelar.Location = new System.Drawing.Point(338, 16);
             this.btnCancelar.Name = "btnCancelar";
-            this.btnCancelar.Size = new System.Drawing.Size(136, 40);
+            this.btnCancelar.Size = new System.Drawing.Size(120, 40);
             this.btnCancelar.TabIndex = 1;
             this.btnCancelar.Values.Text = "Cancelar";
             this.btnCancelar.Click += new System.EventHandler(this.btnCancelar_Click);
             // 
             // btnGuardar
             // 
-            this.btnGuardar.Location = new System.Drawing.Point(484, 16);
+            this.btnGuardar.Location = new System.Drawing.Point(470, 16);
             this.btnGuardar.Name = "btnGuardar";
-            this.btnGuardar.Size = new System.Drawing.Size(136, 40);
+            this.btnGuardar.Size = new System.Drawing.Size(150, 40);
             this.btnGuardar.TabIndex = 0;
             this.btnGuardar.Values.Text = "Registrar ruta";
             this.btnGuardar.Click += new System.EventHandler(this.btnGuardar_Click);
@@ -363,7 +364,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(242, 242, 242);
             this.CancelButton = this.btnCancelar;
-            this.ClientSize = new System.Drawing.Size(650, 721);
+            this.ClientSize = new System.Drawing.Size(650, 640);
             this.Controls.Add(this.pnlAcciones);
             this.Controls.Add(this.lblError);
             this.Controls.Add(this.pnlContenido);

@@ -1,6 +1,7 @@
 ﻿using ControlAutobuses.Controladores.Controladores;
 using ControlAutobuses.Entidades.DTOs;
 using ControlAutobuses.LogicaNegocio.Excepciones;
+using ControlAutobuses.Presentacion.Estilos;
 using Krypton.Toolkit;
 using System;
 using System.Collections.Generic;
@@ -240,31 +241,25 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 CrearColumna(
                     "Fecha",
                     "Fecha",
-                    145));
+                    17F));
 
             dgvHistorial.Columns.Add(
                 CrearColumna(
                     "Cambio",
                     "Cambio de estado",
-                    210));
+                    27F));
 
             dgvHistorial.Columns.Add(
                 CrearColumna(
                     "Usuario",
                     "Usuario",
-                    190));
+                    22F));
 
-            DataGridViewTextBoxColumn observacion =
+            dgvHistorial.Columns.Add(
                 CrearColumna(
                     "Observacion",
                     "Observación",
-                    300);
-
-            observacion.AutoSizeMode =
-                DataGridViewAutoSizeColumnMode.Fill;
-
-            dgvHistorial.Columns.Add(
-                observacion);
+                    34F));
         }
 
         private void ConfigurarColumnasRecientes()
@@ -275,55 +270,49 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 CrearColumna(
                     "Fecha",
                     "Fecha",
-                    140));
+                    13F));
 
             dgvHistorial.Columns.Add(
                 CrearColumna(
                     "Asignacion",
                     "Asignación",
-                    90));
+                    8F));
 
             dgvHistorial.Columns.Add(
                 CrearColumna(
                     "Chofer",
                     "Chofer",
-                    180));
+                    14F));
 
             dgvHistorial.Columns.Add(
                 CrearColumna(
                     "Autobus",
                     "Autobús",
-                    170));
+                    15F));
 
             dgvHistorial.Columns.Add(
                 CrearColumna(
                     "Ruta",
                     "Ruta",
-                    180));
+                    15F));
 
             dgvHistorial.Columns.Add(
                 CrearColumna(
                     "Cambio",
                     "Cambio",
-                    180));
+                    15F));
 
             dgvHistorial.Columns.Add(
                 CrearColumna(
                     "Usuario",
                     "Usuario",
-                    180));
+                    13F));
 
-            DataGridViewTextBoxColumn observacion =
+            dgvHistorial.Columns.Add(
                 CrearColumna(
                     "Observacion",
                     "Observación",
-                    240);
-
-            observacion.AutoSizeMode =
-                DataGridViewAutoSizeColumnMode.Fill;
-
-            dgvHistorial.Columns.Add(
-                observacion);
+                    20F));
         }
 
         private void CargarHistorialAsignacion(
@@ -402,6 +391,31 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     : string.Format(
                         "{0} movimientos",
                         cantidad);
+
+            if (_mostrandoAsignacion)
+            {
+                lblEstadoVacioTitulo.Text =
+                    "Esta asignación no tiene movimientos registrados";
+
+                lblEstadoVacioDescripcion.Text =
+                    "Los cambios realizados sobre esta asignación aparecerán aquí.";
+            }
+            else
+            {
+                lblEstadoVacioTitulo.Text =
+                    "No hay movimientos recientes registrados";
+
+                lblEstadoVacioDescripcion.Text =
+                    "Los últimos cambios realizados sobre las asignaciones aparecerán aquí.";
+            }
+
+            LimpiarSeleccionTabla();
+        }
+
+        private void LimpiarSeleccionTabla()
+        {
+            dgvHistorial.ClearSelection();
+            dgvHistorial.CurrentCell = null;
         }
 
         private void ConfigurarTabla()
@@ -413,7 +427,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
             dgvHistorial.AutoGenerateColumns = false;
 
             dgvHistorial.BackgroundColor =
-                Color.White;
+                PaletaColores.Superficie;
 
             dgvHistorial.BorderStyle =
                 BorderStyle.None;
@@ -431,10 +445,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 false;
 
             dgvHistorial.GridColor =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
+                PaletaColores.FondoHover;
 
             dgvHistorial.MultiSelect = false;
             dgvHistorial.ReadOnly = true;
@@ -442,17 +453,17 @@ namespace ControlAutobuses.Presentacion.Dialogos
             dgvHistorial.RowHeadersVisible = false;
             dgvHistorial.RowTemplate.Height = 46;
 
+            dgvHistorial.ScrollBars =
+                ScrollBars.Vertical;
+
             dgvHistorial.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;
 
             dgvHistorial.DefaultCellStyle.BackColor =
-                Color.White;
+                PaletaColores.Superficie;
 
             dgvHistorial.DefaultCellStyle.ForeColor =
-                Color.FromArgb(
-                    13,
-                    13,
-                    13);
+                PaletaColores.TextoPrincipal;
 
             dgvHistorial.DefaultCellStyle.Font =
                 new Font(
@@ -460,16 +471,10 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     9F);
 
             dgvHistorial.DefaultCellStyle.SelectionBackColor =
-                Color.FromArgb(
-                    255,
-                    243,
-                    214);
+                PaletaColores.Seleccion;
 
             dgvHistorial.DefaultCellStyle.SelectionForeColor =
-                Color.FromArgb(
-                    13,
-                    13,
-                    13);
+                PaletaColores.TextoPrincipal;
 
             dgvHistorial.DefaultCellStyle.Padding =
                 new Padding(
@@ -479,16 +484,10 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     0);
 
             dgvHistorial.ColumnHeadersDefaultCellStyle.BackColor =
-                Color.FromArgb(
-                    242,
-                    242,
-                    242);
+                PaletaColores.FondoAplicacion;
 
             dgvHistorial.ColumnHeadersDefaultCellStyle.ForeColor =
-                Color.FromArgb(
-                    64,
-                    91,
-                    115);
+                PaletaColores.TextoSecundario;
 
             dgvHistorial.ColumnHeadersDefaultCellStyle.Font =
                 new Font(
@@ -502,18 +501,26 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     0,
                     6,
                     0);
+
+            dgvHistorial.ColumnHeadersDefaultCellStyle.SelectionBackColor =
+                PaletaColores.FondoAplicacion;
+
+            dgvHistorial.ColumnHeadersDefaultCellStyle.SelectionForeColor =
+                PaletaColores.TextoSecundario;
         }
 
         private static DataGridViewTextBoxColumn CrearColumna(
             string nombre,
             string encabezado,
-            int ancho)
+            float peso)
         {
             return new DataGridViewTextBoxColumn
             {
                 Name = nombre,
                 HeaderText = encabezado,
-                Width = ancho,
+                AutoSizeMode =
+                    DataGridViewAutoSizeColumnMode.Fill,
+                FillWeight = peso,
                 SortMode =
                     DataGridViewColumnSortMode.NotSortable
             };
@@ -521,185 +528,77 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
         private void ConfigurarEstilos()
         {
-            ConfigurarBotonModo(
-                btnAsignacionSeleccionada);
+            BackColor =
+                PaletaColores.FondoAplicacion;
 
-            ConfigurarBotonModo(
-                btnRecientes);
+            pnlEncabezado.BackColor =
+                PaletaColores.Navy;
 
-            ConfigurarBotonSecundario(
-                btnActualizar);
-
-            ConfigurarBotonSecundario(
-                btnCerrar);
+            pnlHerramientas.BackColor =
+                PaletaColores.FondoAplicacion;
 
             pnlTabla.BackColor =
-                Color.White;
+                PaletaColores.Superficie;
 
             pnlEstadoVacio.BackColor =
-                Color.White;
+                PaletaColores.Superficie;
+
+            pnlAcciones.BackColor =
+                PaletaColores.Superficie;
+
+            lblTitulo.ForeColor =
+                PaletaColores.TextoSobreOscuro;
+
+            lblDescripcion.ForeColor =
+                PaletaColores.Borde;
+
+            lblModo.ForeColor =
+                PaletaColores.Navy;
+
+            lblDescripcionModo.ForeColor =
+                PaletaColores.TextoDeshabilitado;
+
+            lblCantidad.ForeColor =
+                PaletaColores.TextoSecundario;
+
+            lblError.BackColor =
+                PaletaColores.FondoError;
+
+            lblError.ForeColor =
+                PaletaColores.Error;
+
+            lblEstadoVacioTitulo.ForeColor =
+                PaletaColores.Navy;
+
+            lblEstadoVacioDescripcion.ForeColor =
+                PaletaColores.TextoDeshabilitado;
+
+            EstilosBotones.AplicarSecundario(
+                btnAsignacionSeleccionada);
+
+            EstilosBotones.AplicarSecundario(
+                btnRecientes);
+
+            EstilosBotones.AplicarSecundario(
+                btnActualizar);
+
+            EstilosBotones.AplicarSecundario(
+                btnCerrar);
 
             lblError.Visible = false;
-        }
-
-        private static void ConfigurarBotonModo(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                Color.White;
-
-            boton.StateCommon.Back.Color2 =
-                Color.White;
-
-            boton.StateCommon.Border.Color1 =
-                Color.FromArgb(
-                    197,
-                    208,
-                    217);
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                1;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    20,
-                    33,
-                    61);
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
-
-            boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
-        }
-
-        private static void ConfigurarBotonSecundario(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                Color.White;
-
-            boton.StateCommon.Back.Color2 =
-                Color.White;
-
-            boton.StateCommon.Border.Color1 =
-                Color.FromArgb(
-                    197,
-                    208,
-                    217);
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                1;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    20,
-                    33,
-                    61);
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
-
-            boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
         }
 
         private void SeleccionarModo(
             KryptonButton botonSeleccionado)
         {
-            RestablecerModo(
+            EstilosBotones.AplicarSecundario(
                 btnAsignacionSeleccionada);
 
-            RestablecerModo(
+            EstilosBotones.AplicarSecundario(
                 btnRecientes);
 
-            botonSeleccionado.StateCommon.Back.Color1 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            botonSeleccionado.StateCommon.Back.Color2 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            botonSeleccionado.StateCommon.Border.Color1 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            botonSeleccionado.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    13,
-                    13,
-                    13);
-        }
-
-        private static void RestablecerModo(
-            KryptonButton boton)
-        {
-            boton.StateCommon.Back.Color1 =
-                Color.White;
-
-            boton.StateCommon.Back.Color2 =
-                Color.White;
-
-            boton.StateCommon.Border.Color1 =
-                Color.FromArgb(
-                    197,
-                    208,
-                    217);
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    20,
-                    33,
-                    61);
+            EstilosBotones.AplicarPrincipal(
+                botonSeleccionado);
         }
 
         private static string FormatearCambio(

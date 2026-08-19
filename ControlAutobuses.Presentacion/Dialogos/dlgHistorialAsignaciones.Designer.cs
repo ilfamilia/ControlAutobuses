@@ -112,7 +112,7 @@
             this.pnlEncabezado.Size =
                 new System.Drawing.Size(
                     1080,
-                    92);
+                    88);
 
             this.pnlEncabezado.TabIndex =
                 0;
@@ -132,8 +132,8 @@
 
             this.lblTitulo.Location =
                 new System.Drawing.Point(
-                    28,
-                    18);
+                    32,
+                    16);
 
             this.lblTitulo.Name =
                 "lblTitulo";
@@ -166,8 +166,8 @@
 
             this.lblDescripcion.Location =
                 new System.Drawing.Point(
-                    31,
-                    58);
+                    32,
+                    54);
 
             this.lblDescripcion.Name =
                 "lblDescripcion";
@@ -217,7 +217,7 @@
             this.pnlHerramientas.Location =
                 new System.Drawing.Point(
                     0,
-                    92);
+                    88);
 
             this.pnlHerramientas.Name =
                 "pnlHerramientas";
@@ -225,7 +225,7 @@
             this.pnlHerramientas.Size =
                 new System.Drawing.Size(
                     1080,
-                    142);
+                    130);
 
             this.pnlHerramientas.TabIndex =
                 1;
@@ -233,8 +233,8 @@
             // btnAsignacionSeleccionada
             this.btnAsignacionSeleccionada.Location =
                 new System.Drawing.Point(
-                    28,
-                    18);
+                    32,
+                    16);
 
             this.btnAsignacionSeleccionada.Name =
                 "btnAsignacionSeleccionada";
@@ -242,7 +242,7 @@
             this.btnAsignacionSeleccionada.Size =
                 new System.Drawing.Size(
                     190,
-                    38);
+                    40);
 
             this.btnAsignacionSeleccionada.TabIndex =
                 0;
@@ -257,16 +257,16 @@
             // btnRecientes
             this.btnRecientes.Location =
                 new System.Drawing.Point(
-                    228,
-                    18);
+                    232,
+                    16);
 
             this.btnRecientes.Name =
                 "btnRecientes";
 
             this.btnRecientes.Size =
                 new System.Drawing.Size(
-                    168,
-                    38);
+                    174,
+                    40);
 
             this.btnRecientes.TabIndex =
                 1;
@@ -286,15 +286,15 @@
             this.btnActualizar.Location =
                 new System.Drawing.Point(
                     928,
-                    18);
+                    16);
 
             this.btnActualizar.Name =
                 "btnActualizar";
 
             this.btnActualizar.Size =
                 new System.Drawing.Size(
-                    124,
-                    38);
+                    120,
+                    40);
 
             this.btnActualizar.TabIndex =
                 2;
@@ -324,8 +324,8 @@
 
             this.lblModo.Location =
                 new System.Drawing.Point(
-                    28,
-                    72);
+                    32,
+                    68);
 
             this.lblModo.Name =
                 "lblModo";
@@ -358,8 +358,8 @@
 
             this.lblDescripcionModo.Location =
                 new System.Drawing.Point(
-                    29,
-                    100);
+                    32,
+                    96);
 
             this.lblDescripcionModo.Name =
                 "lblDescripcionModo";
@@ -394,8 +394,8 @@
 
             this.lblCantidad.Location =
                 new System.Drawing.Point(
-                    852,
-                    78);
+                    848,
+                    70);
 
             this.lblCantidad.Name =
                 "lblCantidad";
@@ -417,6 +417,7 @@
             // lblError
             this.lblError.Anchor =
                 System.Windows.Forms.AnchorStyles.Top |
+                System.Windows.Forms.AnchorStyles.Left |
                 System.Windows.Forms.AnchorStyles.Right;
 
             this.lblError.Font =
@@ -432,15 +433,15 @@
 
             this.lblError.Location =
                 new System.Drawing.Point(
-                    550,
-                    103);
+                    540,
+                    96);
 
             this.lblError.Name =
                 "lblError";
 
             this.lblError.Size =
                 new System.Drawing.Size(
-                    502,
+                    508,
                     24);
 
             this.lblError.TabIndex =
@@ -471,22 +472,22 @@
             this.pnlTabla.Location =
                 new System.Drawing.Point(
                     0,
-                    234);
+                    218);
 
             this.pnlTabla.Name =
                 "pnlTabla";
 
             this.pnlTabla.Padding =
                 new System.Windows.Forms.Padding(
-                    28,
+                    32,
                     12,
-                    28,
-                    20);
+                    32,
+                    16);
 
             this.pnlTabla.Size =
                 new System.Drawing.Size(
                     1080,
-                    382);
+                    350);
 
             this.pnlTabla.TabIndex =
                 2;
@@ -502,7 +503,7 @@
 
             this.dgvHistorial.Location =
                 new System.Drawing.Point(
-                    28,
+                    32,
                     12);
 
             this.dgvHistorial.Name =
@@ -510,8 +511,8 @@
 
             this.dgvHistorial.Size =
                 new System.Drawing.Size(
-                    1024,
-                    350);
+                    1016,
+                    322);
 
             this.dgvHistorial.TabIndex =
                 0;
@@ -528,7 +529,7 @@
 
             this.pnlEstadoVacio.Location =
                 new System.Drawing.Point(
-                    28,
+                    32,
                     12);
 
             this.pnlEstadoVacio.Name =
@@ -536,8 +537,8 @@
 
             this.pnlEstadoVacio.Size =
                 new System.Drawing.Size(
-                    1024,
-                    350);
+                    1016,
+                    322);
 
             this.pnlEstadoVacio.TabIndex =
                 1;
@@ -563,8 +564,8 @@
 
             this.lblEstadoVacioTitulo.Location =
                 new System.Drawing.Point(
-                    312,
-                    126);
+                    308,
+                    112);
 
             this.lblEstadoVacioTitulo.Name =
                 "lblEstadoVacioTitulo";
@@ -600,8 +601,8 @@
 
             this.lblEstadoVacioDescripcion.Location =
                 new System.Drawing.Point(
-                    262,
-                    164);
+                    258,
+                    150);
 
             this.lblEstadoVacioDescripcion.Name =
                 "lblEstadoVacioDescripcion";
@@ -633,7 +634,7 @@
             this.pnlAcciones.Location =
                 new System.Drawing.Point(
                     0,
-                    616);
+                    568);
 
             this.pnlAcciones.Name =
                 "pnlAcciones";
@@ -641,7 +642,7 @@
             this.pnlAcciones.Size =
                 new System.Drawing.Size(
                     1080,
-                    70);
+                    72);
 
             this.pnlAcciones.TabIndex =
                 3;
@@ -654,14 +655,14 @@
             this.btnCerrar.Location =
                 new System.Drawing.Point(
                     928,
-                    15);
+                    16);
 
             this.btnCerrar.Name =
                 "btnCerrar";
 
             this.btnCerrar.Size =
                 new System.Drawing.Size(
-                    124,
+                    120,
                     40);
 
             this.btnCerrar.TabIndex =
@@ -690,7 +691,7 @@
             this.ClientSize =
                 new System.Drawing.Size(
                     1080,
-                    686);
+                    640);
 
             this.Controls.Add(
                 this.pnlTabla);

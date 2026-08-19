@@ -1,7 +1,7 @@
 ﻿using ControlAutobuses.Entidades.DTOs;
+using ControlAutobuses.Presentacion.Estilos;
 using Krypton.Toolkit;
 using System;
-using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
@@ -108,14 +108,8 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
             lblEstadoCopia.ForeColor =
                 esExito
-                    ? Color.FromArgb(
-                        46,
-                        125,
-                        50)
-                    : Color.FromArgb(
-                        198,
-                        40,
-                        40);
+                    ? PaletaColores.Exito
+                    : PaletaColores.Error;
 
             lblEstadoCopia.Visible =
                 true;
@@ -123,128 +117,57 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
         private void ConfigurarEstilos()
         {
-            ConfigurarBotonPrincipal(
-                btnCerrar);
+            BackColor =
+                PaletaColores.Superficie;
 
-            ConfigurarBotonSecundario(
-                btnCopiarContrasena);
+            pnlEncabezado.BackColor =
+                PaletaColores.Navy;
+
+            pnlContenido.BackColor =
+                PaletaColores.Superficie;
+
+            pnlAdvertencia.BackColor =
+                PaletaColores.FondoAdvertencia;
+
+            pnlAcciones.BackColor =
+                PaletaColores.Superficie;
+
+            lblTitulo.ForeColor =
+                PaletaColores.TextoSobreOscuro;
+
+            lblDescripcionTitulo.ForeColor =
+                PaletaColores.Borde;
+
+            lblNombreUsuario.ForeColor =
+                PaletaColores.TextoSecundario;
+
+            lblContrasenaTemporal.ForeColor =
+                PaletaColores.TextoSecundario;
+
+            lblAdvertencia.ForeColor =
+                PaletaColores.Advertencia;
 
             txtNombreUsuario.BackColor =
-                Color.FromArgb(
-                    242,
-                    242,
-                    242);
+                PaletaColores.FondoAplicacion;
+
+            txtNombreUsuario.ForeColor =
+                PaletaColores.TextoPrincipal;
 
             txtContrasenaTemporal.BackColor =
-                Color.FromArgb(
-                    255,
-                    243,
-                    214);
+                PaletaColores.FondoAdvertencia;
+
+            txtContrasenaTemporal.ForeColor =
+                PaletaColores.TextoPrincipal;
+
+            EstilosBotones.AplicarPrincipal(
+                btnCerrar);
+
+            EstilosBotones.AplicarSecundario(
+                btnCopiarContrasena);
 
             lblEstadoCopia.Visible =
                 false;
         }
 
-        private static void ConfigurarBotonPrincipal(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            boton.StateCommon.Back.Color2 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                0;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    13,
-                    13,
-                    13);
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    232,
-                    146,
-                    0);
-
-            boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    232,
-                    146,
-                    0);
-        }
-
-        private static void ConfigurarBotonSecundario(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                Color.White;
-
-            boton.StateCommon.Back.Color2 =
-                Color.White;
-
-            boton.StateCommon.Border.Color1 =
-                Color.FromArgb(
-                    197,
-                    208,
-                    217);
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                1;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    20,
-                    33,
-                    61);
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
-
-            boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
-        }
     }
 }

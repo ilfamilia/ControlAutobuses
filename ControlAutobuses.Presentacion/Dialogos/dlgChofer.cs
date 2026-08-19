@@ -21,6 +21,9 @@ namespace ControlAutobuses.Presentacion.Dialogos
         {
             InitializeComponent();
 
+            Height =
+                680;
+
             ConfigurarFormulario();
             ConfigurarEstilos();
         }

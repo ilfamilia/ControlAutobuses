@@ -416,11 +416,13 @@ namespace ControlAutobuses.Presentacion.Estilos
                 !esControlVentana;
 
             ConfigurarOverride(
+                boton,
                 boton.OverrideDefault,
                 aparienciaNormal,
                 mostrarIndicadorFoco);
 
             ConfigurarOverride(
+                boton,
                 boton.OverrideFocus,
                 aparienciaFocus,
                 mostrarIndicadorFoco);
@@ -456,8 +458,7 @@ namespace ControlAutobuses.Presentacion.Estilos
                     EstadoVisual.Hover);
             }
 
-            if (esNavegacion &&
-                boton.Focused)
+            if (boton.Focused)
             {
                 return ObtenerApariencia(
                     boton,
@@ -614,6 +615,7 @@ namespace ControlAutobuses.Presentacion.Estilos
         }
 
         private static void ConfigurarOverride(
+            KryptonButton boton,
             PaletteTripleRedirect overrideVisual,
             AparienciaBoton apariencia,
             bool mostrarIndicadorFoco)
@@ -645,7 +647,7 @@ namespace ControlAutobuses.Presentacion.Estilos
                     apariencia.Redondeo;
 
                 overrideVisual.Border.Width =
-                    2;
+                    1;
             }
             else
             {
@@ -675,6 +677,17 @@ namespace ControlAutobuses.Presentacion.Estilos
             overrideVisual.Content
                 .ShortText.Color2 =
                 apariencia.Texto;
+
+            Font fuente =
+                boton.StateCommon.Content
+                    .ShortText.Font;
+
+            if (fuente != null)
+            {
+                overrideVisual.Content
+                    .ShortText.Font =
+                    fuente;
+            }
         }
 
         private static Color ObtenerColorIndicadorFoco(

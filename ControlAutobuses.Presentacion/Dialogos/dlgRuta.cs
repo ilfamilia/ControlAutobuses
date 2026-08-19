@@ -19,6 +19,10 @@ namespace ControlAutobuses.Presentacion.Dialogos
         public dlgRuta()
         {
             InitializeComponent();
+
+            Height =
+                680;
+
             ConfigurarEstilos();
             ConfigurarControlesOpcionales();
         }

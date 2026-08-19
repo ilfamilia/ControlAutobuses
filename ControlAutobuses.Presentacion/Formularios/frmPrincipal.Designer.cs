@@ -43,15 +43,6 @@
             this.lblMarca =
                 new System.Windows.Forms.Label();
 
-            this.lblSeccionOperacion =
-                new System.Windows.Forms.Label();
-
-            this.lblSeccionRecursos =
-                new System.Windows.Forms.Label();
-
-            this.lblSeccionAdministracion =
-                new System.Windows.Forms.Label();
-
             this.btnDashboard =
                 new Krypton.Toolkit.KryptonButton();
 
@@ -422,13 +413,7 @@
                 this.btnDashboard);
 
             this.pnlSidebar.Controls.Add(
-                this.lblSeccionOperacion);
-
-            this.pnlSidebar.Controls.Add(
                 this.btnAsignaciones);
-
-            this.pnlSidebar.Controls.Add(
-                this.lblSeccionRecursos);
 
             this.pnlSidebar.Controls.Add(
                 this.btnChoferes);
@@ -438,9 +423,6 @@
 
             this.pnlSidebar.Controls.Add(
                 this.btnRutas);
-
-            this.pnlSidebar.Controls.Add(
-                this.lblSeccionAdministracion);
 
             this.pnlSidebar.Controls.Add(
                 this.btnUsuarios);
@@ -507,33 +489,9 @@
                 new System.EventHandler(
                     this.btnDashboard_Click);
 
-            // lblSeccionOperacion
-            this.lblSeccionOperacion.AutoSize = true;
-
-            this.lblSeccionOperacion.Font =
-                new System.Drawing.Font(
-                    "Segoe UI Semibold",
-                    8F,
-                    System.Drawing.FontStyle.Bold);
-
-            this.lblSeccionOperacion.ForeColor =
-                System.Drawing.Color.FromArgb(
-                    123,
-                    146,
-                    166);
-
-            this.lblSeccionOperacion.Location =
-                new System.Drawing.Point(22, 142);
-
-            this.lblSeccionOperacion.Name =
-                "lblSeccionOperacion";
-
-            this.lblSeccionOperacion.Text =
-                "OPERACIÓN";
-
             // btnAsignaciones
             this.btnAsignaciones.Location =
-                new System.Drawing.Point(16, 166);
+                new System.Drawing.Point(16, 124);
 
             this.btnAsignaciones.Name =
                 "btnAsignaciones";
@@ -548,33 +506,9 @@
                 new System.EventHandler(
                     this.btnAsignaciones_Click);
 
-            // lblSeccionRecursos
-            this.lblSeccionRecursos.AutoSize = true;
-
-            this.lblSeccionRecursos.Font =
-                new System.Drawing.Font(
-                    "Segoe UI Semibold",
-                    8F,
-                    System.Drawing.FontStyle.Bold);
-
-            this.lblSeccionRecursos.ForeColor =
-                System.Drawing.Color.FromArgb(
-                    123,
-                    146,
-                    166);
-
-            this.lblSeccionRecursos.Location =
-                new System.Drawing.Point(22, 232);
-
-            this.lblSeccionRecursos.Name =
-                "lblSeccionRecursos";
-
-            this.lblSeccionRecursos.Text =
-                "RECURSOS";
-
             // btnChoferes
             this.btnChoferes.Location =
-                new System.Drawing.Point(16, 256);
+                new System.Drawing.Point(16, 170);
 
             this.btnChoferes.Name =
                 "btnChoferes";
@@ -591,7 +525,7 @@
 
             // btnAutobuses
             this.btnAutobuses.Location =
-                new System.Drawing.Point(16, 306);
+                new System.Drawing.Point(16, 216);
 
             this.btnAutobuses.Name =
                 "btnAutobuses";
@@ -608,7 +542,7 @@
 
             // btnRutas
             this.btnRutas.Location =
-                new System.Drawing.Point(16, 356);
+                new System.Drawing.Point(16, 262);
 
             this.btnRutas.Name =
                 "btnRutas";
@@ -623,33 +557,9 @@
                 new System.EventHandler(
                     this.btnRutas_Click);
 
-            // lblSeccionAdministracion
-            this.lblSeccionAdministracion.AutoSize = true;
-
-            this.lblSeccionAdministracion.Font =
-                new System.Drawing.Font(
-                    "Segoe UI Semibold",
-                    8F,
-                    System.Drawing.FontStyle.Bold);
-
-            this.lblSeccionAdministracion.ForeColor =
-                System.Drawing.Color.FromArgb(
-                    123,
-                    146,
-                    166);
-
-            this.lblSeccionAdministracion.Location =
-                new System.Drawing.Point(22, 422);
-
-            this.lblSeccionAdministracion.Name =
-                "lblSeccionAdministracion";
-
-            this.lblSeccionAdministracion.Text =
-                "ADMINISTRACIÓN";
-
             // btnUsuarios
             this.btnUsuarios.Location =
-                new System.Drawing.Point(16, 446);
+                new System.Drawing.Point(16, 308);
 
             this.btnUsuarios.Name =
                 "btnUsuarios";
@@ -691,7 +601,7 @@
                 System.Windows.Forms.AnchorStyles.Bottom;
 
             this.btnCerrarSesion.Location =
-                new System.Drawing.Point(16, 612);
+                new System.Drawing.Point(16, 608);
 
             this.btnCerrarSesion.Name =
                 "btnCerrarSesion";
@@ -884,7 +794,7 @@
                 System.Windows.Forms.FormBorderStyle.None;
 
             this.MinimumSize =
-                new System.Drawing.Size(1024, 640);
+                new System.Drawing.Size(1056, 640);
 
             this.Name =
                 "frmPrincipal";
@@ -930,9 +840,6 @@
 
         private System.Windows.Forms.Panel pnlSidebar;
         private System.Windows.Forms.Label lblMarca;
-        private System.Windows.Forms.Label lblSeccionOperacion;
-        private System.Windows.Forms.Label lblSeccionRecursos;
-        private System.Windows.Forms.Label lblSeccionAdministracion;
 
         private Krypton.Toolkit.KryptonButton btnDashboard;
         private Krypton.Toolkit.KryptonButton btnAsignaciones;

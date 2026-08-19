@@ -796,46 +796,40 @@ namespace ControlAutobuses.Presentacion.Vistas
 
         private void ConfigurarEstilos()
         {
-            ConfigurarBotonPrincipal(
+            EstilosBotones.AplicarPrincipal(
                 btnNuevaAsignacion);
 
             btnNuevaAsignacion.Values.Image =
                 Iconos.Acciones.Nuevo(
                     Iconos.RolVisual.Principal);
 
-            ConfigurarBotonSecundario(
+            EstilosBotones.AplicarSecundario(
                 btnActualizar);
 
             btnActualizar.Values.Image =
                 Iconos.Acciones.Actualizar(
                     Iconos.RolVisual.Secundario);
 
-            ConfigurarBotonSecundario(
+            EstilosBotones.AplicarSecundario(
                 btnHistorial);
 
             btnHistorial.Values.Image =
                 Iconos.Acciones.Historial(
                     Iconos.RolVisual.Secundario);
 
-            ConfigurarBotonSecundario(
+            EstilosBotones.AplicarSecundario(
                 btnFinalizar);
 
             btnFinalizar.Values.Image =
                 Iconos.Acciones.Finalizar(
                     Iconos.RolVisual.Secundario);
 
-            ConfigurarEstadoDeshabilitado(
-                btnFinalizar);
-
-            ConfigurarBotonPeligro(
+            EstilosBotones.AplicarPeligro(
                 btnCancelar);
 
             btnCancelar.Values.Image =
                 Iconos.Acciones.Cancelar(
                     Iconos.RolVisual.Peligro);
-
-            ConfigurarEstadoDeshabilitado(
-                btnCancelar);
 
             ConfigurarEtiquetasDetalle();
 
@@ -915,150 +909,6 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             txtObservaciones.ForeColor =
                 PaletaColores.TextoSecundario;
-        }
-
-        private static void ConfigurarBotonPrincipal(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                PaletaColores.AccionPrincipal;
-
-            boton.StateCommon.Back.Color2 =
-                PaletaColores.AccionPrincipal;
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                0;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                PaletaColores.TextoPrincipal;
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                PaletaColores.AccionPrincipalHover;
-
-            boton.StateTracking.Back.Color2 =
-                PaletaColores.AccionPrincipalHover;
-        }
-
-        private static void ConfigurarBotonSecundario(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                PaletaColores.Superficie;
-
-            boton.StateCommon.Back.Color2 =
-                PaletaColores.Superficie;
-
-            boton.StateCommon.Border.Color1 =
-                PaletaColores.Borde;
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                1;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                PaletaColores.Navy;
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                PaletaColores.FondoHover;
-
-            boton.StateTracking.Back.Color2 =
-                PaletaColores.FondoHover;
-        }
-
-        private static void ConfigurarBotonPeligro(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                PaletaColores.Superficie;
-
-            boton.StateCommon.Back.Color2 =
-                PaletaColores.Superficie;
-
-            boton.StateCommon.Border.Color1 =
-                PaletaColores.Error;
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                1;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                PaletaColores.Error;
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                PaletaColores.FondoError;
-
-            boton.StateTracking.Back.Color2 =
-                PaletaColores.FondoError;
-        }
-
-        private static void ConfigurarEstadoDeshabilitado(
-            KryptonButton boton)
-        {
-            boton.StateDisabled.Back.Color1 =
-                PaletaColores.Superficie;
-
-            boton.StateDisabled.Back.Color2 =
-                PaletaColores.Superficie;
-
-            boton.StateDisabled.Border.Color1 =
-                PaletaColores.Borde;
-
-            boton.StateDisabled.Border.Color2 =
-                PaletaColores.Borde;
-
-            boton.StateDisabled.Border.Rounding =
-                8F;
-
-            boton.StateDisabled.Border.Width =
-                1;
-
-            boton.StateDisabled.Content
-                .ShortText.Color1 =
-                PaletaColores.TextoDeshabilitado;
-
-            boton.StateDisabled.Content
-                .ShortText.Color2 =
-                PaletaColores.TextoDeshabilitado;
         }
 
         private void ConfigurarTabla()

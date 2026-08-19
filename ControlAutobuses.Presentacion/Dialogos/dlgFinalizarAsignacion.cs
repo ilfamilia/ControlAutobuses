@@ -1,10 +1,10 @@
 ﻿using ControlAutobuses.Controladores.Controladores;
 using ControlAutobuses.Entidades.DTOs;
 using ControlAutobuses.LogicaNegocio.Excepciones;
+using ControlAutobuses.Presentacion.Estilos;
 using Krypton.Toolkit;
 using System;
 using System.Data.SqlClient;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace ControlAutobuses.Presentacion.Dialogos
@@ -173,6 +173,17 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
             lblValorEstado.Text =
                 _asignacion.Estado;
+
+            bool estaActiva =
+                string.Equals(
+                    _asignacion.Estado,
+                    "Activa",
+                    StringComparison.OrdinalIgnoreCase);
+
+            lblValorEstado.ForeColor =
+                estaActiva
+                    ? PaletaColores.Exito
+                    : PaletaColores.Advertencia;
         }
 
         private void FinalizarAsignacion()
@@ -284,119 +295,41 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
         private void ConfigurarEstilos()
         {
-            ConfigurarBotonPrincipal(
-                btnFinalizar);
+            BackColor =
+                PaletaColores.FondoAplicacion;
 
-            ConfigurarBotonSecundario(
-                btnCancelar);
+            pnlEncabezado.BackColor =
+                PaletaColores.Navy;
+
+            pnlContenido.BackColor =
+                PaletaColores.FondoAplicacion;
 
             pnlResumen.BackColor =
-                Color.White;
+                PaletaColores.Superficie;
+
+            pnlAcciones.BackColor =
+                PaletaColores.Superficie;
+
+            lblTitulo.ForeColor =
+                PaletaColores.TextoSobreOscuro;
+
+            lblDescripcion.ForeColor =
+                PaletaColores.Borde;
+
+            lblObservacion.ForeColor =
+                PaletaColores.Navy;
+
+            lblObservacionAyuda.ForeColor =
+                PaletaColores.TextoDeshabilitado;
+
+            EstilosBotones.AplicarPrincipal(
+                btnFinalizar);
+
+            EstilosBotones.AplicarSecundario(
+                btnCancelar);
 
             lblMensaje.Visible =
                 false;
-        }
-
-        private static void ConfigurarBotonPrincipal(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            boton.StateCommon.Back.Color2 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                0;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    13,
-                    13,
-                    13);
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    232,
-                    146,
-                    0);
-
-            boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    232,
-                    146,
-                    0);
-        }
-
-        private static void ConfigurarBotonSecundario(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                Color.White;
-
-            boton.StateCommon.Back.Color2 =
-                Color.White;
-
-            boton.StateCommon.Border.Color1 =
-                Color.FromArgb(
-                    197,
-                    208,
-                    217);
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                1;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    20,
-                    33,
-                    61);
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
-
-            boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
         }
 
         private void MostrarAdvertencia(
@@ -406,16 +339,10 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 mensaje;
 
             lblMensaje.ForeColor =
-                Color.FromArgb(
-                    183,
-                    110,
-                    0);
+                PaletaColores.Advertencia;
 
             lblMensaje.BackColor =
-                Color.FromArgb(
-                    255,
-                    243,
-                    214);
+                PaletaColores.FondoAdvertencia;
 
             lblMensaje.Visible =
                 true;
@@ -428,16 +355,10 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 mensaje;
 
             lblMensaje.ForeColor =
-                Color.FromArgb(
-                    198,
-                    40,
-                    40);
+                PaletaColores.Error;
 
             lblMensaje.BackColor =
-                Color.FromArgb(
-                    255,
-                    235,
-                    238);
+                PaletaColores.FondoError;
 
             lblMensaje.Visible =
                 true;

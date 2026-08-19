@@ -124,7 +124,7 @@
             this.pnlEncabezado.Size =
                 new System.Drawing.Size(
                     660,
-                    92);
+                    88);
 
             this.pnlEncabezado.TabIndex =
                 0;
@@ -144,8 +144,8 @@
 
             this.lblTitulo.Location =
                 new System.Drawing.Point(
-                    28,
-                    18);
+                    32,
+                    16);
 
             this.lblTitulo.Name =
                 "lblTitulo";
@@ -178,8 +178,8 @@
 
             this.lblDescripcion.Location =
                 new System.Drawing.Point(
-                    31,
-                    58);
+                    32,
+                    54);
 
             this.lblDescripcion.Name =
                 "lblDescripcion";
@@ -226,7 +226,7 @@
             this.pnlContenido.Location =
                 new System.Drawing.Point(
                     0,
-                    92);
+                    88);
 
             this.pnlContenido.Name =
                 "pnlContenido";
@@ -234,7 +234,7 @@
             this.pnlContenido.Size =
                 new System.Drawing.Size(
                     660,
-                    474);
+                    480);
 
             this.pnlContenido.TabIndex =
                 1;
@@ -281,16 +281,16 @@
 
             this.pnlResumen.Location =
                 new System.Drawing.Point(
-                    28,
-                    28);
+                    32,
+                    20);
 
             this.pnlResumen.Name =
                 "pnlResumen";
 
             this.pnlResumen.Size =
                 new System.Drawing.Size(
-                    604,
-                    260);
+                    596,
+                    196);
 
             this.pnlResumen.TabIndex =
                 0;
@@ -314,7 +314,7 @@
             this.lblChofer.Location =
                 new System.Drawing.Point(
                     18,
-                    18);
+                    16);
 
             this.lblChofer.Name =
                 "lblChofer";
@@ -340,7 +340,7 @@
             this.lblValorChofer.Location =
                 new System.Drawing.Point(
                     18,
-                    39);
+                    37);
 
             this.lblValorChofer.Name =
                 "lblValorChofer";
@@ -367,7 +367,7 @@
             this.lblAutobus.Location =
                 new System.Drawing.Point(
                     18,
-                    75);
+                    70);
 
             this.lblAutobus.Name =
                 "lblAutobus";
@@ -393,7 +393,7 @@
             this.lblValorAutobus.Location =
                 new System.Drawing.Point(
                     18,
-                    96);
+                    91);
 
             this.lblValorAutobus.Name =
                 "lblValorAutobus";
@@ -420,7 +420,7 @@
             this.lblRuta.Location =
                 new System.Drawing.Point(
                     18,
-                    132);
+                    124);
 
             this.lblRuta.Name =
                 "lblRuta";
@@ -446,7 +446,7 @@
             this.lblValorRuta.Location =
                 new System.Drawing.Point(
                     18,
-                    153);
+                    145);
 
             this.lblValorRuta.Name =
                 "lblValorRuta";
@@ -472,8 +472,8 @@
 
             this.lblTrayecto.Location =
                 new System.Drawing.Point(
-                    320,
-                    18);
+                    306,
+                    16);
 
             this.lblTrayecto.Name =
                 "lblTrayecto";
@@ -498,8 +498,8 @@
 
             this.lblValorTrayecto.Location =
                 new System.Drawing.Point(
-                    320,
-                    39);
+                    306,
+                    37);
 
             this.lblValorTrayecto.Name =
                 "lblValorTrayecto";
@@ -525,8 +525,8 @@
 
             this.lblInicio.Location =
                 new System.Drawing.Point(
-                    320,
-                    75);
+                    306,
+                    70);
 
             this.lblInicio.Name =
                 "lblInicio";
@@ -551,8 +551,8 @@
 
             this.lblValorInicio.Location =
                 new System.Drawing.Point(
-                    320,
-                    96);
+                    306,
+                    91);
 
             this.lblValorInicio.Name =
                 "lblValorInicio";
@@ -578,8 +578,8 @@
 
             this.lblEstado.Location =
                 new System.Drawing.Point(
-                    320,
-                    132);
+                    306,
+                    124);
 
             this.lblEstado.Name =
                 "lblEstado";
@@ -605,8 +605,8 @@
 
             this.lblValorEstado.Location =
                 new System.Drawing.Point(
-                    320,
-                    153);
+                    306,
+                    145);
 
             this.lblValorEstado.Name =
                 "lblValorEstado";
@@ -632,8 +632,8 @@
 
             this.lblObservacion.Location =
                 new System.Drawing.Point(
-                    28,
-                    308);
+                    32,
+                    236);
 
             this.lblObservacion.Name =
                 "lblObservacion";
@@ -658,8 +658,8 @@
 
             this.lblObservacionAyuda.Location =
                 new System.Drawing.Point(
-                    124,
-                    309);
+                    128,
+                    237);
 
             this.lblObservacionAyuda.Name =
                 "lblObservacionAyuda";
@@ -676,7 +676,7 @@
             this.txtObservacion.Location =
                 new System.Drawing.Point(
                     32,
-                    338);
+                    264);
 
             this.txtObservacion.MaxLength =
                 500;
@@ -693,7 +693,7 @@
             this.txtObservacion.Size =
                 new System.Drawing.Size(
                     596,
-                    72);
+                    76);
 
             this.txtObservacion.TabIndex =
                 1;
@@ -707,22 +707,22 @@
             this.lblMensaje.Location =
                 new System.Drawing.Point(
                     32,
-                    424);
+                    354);
 
             this.lblMensaje.Name =
                 "lblMensaje";
 
             this.lblMensaje.Padding =
                 new System.Windows.Forms.Padding(
-                    10,
+                    12,
                     8,
-                    10,
+                    12,
                     8);
 
             this.lblMensaje.Size =
                 new System.Drawing.Size(
                     596,
-                    42);
+                    44);
 
             this.lblMensaje.TabIndex =
                 2;
@@ -749,7 +749,7 @@
             this.pnlAcciones.Location =
                 new System.Drawing.Point(
                     0,
-                    566);
+                    568);
 
             this.pnlAcciones.Name =
                 "pnlAcciones";
@@ -757,7 +757,7 @@
             this.pnlAcciones.Size =
                 new System.Drawing.Size(
                     660,
-                    74);
+                    72);
 
             this.pnlAcciones.TabIndex =
                 2;
@@ -769,15 +769,15 @@
 
             this.btnCancelar.Location =
                 new System.Drawing.Point(
-                    364,
-                    17);
+                    346,
+                    16);
 
             this.btnCancelar.Name =
                 "btnCancelar";
 
             this.btnCancelar.Size =
                 new System.Drawing.Size(
-                    126,
+                    120,
                     40);
 
             this.btnCancelar.TabIndex =
@@ -797,15 +797,15 @@
 
             this.btnFinalizar.Location =
                 new System.Drawing.Point(
-                    502,
-                    17);
+                    478,
+                    16);
 
             this.btnFinalizar.Name =
                 "btnFinalizar";
 
             this.btnFinalizar.Size =
                 new System.Drawing.Size(
-                    126,
+                    150,
                     40);
 
             this.btnFinalizar.TabIndex =

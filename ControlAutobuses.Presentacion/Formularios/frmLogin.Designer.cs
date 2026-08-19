@@ -243,7 +243,7 @@
                     13);
 
             this.lblTitulo.Location =
-                new System.Drawing.Point(38, 36);
+                new System.Drawing.Point(40, 36);
 
             this.lblTitulo.Name = "lblTitulo";
 
@@ -368,7 +368,7 @@
                 "txtContrasena";
 
             this.txtContrasena.Size =
-                new System.Drawing.Size(280, 39);
+                new System.Drawing.Size(270, 39);
 
             this.txtContrasena.StateCommon.Border.Color1 =
                 System.Drawing.Color.FromArgb(
@@ -397,42 +397,13 @@
                 System.Windows.Forms.Cursors.Hand;
 
             this.btnMostrarContrasena.Location =
-                new System.Drawing.Point(330, 258);
+                new System.Drawing.Point(320, 258);
 
             this.btnMostrarContrasena.Name =
                 "btnMostrarContrasena";
 
             this.btnMostrarContrasena.Size =
-                new System.Drawing.Size(90, 39);
-
-            this.btnMostrarContrasena.StateCommon.Back.Color1 =
-                System.Drawing.Color.White;
-
-            this.btnMostrarContrasena.StateCommon.Back.Color2 =
-                System.Drawing.Color.White;
-
-            this.btnMostrarContrasena.StateCommon.Border.Color1 =
-                System.Drawing.Color.FromArgb(
-                    197,
-                    208,
-                    217);
-
-            this.btnMostrarContrasena.StateCommon.Border.Rounding =
-                8F;
-
-            this.btnMostrarContrasena.StateCommon.Content
-                .ShortText.Color1 =
-                System.Drawing.Color.FromArgb(
-                    64,
-                    91,
-                    115);
-
-            this.btnMostrarContrasena.StateCommon.Content
-                .ShortText.Font =
-                new System.Drawing.Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    System.Drawing.FontStyle.Bold);
+                new System.Drawing.Size(100, 39);
 
             this.btnMostrarContrasena.TabIndex = 2;
 
@@ -460,8 +431,15 @@
 
             this.lblError.Name = "lblError";
 
+            this.lblError.Padding =
+                new System.Windows.Forms.Padding(
+                    12,
+                    8,
+                    12,
+                    8);
+
             this.lblError.Size =
-                new System.Drawing.Size(380, 38);
+                new System.Drawing.Size(380, 44);
 
             this.lblError.Text = "Error";
 
@@ -472,60 +450,13 @@
                 System.Windows.Forms.Cursors.Hand;
 
             this.btnIniciarSesion.Location =
-                new System.Drawing.Point(40, 365);
+                new System.Drawing.Point(40, 371);
 
             this.btnIniciarSesion.Name =
                 "btnIniciarSesion";
 
             this.btnIniciarSesion.Size =
                 new System.Drawing.Size(380, 44);
-
-            this.btnIniciarSesion.StateCommon.Back.Color1 =
-                System.Drawing.Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            this.btnIniciarSesion.StateCommon.Back.Color2 =
-                System.Drawing.Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            this.btnIniciarSesion.StateCommon.Border.Color1 =
-                System.Drawing.Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            this.btnIniciarSesion.StateCommon.Border.Rounding =
-                8F;
-
-            this.btnIniciarSesion.StateCommon.Content
-                .ShortText.Color1 =
-                System.Drawing.Color.FromArgb(
-                    13,
-                    13,
-                    13);
-
-            this.btnIniciarSesion.StateCommon.Content
-                .ShortText.Font =
-                new System.Drawing.Font(
-                    "Segoe UI Semibold",
-                    10F,
-                    System.Drawing.FontStyle.Bold);
-
-            this.btnIniciarSesion.StateTracking.Back.Color1 =
-                System.Drawing.Color.FromArgb(
-                    232,
-                    146,
-                    0);
-
-            this.btnIniciarSesion.StateTracking.Back.Color2 =
-                System.Drawing.Color.FromArgb(
-                    232,
-                    146,
-                    0);
 
             this.btnIniciarSesion.TabIndex = 3;
 
@@ -549,7 +480,7 @@
                     166);
 
             this.lblPie.Location =
-                new System.Drawing.Point(40, 438);
+                new System.Drawing.Point(40, 442);
 
             this.lblPie.Name = "lblPie";
 

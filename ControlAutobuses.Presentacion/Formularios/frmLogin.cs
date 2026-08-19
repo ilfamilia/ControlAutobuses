@@ -2,6 +2,7 @@
 using ControlAutobuses.Entidades.DTOs;
 using ControlAutobuses.LogicaNegocio.Excepciones;
 using ControlAutobuses.Presentacion.Dialogos;
+using ControlAutobuses.Presentacion.Estilos;
 using Krypton.Toolkit;
 using System;
 using System.Data.SqlClient;
@@ -22,6 +23,7 @@ namespace ControlAutobuses.Presentacion.Formularios
         public frmLogin()
         {
             InitializeComponent();
+            ConfigurarEstilos();
         }
 
         public frmLogin(
@@ -126,6 +128,72 @@ namespace ControlAutobuses.Presentacion.Formularios
 
             txtContrasena.SelectionStart =
                 txtContrasena.TextLength;
+        }
+
+        private void ConfigurarEstilos()
+        {
+            BackColor =
+                PaletaColores.FondoAplicacion;
+
+            pnlMarca.BackColor =
+                PaletaColores.Navy;
+
+            pnlContenido.BackColor =
+                PaletaColores.FondoAplicacion;
+
+            pnlTarjeta.BackColor =
+                PaletaColores.Superficie;
+
+            lblMarcaSistema.ForeColor =
+                PaletaColores.AccionPrincipal;
+
+            lblMarcaTitulo.ForeColor =
+                PaletaColores.TextoSobreOscuro;
+
+            lblMarcaSubtitulo.ForeColor =
+                PaletaColores.Borde;
+
+            lblTitulo.ForeColor =
+                PaletaColores.TextoPrincipal;
+
+            lblDescripcion.ForeColor =
+                PaletaColores.TextoSecundario;
+
+            lblNombreUsuario.ForeColor =
+                PaletaColores.TextoPrincipal;
+
+            lblContrasena.ForeColor =
+                PaletaColores.TextoPrincipal;
+
+            lblPie.ForeColor =
+                PaletaColores.TextoDeshabilitado;
+
+            lblError.BackColor =
+                PaletaColores.FondoError;
+
+            lblError.ForeColor =
+                PaletaColores.Error;
+
+            txtNombreUsuario.StateCommon.Border.Color1 =
+                PaletaColores.Borde;
+
+            txtNombreUsuario.StateCommon.Border.Color2 =
+                PaletaColores.Borde;
+
+            txtContrasena.StateCommon.Border.Color1 =
+                PaletaColores.Borde;
+
+            txtContrasena.StateCommon.Border.Color2 =
+                PaletaColores.Borde;
+
+            EstilosBotones.AplicarSecundario(
+                btnMostrarContrasena);
+
+            EstilosBotones.AplicarPrincipal(
+                btnIniciarSesion);
+
+            lblError.Visible =
+                false;
         }
 
         private void MostrarError(string mensaje)

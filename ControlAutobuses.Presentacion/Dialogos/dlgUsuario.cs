@@ -3,11 +3,11 @@ using ControlAutobuses.Controladores.Sesion;
 using ControlAutobuses.Entidades.DTOs;
 using ControlAutobuses.Entidades.Entidades;
 using ControlAutobuses.LogicaNegocio.Excepciones;
+using ControlAutobuses.Presentacion.Estilos;
 using Krypton.Toolkit;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
-using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -122,6 +122,13 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
                 btnGuardar.Values.Text =
                     "Guardar cambios";
+
+                lblNotaContrasena.Text =
+                    "La contraseña no se modifica desde este formulario. "
+                    + "Utiliza la opción de restablecimiento cuando sea necesario.";
+
+                lblNotaContrasena.Visible =
+                    true;
             }
             else
             {
@@ -136,6 +143,14 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
                 btnGuardar.Values.Text =
                     "Registrar usuario";
+
+                lblNotaContrasena.Text =
+                    "La contraseña no se define aquí. "
+                    + "Al registrar un usuario, el sistema generará una contraseña temporal "
+                    + "que deberá cambiar en su primer acceso.";
+
+                lblNotaContrasena.Visible =
+                    true;
             }
         }
 
@@ -247,6 +262,9 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
             lblAvisoCuentaActual.Visible =
                 esCuentaActual;
+
+            lblNotaContrasena.Visible =
+                !esCuentaActual;
         }
 
         private void SeleccionarRol(
@@ -432,10 +450,43 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
         private void ConfigurarEstilos()
         {
-            ConfigurarBotonPrincipal(
+            BackColor =
+                PaletaColores.FondoAplicacion;
+
+            pnlEncabezado.BackColor =
+                PaletaColores.Navy;
+
+            pnlContenido.BackColor =
+                PaletaColores.Superficie;
+
+            pnlAcciones.BackColor =
+                PaletaColores.Superficie;
+
+            lblTitulo.ForeColor =
+                PaletaColores.TextoSobreOscuro;
+
+            lblDescripcionTitulo.ForeColor =
+                PaletaColores.Borde;
+
+            lblNotaContrasena.ForeColor =
+                PaletaColores.TextoDeshabilitado;
+
+            lblAvisoCuentaActual.BackColor =
+                PaletaColores.FondoAdvertencia;
+
+            lblAvisoCuentaActual.ForeColor =
+                PaletaColores.Advertencia;
+
+            lblError.BackColor =
+                PaletaColores.FondoError;
+
+            lblError.ForeColor =
+                PaletaColores.Error;
+
+            EstilosBotones.AplicarPrincipal(
                 btnGuardar);
 
-            ConfigurarBotonSecundario(
+            EstilosBotones.AplicarSecundario(
                 btnCancelar);
 
             lblError.Visible =
@@ -443,108 +494,6 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
             lblAvisoCuentaActual.Visible =
                 false;
-        }
-
-        private static void ConfigurarBotonPrincipal(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            boton.StateCommon.Back.Color2 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                0;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    13,
-                    13,
-                    13);
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    232,
-                    146,
-                    0);
-
-            boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    232,
-                    146,
-                    0);
-        }
-
-        private static void ConfigurarBotonSecundario(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                Color.White;
-
-            boton.StateCommon.Back.Color2 =
-                Color.White;
-
-            boton.StateCommon.Border.Color1 =
-                Color.FromArgb(
-                    197,
-                    208,
-                    217);
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                1;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    20,
-                    33,
-                    61);
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
-
-            boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
         }
 
         private void MostrarError(

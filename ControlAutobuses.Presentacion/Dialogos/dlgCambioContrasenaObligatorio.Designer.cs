@@ -66,7 +66,7 @@
                 "pnlEncabezado";
 
             this.pnlEncabezado.Size =
-                new System.Drawing.Size(520, 72);
+                new System.Drawing.Size(520, 68);
 
             this.pnlEncabezado.TabIndex = 0;
 
@@ -86,7 +86,7 @@
                     17);
 
             this.lblEncabezado.Location =
-                new System.Drawing.Point(32, 27);
+                new System.Drawing.Point(32, 24);
 
             this.lblEncabezado.Name =
                 "lblEncabezado";
@@ -135,13 +135,13 @@
                 System.Windows.Forms.DockStyle.Fill;
 
             this.pnlContenido.Location =
-                new System.Drawing.Point(0, 72);
+                new System.Drawing.Point(0, 68);
 
             this.pnlContenido.Name =
                 "pnlContenido";
 
             this.pnlContenido.Size =
-                new System.Drawing.Size(520, 448);
+                new System.Drawing.Size(520, 452);
 
             this.pnlContenido.TabIndex = 1;
 
@@ -161,7 +161,7 @@
                     13);
 
             this.lblTitulo.Location =
-                new System.Drawing.Point(38, 30);
+                new System.Drawing.Point(40, 28);
 
             this.lblTitulo.Name = "lblTitulo";
 
@@ -184,7 +184,7 @@
                     115);
 
             this.lblDescripcion.Location =
-                new System.Drawing.Point(40, 76);
+                new System.Drawing.Point(40, 74);
 
             this.lblDescripcion.Name =
                 "lblDescripcion";
@@ -211,7 +211,7 @@
                     13);
 
             this.lblNuevaContrasena.Location =
-                new System.Drawing.Point(40, 138);
+                new System.Drawing.Point(40, 136);
 
             this.lblNuevaContrasena.Name =
                 "lblNuevaContrasena";
@@ -224,7 +224,7 @@
 
             // txtNuevaContrasena
             this.txtNuevaContrasena.Location =
-                new System.Drawing.Point(40, 166);
+                new System.Drawing.Point(40, 164);
 
             this.txtNuevaContrasena.Name =
                 "txtNuevaContrasena";
@@ -270,7 +270,7 @@
                     13);
 
             this.lblConfirmarContrasena.Location =
-                new System.Drawing.Point(40, 222);
+                new System.Drawing.Point(40, 226);
 
             this.lblConfirmarContrasena.Name =
                 "lblConfirmarContrasena";
@@ -283,7 +283,7 @@
 
             // txtConfirmarContrasena
             this.txtConfirmarContrasena.Location =
-                new System.Drawing.Point(40, 250);
+                new System.Drawing.Point(40, 254);
 
             this.txtConfirmarContrasena.Name =
                 "txtConfirmarContrasena";
@@ -318,42 +318,13 @@
                 System.Windows.Forms.Cursors.Hand;
 
             this.btnMostrarContrasenas.Location =
-                new System.Drawing.Point(380, 250);
+                new System.Drawing.Point(380, 254);
 
             this.btnMostrarContrasenas.Name =
                 "btnMostrarContrasenas";
 
             this.btnMostrarContrasenas.Size =
                 new System.Drawing.Size(100, 39);
-
-            this.btnMostrarContrasenas.StateCommon.Back.Color1 =
-                System.Drawing.Color.White;
-
-            this.btnMostrarContrasenas.StateCommon.Back.Color2 =
-                System.Drawing.Color.White;
-
-            this.btnMostrarContrasenas.StateCommon.Border.Color1 =
-                System.Drawing.Color.FromArgb(
-                    197,
-                    208,
-                    217);
-
-            this.btnMostrarContrasenas.StateCommon.Border.Rounding =
-                8F;
-
-            this.btnMostrarContrasenas.StateCommon.Content
-                .ShortText.Color1 =
-                System.Drawing.Color.FromArgb(
-                    64,
-                    91,
-                    115);
-
-            this.btnMostrarContrasenas.StateCommon.Content
-                .ShortText.Font =
-                new System.Drawing.Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    System.Drawing.FontStyle.Bold);
 
             this.btnMostrarContrasenas.TabIndex = 2;
 
@@ -377,7 +348,7 @@
                     166);
 
             this.lblAyuda.Location =
-                new System.Drawing.Point(40, 300);
+                new System.Drawing.Point(40, 306);
 
             this.lblAyuda.Name = "lblAyuda";
 
@@ -400,12 +371,19 @@
                     40);
 
             this.lblError.Location =
-                new System.Drawing.Point(40, 326);
+                new System.Drawing.Point(40, 334);
 
             this.lblError.Name = "lblError";
 
+            this.lblError.Padding =
+                new System.Windows.Forms.Padding(
+                    12,
+                    8,
+                    12,
+                    8);
+
             this.lblError.Size =
-                new System.Drawing.Size(440, 38);
+                new System.Drawing.Size(440, 44);
 
             this.lblError.Text = "Error";
 
@@ -416,60 +394,13 @@
                 System.Windows.Forms.Cursors.Hand;
 
             this.btnCambiarContrasena.Location =
-                new System.Drawing.Point(40, 374);
+                new System.Drawing.Point(40, 392);
 
             this.btnCambiarContrasena.Name =
                 "btnCambiarContrasena";
 
             this.btnCambiarContrasena.Size =
                 new System.Drawing.Size(440, 44);
-
-            this.btnCambiarContrasena.StateCommon.Back.Color1 =
-                System.Drawing.Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            this.btnCambiarContrasena.StateCommon.Back.Color2 =
-                System.Drawing.Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            this.btnCambiarContrasena.StateCommon.Border.Color1 =
-                System.Drawing.Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            this.btnCambiarContrasena.StateCommon.Border.Rounding =
-                8F;
-
-            this.btnCambiarContrasena.StateCommon.Content
-                .ShortText.Color1 =
-                System.Drawing.Color.FromArgb(
-                    13,
-                    13,
-                    13);
-
-            this.btnCambiarContrasena.StateCommon.Content
-                .ShortText.Font =
-                new System.Drawing.Font(
-                    "Segoe UI Semibold",
-                    10F,
-                    System.Drawing.FontStyle.Bold);
-
-            this.btnCambiarContrasena.StateTracking.Back.Color1 =
-                System.Drawing.Color.FromArgb(
-                    232,
-                    146,
-                    0);
-
-            this.btnCambiarContrasena.StateTracking.Back.Color2 =
-                System.Drawing.Color.FromArgb(
-                    232,
-                    146,
-                    0);
 
             this.btnCambiarContrasena.TabIndex = 3;
 

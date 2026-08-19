@@ -1,5 +1,6 @@
 ﻿using ControlAutobuses.Controladores.Controladores;
 using ControlAutobuses.LogicaNegocio.Excepciones;
+using ControlAutobuses.Presentacion.Estilos;
 using Krypton.Toolkit;
 using System;
 using System.ComponentModel;
@@ -16,6 +17,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
         public dlgCambioContrasenaObligatorio()
         {
             InitializeComponent();
+            ConfigurarEstilos();
         }
 
         public dlgCambioContrasenaObligatorio(
@@ -89,6 +91,63 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 ocultar
                     ? "Mostrar"
                     : "Ocultar";
+        }
+
+        private void ConfigurarEstilos()
+        {
+            BackColor =
+                PaletaColores.Superficie;
+
+            pnlEncabezado.BackColor =
+                PaletaColores.Navy;
+
+            pnlContenido.BackColor =
+                PaletaColores.Superficie;
+
+            lblEncabezado.ForeColor =
+                PaletaColores.AccionPrincipal;
+
+            lblTitulo.ForeColor =
+                PaletaColores.TextoPrincipal;
+
+            lblDescripcion.ForeColor =
+                PaletaColores.TextoSecundario;
+
+            lblNuevaContrasena.ForeColor =
+                PaletaColores.TextoPrincipal;
+
+            lblConfirmarContrasena.ForeColor =
+                PaletaColores.TextoPrincipal;
+
+            lblAyuda.ForeColor =
+                PaletaColores.TextoDeshabilitado;
+
+            lblError.BackColor =
+                PaletaColores.FondoError;
+
+            lblError.ForeColor =
+                PaletaColores.Error;
+
+            txtNuevaContrasena.StateCommon.Border.Color1 =
+                PaletaColores.Borde;
+
+            txtNuevaContrasena.StateCommon.Border.Color2 =
+                PaletaColores.Borde;
+
+            txtConfirmarContrasena.StateCommon.Border.Color1 =
+                PaletaColores.Borde;
+
+            txtConfirmarContrasena.StateCommon.Border.Color2 =
+                PaletaColores.Borde;
+
+            EstilosBotones.AplicarSecundario(
+                btnMostrarContrasenas);
+
+            EstilosBotones.AplicarPrincipal(
+                btnCambiarContrasena);
+
+            lblError.Visible =
+                false;
         }
 
         private void MostrarError(string mensaje)

@@ -15,6 +15,17 @@ namespace ControlAutobuses.Presentacion.Estilos
             }
         }
 
+        internal static Color BarraSuperior
+        {
+            get
+            {
+                return Color.FromArgb(
+                    248,
+                    250,
+                    252);
+            }
+        }
+
         internal static Color AccionPrincipal
         {
             get

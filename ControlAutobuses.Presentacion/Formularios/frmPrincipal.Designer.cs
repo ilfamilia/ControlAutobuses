@@ -16,6 +16,9 @@
 
         private void InitializeComponent()
         {
+            this.pnlAreaPrincipal =
+                new System.Windows.Forms.Panel();
+
             this.pnlBarraTitulo =
                 new System.Windows.Forms.Panel();
 
@@ -91,6 +94,7 @@
             this.lblContenidoPendiente =
                 new System.Windows.Forms.Label();
 
+            this.pnlAreaPrincipal.SuspendLayout();
             this.pnlBarraTitulo.SuspendLayout();
             this.pnlSidebar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -99,12 +103,39 @@
             this.pnlContenido.SuspendLayout();
             this.SuspendLayout();
 
+            // pnlAreaPrincipal
+            this.pnlAreaPrincipal.BackColor =
+                System.Drawing.Color.FromArgb(
+                    242,
+                    242,
+                    242);
+
+            this.pnlAreaPrincipal.Controls.Add(
+                this.pnlPrincipal);
+
+            this.pnlAreaPrincipal.Controls.Add(
+                this.pnlBarraTitulo);
+
+            this.pnlAreaPrincipal.Dock =
+                System.Windows.Forms.DockStyle.Fill;
+
+            this.pnlAreaPrincipal.Location =
+                new System.Drawing.Point(240, 0);
+
+            this.pnlAreaPrincipal.Name =
+                "pnlAreaPrincipal";
+
+            this.pnlAreaPrincipal.Size =
+                new System.Drawing.Size(1040, 720);
+
+            this.pnlAreaPrincipal.TabIndex = 2;
+
             // pnlBarraTitulo
             this.pnlBarraTitulo.BackColor =
                 System.Drawing.Color.FromArgb(
-                    20,
-                    33,
-                    61);
+                    248,
+                    250,
+                    252);
 
             this.pnlBarraTitulo.Controls.Add(
                 this.lblNombreAplicacion);
@@ -134,7 +165,7 @@
                 "pnlBarraTitulo";
 
             this.pnlBarraTitulo.Size =
-                new System.Drawing.Size(1280, 48);
+                new System.Drawing.Size(1040, 48);
 
             this.pnlBarraTitulo.TabIndex = 0;
 
@@ -156,7 +187,10 @@
                     System.Drawing.FontStyle.Bold);
 
             this.lblNombreAplicacion.ForeColor =
-                System.Drawing.Color.White;
+                System.Drawing.Color.FromArgb(
+                    20,
+                    33,
+                    61);
 
             this.lblNombreAplicacion.Location =
                 new System.Drawing.Point(18, 14);
@@ -187,10 +221,13 @@
                     System.Drawing.FontStyle.Bold);
 
             this.lblNombreUsuario.ForeColor =
-                System.Drawing.Color.White;
+                System.Drawing.Color.FromArgb(
+                    20,
+                    33,
+                    61);
 
             this.lblNombreUsuario.Location =
-                new System.Drawing.Point(794, 7);
+                new System.Drawing.Point(554, 7);
 
             this.lblNombreUsuario.Name =
                 "lblNombreUsuario";
@@ -216,12 +253,12 @@
 
             this.lblRolUsuario.ForeColor =
                 System.Drawing.Color.FromArgb(
-                    197,
-                    208,
-                    217);
+                    64,
+                    91,
+                    115);
 
             this.lblRolUsuario.Location =
-                new System.Drawing.Point(794, 25);
+                new System.Drawing.Point(554, 25);
 
             this.lblRolUsuario.Name =
                 "lblRolUsuario";
@@ -241,7 +278,7 @@
                 System.Windows.Forms.AnchorStyles.Right;
 
             this.btnMinimizar.Location =
-                new System.Drawing.Point(1090, 0);
+                new System.Drawing.Point(850, 0);
 
             this.btnMinimizar.Name =
                 "btnMinimizar";
@@ -251,22 +288,25 @@
 
             this.btnMinimizar.StateCommon.Back.Color1 =
                 System.Drawing.Color.FromArgb(
-                    20,
-                    33,
-                    61);
+                    248,
+                    250,
+                    252);
 
             this.btnMinimizar.StateCommon.Back.Color2 =
                 System.Drawing.Color.FromArgb(
-                    20,
-                    33,
-                    61);
+                    248,
+                    250,
+                    252);
 
             this.btnMinimizar.StateCommon.Border.DrawBorders =
                 Krypton.Toolkit.PaletteDrawBorders.None;
 
             this.btnMinimizar.StateCommon.Content
                 .ShortText.Color1 =
-                System.Drawing.Color.White;
+                System.Drawing.Color.FromArgb(
+                    20,
+                    33,
+                    61);
 
             this.btnMinimizar.StateCommon.Content
                 .ShortText.Font =
@@ -276,15 +316,15 @@
 
             this.btnMinimizar.StateTracking.Back.Color1 =
                 System.Drawing.Color.FromArgb(
-                    64,
-                    91,
-                    115);
+                    229,
+                    229,
+                    229);
 
             this.btnMinimizar.StateTracking.Back.Color2 =
                 System.Drawing.Color.FromArgb(
-                    64,
-                    91,
-                    115);
+                    229,
+                    229,
+                    229);
 
             this.btnMinimizar.Values.Text = "—";
 
@@ -298,7 +338,7 @@
                 System.Windows.Forms.AnchorStyles.Right;
 
             this.btnMaximizar.Location =
-                new System.Drawing.Point(1152, 0);
+                new System.Drawing.Point(912, 0);
 
             this.btnMaximizar.Name =
                 "btnMaximizar";
@@ -308,22 +348,25 @@
 
             this.btnMaximizar.StateCommon.Back.Color1 =
                 System.Drawing.Color.FromArgb(
-                    20,
-                    33,
-                    61);
+                    248,
+                    250,
+                    252);
 
             this.btnMaximizar.StateCommon.Back.Color2 =
                 System.Drawing.Color.FromArgb(
-                    20,
-                    33,
-                    61);
+                    248,
+                    250,
+                    252);
 
             this.btnMaximizar.StateCommon.Border.DrawBorders =
                 Krypton.Toolkit.PaletteDrawBorders.None;
 
             this.btnMaximizar.StateCommon.Content
                 .ShortText.Color1 =
-                System.Drawing.Color.White;
+                System.Drawing.Color.FromArgb(
+                    20,
+                    33,
+                    61);
 
             this.btnMaximizar.StateCommon.Content
                 .ShortText.Font =
@@ -333,15 +376,15 @@
 
             this.btnMaximizar.StateTracking.Back.Color1 =
                 System.Drawing.Color.FromArgb(
-                    64,
-                    91,
-                    115);
+                    229,
+                    229,
+                    229);
 
             this.btnMaximizar.StateTracking.Back.Color2 =
                 System.Drawing.Color.FromArgb(
-                    64,
-                    91,
-                    115);
+                    229,
+                    229,
+                    229);
 
             this.btnMaximizar.Values.Text = "□";
 
@@ -355,7 +398,7 @@
                 System.Windows.Forms.AnchorStyles.Right;
 
             this.btnCerrar.Location =
-                new System.Drawing.Point(1214, 0);
+                new System.Drawing.Point(974, 0);
 
             this.btnCerrar.Name =
                 "btnCerrar";
@@ -365,22 +408,25 @@
 
             this.btnCerrar.StateCommon.Back.Color1 =
                 System.Drawing.Color.FromArgb(
-                    20,
-                    33,
-                    61);
+                    248,
+                    250,
+                    252);
 
             this.btnCerrar.StateCommon.Back.Color2 =
                 System.Drawing.Color.FromArgb(
-                    20,
-                    33,
-                    61);
+                    248,
+                    250,
+                    252);
 
             this.btnCerrar.StateCommon.Border.DrawBorders =
                 Krypton.Toolkit.PaletteDrawBorders.None;
 
             this.btnCerrar.StateCommon.Content
                 .ShortText.Color1 =
-                System.Drawing.Color.White;
+                System.Drawing.Color.FromArgb(
+                    198,
+                    40,
+                    40);
 
             this.btnCerrar.StateCommon.Content
                 .ShortText.Font =
@@ -390,15 +436,15 @@
 
             this.btnCerrar.StateTracking.Back.Color1 =
                 System.Drawing.Color.FromArgb(
-                    198,
-                    40,
-                    40);
+                    255,
+                    235,
+                    238);
 
             this.btnCerrar.StateTracking.Back.Color2 =
                 System.Drawing.Color.FromArgb(
-                    198,
-                    40,
-                    40);
+                    255,
+                    235,
+                    238);
 
             this.btnCerrar.Values.Text = "X";
 
@@ -447,13 +493,13 @@
                 System.Windows.Forms.DockStyle.Left;
 
             this.pnlSidebar.Location =
-                new System.Drawing.Point(0, 48);
+                new System.Drawing.Point(0, 0);
 
             this.pnlSidebar.Name =
                 "pnlSidebar";
 
             this.pnlSidebar.Size =
-                new System.Drawing.Size(240, 672);
+                new System.Drawing.Size(240, 720);
 
             this.pnlSidebar.TabIndex = 1;
 
@@ -612,7 +658,7 @@
                 System.Windows.Forms.AnchorStyles.Bottom;
 
             this.btnCambiarContrasena.Location =
-                new System.Drawing.Point(16, 562);
+                new System.Drawing.Point(16, 610);
 
             this.btnCambiarContrasena.Name =
                 "btnCambiarContrasena";
@@ -633,7 +679,7 @@
                 System.Windows.Forms.AnchorStyles.Bottom;
 
             this.btnCerrarSesion.Location =
-                new System.Drawing.Point(16, 608);
+                new System.Drawing.Point(16, 656);
 
             this.btnCerrarSesion.Name =
                 "btnCerrarSesion";
@@ -665,7 +711,7 @@
                 System.Windows.Forms.DockStyle.Fill;
 
             this.pnlPrincipal.Location =
-                new System.Drawing.Point(240, 48);
+                new System.Drawing.Point(0, 48);
 
             this.pnlPrincipal.Name =
                 "pnlPrincipal";
@@ -858,13 +904,10 @@
                 new System.Drawing.Size(1280, 720);
 
             this.Controls.Add(
-                this.pnlPrincipal);
+                this.pnlAreaPrincipal);
 
             this.Controls.Add(
                 this.pnlSidebar);
-
-            this.Controls.Add(
-                this.pnlBarraTitulo);
 
             this.FormBorderStyle =
                 System.Windows.Forms.FormBorderStyle.None;
@@ -889,6 +932,8 @@
                 new System.EventHandler(
                     this.frmPrincipal_LocationChanged);
 
+            this.pnlAreaPrincipal.ResumeLayout(false);
+
             this.pnlBarraTitulo.ResumeLayout(false);
             this.pnlBarraTitulo.PerformLayout();
 
@@ -906,6 +951,7 @@
             this.ResumeLayout(false);
         }
 
+        private System.Windows.Forms.Panel pnlAreaPrincipal;
         private System.Windows.Forms.Panel pnlBarraTitulo;
         private System.Windows.Forms.Label lblNombreAplicacion;
         private System.Windows.Forms.Label lblNombreUsuario;

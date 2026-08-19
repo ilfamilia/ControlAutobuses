@@ -502,8 +502,8 @@ namespace ControlAutobuses.Presentacion.Estilos
 
             ConfigurarEstadosControlVentana(
                 boton,
-                PaletaColores.TextoSecundario,
-                PaletaColores.TextoSecundario);
+                PaletaColores.FondoHover,
+                PaletaColores.FondoHover);
 
             TemaAplicacion.ActualizarBotonControlVentana(
                 boton);
@@ -520,8 +520,8 @@ namespace ControlAutobuses.Presentacion.Estilos
 
             ConfigurarEstadosControlVentana(
                 boton,
-                PaletaColores.Error,
-                PaletaColores.Error);
+                PaletaColores.FondoError,
+                PaletaColores.FondoError);
 
             TemaAplicacion.ActualizarBotonControlVentana(
                 boton);
@@ -703,16 +703,16 @@ namespace ControlAutobuses.Presentacion.Estilos
                 false;
 
             boton.StateCommon.Back.Color1 =
-                PaletaColores.Navy;
+                PaletaColores.BarraSuperior;
 
             boton.StateCommon.Back.Color2 =
-                PaletaColores.Navy;
+                PaletaColores.BarraSuperior;
 
             boton.StateCommon.Border.Color1 =
-                PaletaColores.Navy;
+                PaletaColores.BarraSuperior;
 
             boton.StateCommon.Border.Color2 =
-                PaletaColores.Navy;
+                PaletaColores.BarraSuperior;
 
             boton.StateCommon.Border.ColorStyle =
                 PaletteColorStyle.Solid;
@@ -727,10 +727,10 @@ namespace ControlAutobuses.Presentacion.Estilos
                 1;
 
             boton.StateNormal.Border.Color1 =
-                PaletaColores.Navy;
+                PaletaColores.BarraSuperior;
 
             boton.StateNormal.Border.Color2 =
-                PaletaColores.Navy;
+                PaletaColores.BarraSuperior;
 
             boton.StateNormal.Border.ColorStyle =
                 PaletteColorStyle.Solid;
@@ -754,10 +754,10 @@ namespace ControlAutobuses.Presentacion.Estilos
                 1;
 
             boton.StateDisabled.Border.Color1 =
-                PaletaColores.Navy;
+                PaletaColores.BarraSuperior;
 
             boton.StateDisabled.Border.Color2 =
-                PaletaColores.Navy;
+                PaletaColores.BarraSuperior;
 
             boton.StateDisabled.Border.DrawBorders =
                 PaletteDrawBorders.All;

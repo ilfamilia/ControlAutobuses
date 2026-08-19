@@ -15,12 +15,20 @@ namespace ControlAutobuses.Presentacion.Estilos
             _cacheNavegacion =
                 new Dictionary<string, Image>();
 
+        private static readonly Dictionary<string, Image>
+            _cacheVentana =
+                new Dictionary<string, Image>();
+
         private static readonly object
             _bloqueoCacheAcciones =
                 new object();
 
         private static readonly object
             _bloqueoCacheNavegacion =
+                new object();
+
+        private static readonly object
+            _bloqueoCacheVentana =
                 new object();
 
         private enum EstadoIconoNavegacion
@@ -199,7 +207,10 @@ namespace ControlAutobuses.Presentacion.Estilos
             {
                 get
                 {
-                    return Properties.Resources.IconoMinimizar;
+                    return ObtenerIconoVentana(
+                        "Minimizar",
+                        Properties.Resources.IconoMinimizar,
+                        PaletaColores.Navy);
                 }
             }
 
@@ -207,7 +218,10 @@ namespace ControlAutobuses.Presentacion.Estilos
             {
                 get
                 {
-                    return Properties.Resources.IconoMaximizar;
+                    return ObtenerIconoVentana(
+                        "Maximizar",
+                        Properties.Resources.IconoMaximizar,
+                        PaletaColores.Navy);
                 }
             }
 
@@ -215,7 +229,10 @@ namespace ControlAutobuses.Presentacion.Estilos
             {
                 get
                 {
-                    return Properties.Resources.IconoRestaurar;
+                    return ObtenerIconoVentana(
+                        "Restaurar",
+                        Properties.Resources.IconoRestaurar,
+                        PaletaColores.Navy);
                 }
             }
 
@@ -223,7 +240,10 @@ namespace ControlAutobuses.Presentacion.Estilos
             {
                 get
                 {
-                    return Properties.Resources.IconoCerrar;
+                    return ObtenerIconoVentana(
+                        "Cerrar",
+                        Properties.Resources.IconoCerrar,
+                        PaletaColores.Error);
                 }
             }
         }
@@ -363,6 +383,40 @@ namespace ControlAutobuses.Presentacion.Estilos
                         color);
 
                 _cacheNavegacion.Add(
+                    clave,
+                    icono);
+
+                return icono;
+            }
+        }
+
+        private static Image ObtenerIconoVentana(
+            string nombre,
+            Image iconoMaestro,
+            Color color)
+        {
+            string clave =
+                nombre +
+                "|" +
+                color.ToArgb();
+
+            lock (_bloqueoCacheVentana)
+            {
+                Image iconoCacheado;
+
+                if (_cacheVentana.TryGetValue(
+                        clave,
+                        out iconoCacheado))
+                {
+                    return iconoCacheado;
+                }
+
+                Image icono =
+                    Recolorear(
+                        iconoMaestro,
+                        color);
+
+                _cacheVentana.Add(
                     clave,
                     icono);
 

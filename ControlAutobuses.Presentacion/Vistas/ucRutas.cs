@@ -94,6 +94,13 @@ namespace ControlAutobuses.Presentacion.Vistas
             AjustarDistribucion();
         }
 
+        private void pnlDetalle_SizeChanged(
+            object sender,
+            EventArgs e)
+        {
+            AjustarDetalle();
+        }
+
         private void txtBuscar_TextChanged(
             object sender,
             EventArgs e)
@@ -155,6 +162,9 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             btnEditar.Click +=
                 btnEditar_Click;
+
+            pnlDetalle.SizeChanged +=
+                pnlDetalle_SizeChanged;
         }
 
         private void ConfigurarFiltros()
@@ -563,6 +573,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 puedeGestionar;
 
             ActualizarAcciones(null);
+            AjustarDetalle();
         }
 
         private void AbrirNuevaRuta()
@@ -1021,6 +1032,159 @@ namespace ControlAutobuses.Presentacion.Vistas
                 e.CellStyle.ForeColor;
         }
 
+        private void AjustarDetalle()
+        {
+            if (pnlDetalle == null ||
+                pnlAccionesDetalle == null)
+            {
+                return;
+            }
+
+            int anchoDisponible =
+                pnlDetalle.ClientSize.Width
+                - pnlDetalle.Padding.Left
+                - pnlDetalle.Padding.Right;
+
+            if (anchoDisponible <= 0)
+            {
+                return;
+            }
+
+            int izquierda =
+                pnlDetalle.Padding.Left;
+
+            Control[] controlesAnchoCompleto =
+            {
+                lblValorCodigo,
+                lblValorNombre,
+                lblValorOrigen,
+                lblValorDestino,
+                lblValorDescripcion,
+                lblValorEstado
+            };
+
+            foreach (Control control in
+                controlesAnchoCompleto)
+            {
+                control.Left =
+                    izquierda;
+
+                control.Width =
+                    anchoDisponible;
+            }
+
+            const int espacioColumnas = 15;
+
+            int anchoColumnaIzquierda =
+                Math.Max(
+                    1,
+                    (anchoDisponible
+                        - espacioColumnas)
+                    / 2);
+
+            int anchoColumnaDerecha =
+                Math.Max(
+                    1,
+                    anchoDisponible
+                    - anchoColumnaIzquierda
+                    - espacioColumnas);
+
+            lblDistancia.Left =
+                izquierda;
+
+            lblValorDistancia.Left =
+                izquierda;
+
+            lblValorDistancia.Width =
+                anchoColumnaIzquierda;
+
+            lblDuracion.Left =
+                izquierda
+                + anchoColumnaIzquierda
+                + espacioColumnas;
+
+            lblValorDuracion.Left =
+                lblDuracion.Left;
+
+            lblValorDuracion.Width =
+                anchoColumnaDerecha;
+
+            pnlAccionesDetalle.Left =
+                izquierda;
+
+            pnlAccionesDetalle.Width =
+                anchoDisponible;
+
+            const int anchoEditarPreferido = 130;
+            const int anchoCambiarEstadoPreferido = 158;
+            const int espacioBotones = 12;
+            const int altoBoton = 40;
+
+            int anchoMinimoFilaDoble =
+                anchoEditarPreferido
+                + espacioBotones
+                + anchoCambiarEstadoPreferido;
+
+            if (anchoDisponible >=
+                anchoMinimoFilaDoble)
+            {
+                btnEditar.Location =
+                    new Point(
+                        0,
+                        9);
+
+                btnEditar.Size =
+                    new Size(
+                        anchoEditarPreferido,
+                        altoBoton);
+
+                btnCambiarEstado.Location =
+                    new Point(
+                        anchoEditarPreferido
+                        + espacioBotones,
+                        9);
+
+                btnCambiarEstado.Size =
+                    new Size(
+                        anchoDisponible
+                        - anchoEditarPreferido
+                        - espacioBotones,
+                        altoBoton);
+
+                pnlAccionesDetalle.Height =
+                    58;
+            }
+            else
+            {
+                btnEditar.Location =
+                    new Point(
+                        0,
+                        0);
+
+                btnEditar.Size =
+                    new Size(
+                        anchoDisponible,
+                        altoBoton);
+
+                btnCambiarEstado.Location =
+                    new Point(
+                        0,
+                        altoBoton
+                        + espacioBotones);
+
+                btnCambiarEstado.Size =
+                    new Size(
+                        anchoDisponible,
+                        altoBoton);
+
+                pnlAccionesDetalle.Height =
+                    altoBoton * 2
+                    + espacioBotones;
+            }
+
+            pnlDetalle.PerformLayout();
+        }
+
         private void AjustarDistribucion()
         {
             if (tlpPrincipal == null)
@@ -1124,6 +1288,8 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
 
             tlpPrincipal.ResumeLayout();
+
+            AjustarDetalle();
         }
 
         private static string FormatearDistancia(

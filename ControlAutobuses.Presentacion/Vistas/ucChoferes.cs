@@ -94,6 +94,9 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             btnEditar.Click +=
                 btnEditar_Click;
+
+            pnlDetalle.SizeChanged +=
+                pnlDetalle_SizeChanged;
         }
 
         private void ucChoferes_SizeChanged(
@@ -101,6 +104,13 @@ namespace ControlAutobuses.Presentacion.Vistas
             EventArgs e)
         {
             AjustarDistribucion();
+        }
+
+        private void pnlDetalle_SizeChanged(
+            object sender,
+            EventArgs e)
+        {
+            AjustarDetalle();
         }
 
         private void txtBuscar_TextChanged(
@@ -1022,6 +1032,118 @@ namespace ControlAutobuses.Presentacion.Vistas
                 e.CellStyle.ForeColor;
         }
 
+        private void AjustarDetalle()
+        {
+            if (pnlDetalle == null ||
+                flpAcciones == null)
+            {
+                return;
+            }
+
+            int anchoDisponible =
+                pnlDetalle.ClientSize.Width
+                - pnlDetalle.Padding.Left
+                - pnlDetalle.Padding.Right;
+
+            if (anchoDisponible <= 0)
+            {
+                return;
+            }
+
+            flpAcciones.Left =
+                pnlDetalle.Padding.Left;
+
+            flpAcciones.Width =
+                anchoDisponible;
+
+            int desplazamientoDireccion =
+                lblValorDireccion.Left
+                - pnlDetalle.Padding.Left;
+
+            lblValorDireccion.Width =
+                Math.Max(
+                    1,
+                    anchoDisponible
+                    - desplazamientoDireccion);
+
+            const int anchoEditar = 105;
+            const int anchoCambiarEstado = 135;
+            const int espacioBotones = 8;
+            const int altoBoton = 40;
+
+            bool cabenEnUnaFila =
+                anchoDisponible >=
+                anchoEditar
+                + espacioBotones
+                + anchoCambiarEstado;
+
+            if (cabenEnUnaFila)
+            {
+                flpAcciones.WrapContents = false;
+                flpAcciones.SetFlowBreak(
+                    btnEditar,
+                    false);
+
+                btnEditar.Margin =
+                    new Padding(
+                        0,
+                        0,
+                        espacioBotones,
+                        0);
+
+                btnCambiarEstado.Margin =
+                    Padding.Empty;
+
+                btnEditar.Size =
+                    new Size(
+                        anchoEditar,
+                        altoBoton);
+
+                btnCambiarEstado.Size =
+                    new Size(
+                        anchoDisponible
+                        - anchoEditar
+                        - espacioBotones,
+                        altoBoton);
+
+                flpAcciones.Height =
+                    altoBoton;
+            }
+            else
+            {
+                flpAcciones.WrapContents = true;
+                flpAcciones.SetFlowBreak(
+                    btnEditar,
+                    true);
+
+                btnEditar.Margin =
+                    new Padding(
+                        0,
+                        0,
+                        0,
+                        espacioBotones);
+
+                btnCambiarEstado.Margin =
+                    Padding.Empty;
+
+                btnEditar.Size =
+                    new Size(
+                        anchoDisponible,
+                        altoBoton);
+
+                btnCambiarEstado.Size =
+                    new Size(
+                        anchoDisponible,
+                        altoBoton);
+
+                flpAcciones.Height =
+                    altoBoton * 2
+                    + espacioBotones;
+            }
+
+            pnlDetalle.PerformLayout();
+        }
+
         private void AjustarDistribucion()
         {
             tlpPrincipal.SuspendLayout();
@@ -1120,6 +1242,8 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
 
             tlpPrincipal.ResumeLayout();
+
+            AjustarDetalle();
         }
 
         private static bool Contiene(

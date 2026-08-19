@@ -114,6 +114,13 @@ namespace ControlAutobuses.Presentacion.Vistas
             AjustarDistribucion();
         }
 
+        private void pnlDetalle_SizeChanged(
+            object sender,
+            EventArgs e)
+        {
+            AjustarDetalle();
+        }
+
         private void txtBuscar_TextChanged(
             object sender,
             EventArgs e)
@@ -197,6 +204,9 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             btnRestablecerContrasena.Click +=
                 btnRestablecerContrasena_Click;
+
+            pnlDetalle.SizeChanged +=
+                pnlDetalle_SizeChanged;
         }
 
         private void ConfigurarFiltros()
@@ -584,6 +594,8 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             ActualizarAcciones(
                 usuario);
+
+            AjustarDetalle();
         }
 
         private void ActualizarAparienciaDetalle(
@@ -1505,6 +1517,206 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
 
             tlpPrincipal.ResumeLayout();
+
+            AjustarDetalle();
+        }
+
+        private void AjustarDetalle()
+        {
+            if (pnlDetalle == null ||
+                pnlAccionesDetalle == null)
+            {
+                return;
+            }
+
+            int anchoDisponible =
+                pnlDetalle.ClientSize.Width
+                - pnlDetalle.Padding.Left
+                - pnlDetalle.Padding.Right;
+
+            if (anchoDisponible <= 0)
+            {
+                return;
+            }
+
+            int izquierda =
+                pnlDetalle.Padding.Left;
+
+            Control[] controlesAnchoCompleto =
+            {
+                lblValorNombreCompleto,
+                lblValorNombreUsuario,
+                lblValorRol,
+                lblValorEstado,
+                lblValorFechaCreacion,
+                lblValorUltimoAcceso
+            };
+
+            foreach (Control control in
+                controlesAnchoCompleto)
+            {
+                control.Left =
+                    izquierda;
+
+                control.Width =
+                    anchoDisponible;
+            }
+
+            if (lblCuentaActual.Parent !=
+                pnlAccionesDetalle)
+            {
+                pnlAccionesDetalle.Controls.Add(
+                    lblCuentaActual);
+            }
+
+            pnlAccionesDetalle.Left =
+                izquierda;
+
+            pnlAccionesDetalle.Width =
+                anchoDisponible;
+
+            lblCuentaActual.Left = 0;
+            lblCuentaActual.Top = 0;
+            lblCuentaActual.Width =
+                anchoDisponible;
+
+            const int espacioAntesAviso = 15;
+            const int espacioMensajeAcciones = 12;
+            const int espacioBotones = 12;
+
+            bool mostrarAvisoCuenta =
+                lblCuentaActual.Visible;
+
+            int desplazamientoBotones =
+                mostrarAvisoCuenta
+                    ? lblCuentaActual.Height
+                        + espacioMensajeAcciones
+                    : 0;
+
+            int topBotones =
+                lblValorUltimoAcceso.Bottom
+                + espacioAntesAviso
+                + lblCuentaActual.Height
+                + espacioMensajeAcciones;
+
+            pnlAccionesDetalle.Top =
+                mostrarAvisoCuenta
+                    ? lblValorUltimoAcceso.Bottom
+                        + espacioAntesAviso
+                    : topBotones;
+
+            int anchoEditarPreferido =
+                Math.Max(
+                    106,
+                    btnEditar
+                        .GetPreferredSize(
+                            Size.Empty)
+                        .Width);
+
+            int anchoRestablecerPreferido =
+                Math.Max(
+                    208,
+                    btnRestablecerContrasena
+                        .GetPreferredSize(
+                            Size.Empty)
+                        .Width);
+
+            int anchoMinimoFilaDoble =
+                anchoEditarPreferido
+                + espacioBotones
+                + anchoRestablecerPreferido;
+
+            int altoBoton =
+                Math.Max(
+                    40,
+                    btnEditar.Height);
+
+            if (anchoDisponible >=
+                anchoMinimoFilaDoble)
+            {
+                btnEditar.Location =
+                    new Point(
+                        0,
+                        desplazamientoBotones);
+
+                btnEditar.Size =
+                    new Size(
+                        anchoEditarPreferido,
+                        altoBoton);
+
+                btnRestablecerContrasena.Location =
+                    new Point(
+                        anchoEditarPreferido
+                        + espacioBotones,
+                        desplazamientoBotones);
+
+                btnRestablecerContrasena.Size =
+                    new Size(
+                        anchoDisponible
+                        - anchoEditarPreferido
+                        - espacioBotones,
+                        altoBoton);
+
+                btnCambiarEstado.Location =
+                    new Point(
+                        0,
+                        desplazamientoBotones
+                        + altoBoton
+                        + espacioBotones);
+
+                btnCambiarEstado.Size =
+                    new Size(
+                        anchoDisponible,
+                        altoBoton);
+
+                pnlAccionesDetalle.Height =
+                    desplazamientoBotones
+                    + altoBoton * 2
+                    + espacioBotones;
+            }
+            else
+            {
+                btnEditar.Location =
+                    new Point(
+                        0,
+                        desplazamientoBotones);
+
+                btnEditar.Size =
+                    new Size(
+                        anchoDisponible,
+                        altoBoton);
+
+                btnRestablecerContrasena.Location =
+                    new Point(
+                        0,
+                        desplazamientoBotones
+                        + altoBoton
+                        + espacioBotones);
+
+                btnRestablecerContrasena.Size =
+                    new Size(
+                        anchoDisponible,
+                        altoBoton);
+
+                btnCambiarEstado.Location =
+                    new Point(
+                        0,
+                        desplazamientoBotones
+                        + (altoBoton
+                            + espacioBotones) * 2);
+
+                btnCambiarEstado.Size =
+                    new Size(
+                        anchoDisponible,
+                        altoBoton);
+
+                pnlAccionesDetalle.Height =
+                    desplazamientoBotones
+                    + altoBoton * 3
+                    + espacioBotones * 2;
+            }
+
+            pnlDetalle.PerformLayout();
         }
 
         private static string FormatearUltimoAcceso(

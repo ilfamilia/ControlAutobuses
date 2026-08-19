@@ -97,6 +97,9 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             btnEstadoOperativo.Click +=
                 btnEstadoOperativo_Click;
+
+            pnlDetalle.SizeChanged +=
+                pnlDetalle_SizeChanged;
         }
 
         private void ucAutobuses_SizeChanged(
@@ -104,6 +107,13 @@ namespace ControlAutobuses.Presentacion.Vistas
             EventArgs e)
         {
             AjustarDistribucion();
+        }
+
+        private void pnlDetalle_SizeChanged(
+            object sender,
+            EventArgs e)
+        {
+            AjustarDetalle();
         }
 
         private void txtBuscar_TextChanged(
@@ -749,6 +759,7 @@ namespace ControlAutobuses.Presentacion.Vistas
                 puedeCambiarEstadoOperativo;
 
             ActualizarAcciones(null);
+            AjustarDetalle();
         }
 
         private void CambiarEstadoActivoSeleccionado()
@@ -1209,6 +1220,217 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
         }
 
+        private void AjustarDetalle()
+        {
+            if (pnlDetalle == null ||
+                flpAcciones == null)
+            {
+                return;
+            }
+
+            int anchoDisponible =
+                pnlDetalle.ClientSize.Width
+                - pnlDetalle.Padding.Left
+                - pnlDetalle.Padding.Right;
+
+            if (anchoDisponible <= 0)
+            {
+                return;
+            }
+
+            flpAcciones.Left =
+                pnlDetalle.Padding.Left;
+
+            flpAcciones.Width =
+                anchoDisponible;
+
+            int desplazamientoChasis =
+                lblValorChasis.Left
+                - pnlDetalle.Padding.Left;
+
+            lblValorChasis.AutoSize =
+                false;
+
+            lblValorChasis.Width =
+                Math.Max(
+                    1,
+                    anchoDisponible
+                    - desplazamientoChasis);
+
+            const int espacioBotones = 8;
+            const int altoBoton = 40;
+            const int anchoEditarPreferido = 100;
+            const int anchoEstadoOperativoPreferido = 165;
+
+            bool mostrarEditar =
+                btnEditar.Visible;
+
+            bool mostrarEstadoOperativo =
+                btnEstadoOperativo.Visible;
+
+            bool mostrarCambiarEstado =
+                btnCambiarEstadoActivo.Visible;
+
+            if (mostrarEditar &&
+                mostrarEstadoOperativo)
+            {
+                int anchoPrimeraFila =
+                    anchoEditarPreferido
+                    + espacioBotones
+                    + anchoEstadoOperativoPreferido;
+
+                if (anchoDisponible >=
+                    anchoPrimeraFila)
+                {
+                    flpAcciones.WrapContents =
+                        true;
+
+                    flpAcciones.SetFlowBreak(
+                        btnEditar,
+                        false);
+
+                    flpAcciones.SetFlowBreak(
+                        btnEstadoOperativo,
+                        true);
+
+                    btnEditar.Margin =
+                        new Padding(
+                            0,
+                            0,
+                            espacioBotones,
+                            espacioBotones);
+
+                    btnEditar.Size =
+                        new Size(
+                            anchoEditarPreferido,
+                            altoBoton);
+
+                    btnEstadoOperativo.Margin =
+                        new Padding(
+                            0,
+                            0,
+                            0,
+                            espacioBotones);
+
+                    btnEstadoOperativo.Size =
+                        new Size(
+                            anchoDisponible
+                            - anchoEditarPreferido
+                            - espacioBotones,
+                            altoBoton);
+
+                    btnCambiarEstadoActivo.Margin =
+                        Padding.Empty;
+
+                    btnCambiarEstadoActivo.Size =
+                        new Size(
+                            anchoDisponible,
+                            altoBoton);
+
+                    flpAcciones.Height =
+                        altoBoton * 2
+                        + espacioBotones;
+
+                    return;
+                }
+            }
+
+            if (mostrarEditar &&
+                !mostrarEstadoOperativo &&
+                mostrarCambiarEstado &&
+                anchoDisponible >= 248)
+            {
+                flpAcciones.WrapContents =
+                    false;
+
+                flpAcciones.SetFlowBreak(
+                    btnEditar,
+                    false);
+
+                btnEditar.Margin =
+                    new Padding(
+                        0,
+                        0,
+                        espacioBotones,
+                        0);
+
+                btnEditar.Size =
+                    new Size(
+                        anchoEditarPreferido,
+                        altoBoton);
+
+                btnCambiarEstadoActivo.Margin =
+                    Padding.Empty;
+
+                btnCambiarEstadoActivo.Size =
+                    new Size(
+                        anchoDisponible
+                        - anchoEditarPreferido
+                        - espacioBotones,
+                        altoBoton);
+
+                flpAcciones.Height =
+                    altoBoton;
+
+                return;
+            }
+
+            flpAcciones.WrapContents =
+                true;
+
+            KryptonButton[] botones =
+            {
+                btnEditar,
+                btnEstadoOperativo,
+                btnCambiarEstadoActivo
+            };
+
+            KryptonButton ultimoVisible =
+                botones.LastOrDefault(
+                    boton => boton.Visible);
+
+            foreach (KryptonButton boton in botones)
+            {
+                if (!boton.Visible)
+                {
+                    continue;
+                }
+
+                bool esUltimo =
+                    boton == ultimoVisible;
+
+                boton.Size =
+                    new Size(
+                        anchoDisponible,
+                        altoBoton);
+
+                boton.Margin =
+                    new Padding(
+                        0,
+                        0,
+                        0,
+                        esUltimo
+                            ? 0
+                            : espacioBotones);
+
+                flpAcciones.SetFlowBreak(
+                    boton,
+                    !esUltimo);
+            }
+
+            int cantidadVisibles =
+                botones.Count(
+                    boton => boton.Visible);
+
+            flpAcciones.Height =
+                cantidadVisibles > 0
+                    ? cantidadVisibles
+                        * altoBoton
+                        + (cantidadVisibles - 1)
+                        * espacioBotones
+                    : 0;
+        }
+
         private void AjustarDistribucion()
         {
             tlpPrincipal.SuspendLayout();
@@ -1307,6 +1529,8 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
 
             tlpPrincipal.ResumeLayout();
+
+            AjustarDetalle();
         }
 
         private static string FormatearAutobus(

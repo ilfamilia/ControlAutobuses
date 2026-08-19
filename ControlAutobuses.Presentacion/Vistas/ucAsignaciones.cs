@@ -134,6 +134,9 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             btnCancelar.Click +=
                 btnCancelar_Click;
+
+            pnlDetalle.SizeChanged +=
+                pnlDetalle_SizeChanged;
         }
 
         private void ucAsignaciones_SizeChanged(
@@ -141,6 +144,13 @@ namespace ControlAutobuses.Presentacion.Vistas
             EventArgs e)
         {
             AjustarDistribucion();
+        }
+
+        private void pnlDetalle_SizeChanged(
+            object sender,
+            EventArgs e)
+        {
+            AjustarDetalle();
         }
 
         private void btnActualizar_Click(
@@ -803,6 +813,8 @@ namespace ControlAutobuses.Presentacion.Vistas
 
             ActualizarAcciones(
                 null);
+
+            AjustarDetalle();
         }
 
         private void ActualizarUltimaActualizacion()
@@ -1180,6 +1192,205 @@ namespace ControlAutobuses.Presentacion.Vistas
                 e.CellStyle.ForeColor;
         }
 
+        private void AjustarDetalle()
+        {
+            if (pnlDetalle == null ||
+                flpAcciones == null)
+            {
+                return;
+            }
+
+            int anchoDisponible =
+                pnlDetalle.ClientSize.Width
+                - pnlDetalle.Padding.Left
+                - pnlDetalle.Padding.Right;
+
+            if (anchoDisponible <= 0)
+            {
+                return;
+            }
+
+            int izquierda =
+                pnlDetalle.Padding.Left;
+
+            Label[] valores =
+            {
+                lblValorChofer,
+                lblValorCedula,
+                lblValorLicencia,
+                lblValorAutobus,
+                lblValorPlaca,
+                lblValorRuta,
+                lblValorTrayecto,
+                lblValorUsuario,
+                lblValorInicio,
+                lblValorFin,
+                lblValorEstado
+            };
+
+            foreach (Label valor in valores)
+            {
+                valor.AutoSize =
+                    false;
+
+                valor.AutoEllipsis =
+                    true;
+
+                valor.Left =
+                    izquierda + 1;
+
+                valor.Width =
+                    Math.Max(
+                        1,
+                        anchoDisponible - 1);
+
+                valor.Height =
+                    Math.Max(
+                        23,
+                        valor.Height);
+            }
+
+            txtObservaciones.Left =
+                izquierda + 4;
+
+            txtObservaciones.Width =
+                Math.Max(
+                    1,
+                    anchoDisponible - 8);
+
+            flpAcciones.Left =
+                izquierda;
+
+            flpAcciones.Width =
+                anchoDisponible;
+
+            const int espacioBotones = 8;
+            const int altoBoton = 40;
+            const int anchoMinimoBoton = 110;
+
+            bool mostrarFinalizar =
+                btnFinalizar.Visible;
+
+            bool mostrarCancelar =
+                btnCancelar.Visible;
+
+            if (mostrarFinalizar &&
+                mostrarCancelar)
+            {
+                int anchoMinimoFila =
+                    anchoMinimoBoton * 2
+                    + espacioBotones;
+
+                if (anchoDisponible >=
+                    anchoMinimoFila)
+                {
+                    int anchoFinalizar =
+                        (anchoDisponible
+                            - espacioBotones)
+                        / 2;
+
+                    int anchoCancelar =
+                        anchoDisponible
+                        - anchoFinalizar
+                        - espacioBotones;
+
+                    flpAcciones.WrapContents =
+                        false;
+
+                    flpAcciones.SetFlowBreak(
+                        btnFinalizar,
+                        false);
+
+                    btnFinalizar.Margin =
+                        new Padding(
+                            0,
+                            0,
+                            espacioBotones,
+                            0);
+
+                    btnFinalizar.Size =
+                        new Size(
+                            anchoFinalizar,
+                            altoBoton);
+
+                    btnCancelar.Margin =
+                        Padding.Empty;
+
+                    btnCancelar.Size =
+                        new Size(
+                            anchoCancelar,
+                            altoBoton);
+
+                    flpAcciones.Height =
+                        altoBoton;
+
+                    return;
+                }
+
+                flpAcciones.WrapContents =
+                    true;
+
+                flpAcciones.SetFlowBreak(
+                    btnFinalizar,
+                    true);
+
+                btnFinalizar.Margin =
+                    new Padding(
+                        0,
+                        0,
+                        0,
+                        espacioBotones);
+
+                btnFinalizar.Size =
+                    new Size(
+                        anchoDisponible,
+                        altoBoton);
+
+                btnCancelar.Margin =
+                    Padding.Empty;
+
+                btnCancelar.Size =
+                    new Size(
+                        anchoDisponible,
+                        altoBoton);
+
+                flpAcciones.Height =
+                    altoBoton * 2
+                    + espacioBotones;
+
+                return;
+            }
+
+            flpAcciones.WrapContents =
+                false;
+
+            KryptonButton botonVisible =
+                mostrarFinalizar
+                    ? btnFinalizar
+                    : mostrarCancelar
+                        ? btnCancelar
+                        : null;
+
+            if (botonVisible == null)
+            {
+                flpAcciones.Height =
+                    0;
+
+                return;
+            }
+
+            botonVisible.Margin =
+                Padding.Empty;
+
+            botonVisible.Size =
+                new Size(
+                    anchoDisponible,
+                    altoBoton);
+
+            flpAcciones.Height =
+                altoBoton;
+        }
+
         private void AjustarDistribucion()
         {
             tlpPrincipal.SuspendLayout();
@@ -1284,6 +1495,8 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
 
             tlpPrincipal.ResumeLayout();
+
+            AjustarDetalle();
         }
 
         private static bool Contiene(

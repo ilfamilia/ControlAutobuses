@@ -1,5 +1,6 @@
 ﻿using Krypton.Toolkit;
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -7,6 +8,10 @@ namespace ControlAutobuses.Presentacion.Estilos
 {
     public static class EstilosBotones
     {
+        private static readonly HashSet<KryptonButton>
+            BotonesSoloIconoRegistrados =
+                new HashSet<KryptonButton>();
+
         private static readonly Font FuenteBoton =
             new Font(
                 "Segoe UI Semibold",
@@ -210,6 +215,145 @@ namespace ControlAutobuses.Presentacion.Estilos
                 boton);
 
             TemaAplicacion.ActualizarBoton(
+                boton);
+        }
+
+        public static void AplicarSoloIcono(
+            KryptonButton boton,
+            Color fondoNormal)
+        {
+            ValidarBoton(
+                boton);
+
+            boton.Cursor =
+                Cursors.Hand;
+
+            boton.TabStop =
+                false;
+
+            boton.CausesValidation =
+                false;
+
+            boton.Values.Text =
+                string.Empty;
+
+            boton.StateCommon.Back.Color1 =
+                fondoNormal;
+
+            boton.StateCommon.Back.Color2 =
+                fondoNormal;
+
+            boton.StateCommon.Border.Color1 =
+                fondoNormal;
+
+            boton.StateCommon.Border.Color2 =
+                fondoNormal;
+
+            boton.StateCommon.Border.Rounding =
+                8F;
+
+            boton.StateCommon.Border.Width =
+                0;
+
+            boton.StateCommon.Border.DrawBorders =
+                PaletteDrawBorders.None;
+
+            boton.StateCommon.Content
+                .Image.ImageH =
+                PaletteRelativeAlign.Center;
+
+            boton.StateCommon.Content
+                .Image.ImageV =
+                PaletteRelativeAlign.Center;
+
+            boton.StateCommon.Content.Padding =
+                Padding.Empty;
+
+            boton.StateNormal.Back.Color1 =
+                fondoNormal;
+
+            boton.StateNormal.Back.Color2 =
+                fondoNormal;
+
+            boton.StateNormal.Border.Color1 =
+                fondoNormal;
+
+            boton.StateNormal.Border.Color2 =
+                fondoNormal;
+
+            boton.StateNormal.Border.Width =
+                0;
+
+            boton.StateNormal.Border.DrawBorders =
+                PaletteDrawBorders.None;
+
+            boton.StateTracking.Back.Color1 =
+                PaletaColores.FondoAplicacion;
+
+            boton.StateTracking.Back.Color2 =
+                PaletaColores.FondoAplicacion;
+
+            boton.StateTracking.Border.Color1 =
+                PaletaColores.FondoAplicacion;
+
+            boton.StateTracking.Border.Color2 =
+                PaletaColores.FondoAplicacion;
+
+            boton.StateTracking.Border.Rounding =
+                8F;
+
+            boton.StateTracking.Border.Width =
+                0;
+
+            boton.StateTracking.Border.DrawBorders =
+                PaletteDrawBorders.None;
+
+            boton.StatePressed.Back.Color1 =
+                PaletaColores.FondoHover;
+
+            boton.StatePressed.Back.Color2 =
+                PaletaColores.FondoHover;
+
+            boton.StatePressed.Border.Color1 =
+                PaletaColores.FondoHover;
+
+            boton.StatePressed.Border.Color2 =
+                PaletaColores.FondoHover;
+
+            boton.StatePressed.Border.Rounding =
+                8F;
+
+            boton.StatePressed.Border.Width =
+                0;
+
+            boton.StatePressed.Border.DrawBorders =
+                PaletteDrawBorders.None;
+
+            boton.StateDisabled.Back.Color1 =
+                fondoNormal;
+
+            boton.StateDisabled.Back.Color2 =
+                fondoNormal;
+
+            boton.StateDisabled.Border.Color1 =
+                fondoNormal;
+
+            boton.StateDisabled.Border.Color2 =
+                fondoNormal;
+
+            boton.StateDisabled.Border.Width =
+                0;
+
+            boton.StateDisabled.Border.DrawBorders =
+                PaletteDrawBorders.None;
+
+            TemaAplicacion.ActualizarBoton(
+                boton);
+
+            RegistrarBotonSoloIcono(
+                boton);
+
+            QuitarBordesBotonSoloIcono(
                 boton);
         }
 
@@ -665,6 +809,137 @@ namespace ControlAutobuses.Presentacion.Estilos
 
             boton.StatePressed.Border.DrawBorders =
                 PaletteDrawBorders.All;
+        }
+
+        private static void RegistrarBotonSoloIcono(
+            KryptonButton boton)
+        {
+            if (!BotonesSoloIconoRegistrados.Add(
+                    boton))
+            {
+                return;
+            }
+
+            boton.Enter +=
+                BotonSoloIcono_ActualizarBorde;
+
+            boton.Leave +=
+                BotonSoloIcono_ActualizarBorde;
+
+            boton.MouseEnter +=
+                BotonSoloIcono_ActualizarBorde;
+
+            boton.MouseLeave +=
+                BotonSoloIcono_ActualizarBorde;
+
+            boton.MouseDown +=
+                BotonSoloIcono_ActualizarBordeMouse;
+
+            boton.MouseUp +=
+                BotonSoloIcono_ActualizarBordeMouse;
+
+            boton.KeyDown +=
+                BotonSoloIcono_ActualizarBordeTecla;
+
+            boton.KeyUp +=
+                BotonSoloIcono_ActualizarBordeTecla;
+
+            boton.EnabledChanged +=
+                BotonSoloIcono_ActualizarBorde;
+
+            boton.Disposed +=
+                BotonSoloIcono_Disposed;
+        }
+
+        private static void BotonSoloIcono_ActualizarBorde(
+            object sender,
+            EventArgs e)
+        {
+            QuitarBordesBotonSoloIcono(
+                sender as KryptonButton);
+        }
+
+        private static void BotonSoloIcono_ActualizarBordeMouse(
+            object sender,
+            MouseEventArgs e)
+        {
+            QuitarBordesBotonSoloIcono(
+                sender as KryptonButton);
+        }
+
+        private static void BotonSoloIcono_ActualizarBordeTecla(
+            object sender,
+            KeyEventArgs e)
+        {
+            QuitarBordesBotonSoloIcono(
+                sender as KryptonButton);
+        }
+
+        private static void BotonSoloIcono_Disposed(
+            object sender,
+            EventArgs e)
+        {
+            KryptonButton boton =
+                sender as KryptonButton;
+
+            if (boton != null)
+            {
+                BotonesSoloIconoRegistrados.Remove(
+                    boton);
+            }
+        }
+
+        private static void QuitarBordesBotonSoloIcono(
+            KryptonButton boton)
+        {
+            if (boton == null)
+            {
+                return;
+            }
+
+            boton.OverrideDefault.Border.Width =
+                0;
+
+            boton.OverrideDefault.Border.DrawBorders =
+                PaletteDrawBorders.None;
+
+            boton.OverrideFocus.Border.Width =
+                0;
+
+            boton.OverrideFocus.Border.DrawBorders =
+                PaletteDrawBorders.None;
+
+            boton.StateCommon.Border.Width =
+                0;
+
+            boton.StateCommon.Border.DrawBorders =
+                PaletteDrawBorders.None;
+
+            boton.StateNormal.Border.Width =
+                0;
+
+            boton.StateNormal.Border.DrawBorders =
+                PaletteDrawBorders.None;
+
+            boton.StateTracking.Border.Width =
+                0;
+
+            boton.StateTracking.Border.DrawBorders =
+                PaletteDrawBorders.None;
+
+            boton.StatePressed.Border.Width =
+                0;
+
+            boton.StatePressed.Border.DrawBorders =
+                PaletteDrawBorders.None;
+
+            boton.StateDisabled.Border.Width =
+                0;
+
+            boton.StateDisabled.Border.DrawBorders =
+                PaletteDrawBorders.None;
+
+            boton.Invalidate();
         }
 
         private static void ConfigurarBase(

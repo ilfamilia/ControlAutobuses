@@ -285,7 +285,7 @@
 
             this.btnActualizar.Location =
                 new System.Drawing.Point(
-                    928,
+                    1008,
                     16);
 
             this.btnActualizar.Name =
@@ -293,14 +293,14 @@
 
             this.btnActualizar.Size =
                 new System.Drawing.Size(
-                    120,
+                    40,
                     40);
 
             this.btnActualizar.TabIndex =
                 2;
 
             this.btnActualizar.Values.Text =
-                "Actualizar";
+                "";
 
             this.btnActualizar.Click +=
                 new System.EventHandler(

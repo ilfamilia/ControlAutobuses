@@ -261,9 +261,10 @@
   <ItemGroup>
     <Folder Include="Recursos\Iconos\Estados\" />
     <Folder Include="Recursos\Imagenes\" />
-    <Folder Include="Recursos\Logo\" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Recursos\Iconos\Acciones\ojo-cerrado.png" />
+    <Content Include="Recursos\Iconos\Acciones\ojo.png" />
     <Content Include="Recursos\Logo\app.ico" />
     <Content Include="Recursos\Logo\logo.png" />
     <Content Include="Recursos\Iconos\Acciones\actualizar.png" />

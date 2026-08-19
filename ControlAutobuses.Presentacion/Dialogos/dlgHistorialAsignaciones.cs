@@ -579,8 +579,16 @@ namespace ControlAutobuses.Presentacion.Dialogos
             EstilosBotones.AplicarSecundario(
                 btnRecientes);
 
-            EstilosBotones.AplicarSecundario(
-                btnActualizar);
+            EstilosBotones.AplicarSoloIcono(
+                btnActualizar,
+                PaletaColores.FondoAplicacion);
+
+            btnActualizar.Values.Image =
+                Iconos.Acciones.Actualizar(
+                    Iconos.RolVisual.Secundario);
+
+            btnActualizar.AccessibleName =
+                "Actualizar historial";
 
             EstilosBotones.AplicarSecundario(
                 btnCerrar);

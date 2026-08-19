@@ -112,22 +112,92 @@ namespace ControlAutobuses.Presentacion.Formularios
                 "Debes cambiar tu contraseña para continuar.");
         }
 
-        private void btnMostrarContrasena_Click(
+        private void txtContrasena_TextChanged(
             object sender,
             EventArgs e)
         {
-            txtContrasena.UseSystemPasswordChar =
-                !txtContrasena.UseSystemPasswordChar;
+            bool hayContrasena =
+                txtContrasena.TextLength > 0;
 
-            btnMostrarContrasena.Values.Text =
-                txtContrasena.UseSystemPasswordChar
-                    ? "Mostrar"
-                    : "Ocultar";
+            if (!hayContrasena)
+            {
+                OcultarContrasena();
+            }
+
+            btnMostrarContrasena.Visible =
+                hayContrasena;
+
+            ActualizarIconoContrasena();
+        }
+
+        private void btnMostrarContrasena_MouseDown(
+            object sender,
+            MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left
+                ||
+                txtContrasena.TextLength == 0)
+            {
+                return;
+            }
+
+            txtContrasena.UseSystemPasswordChar =
+                false;
+
+            ActualizarIconoContrasena();
+        }
+
+        private void btnMostrarContrasena_MouseUp(
+            object sender,
+            MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left)
+            {
+                return;
+            }
+
+            OcultarContrasena();
 
             txtContrasena.Focus();
 
             txtContrasena.SelectionStart =
                 txtContrasena.TextLength;
+        }
+
+        private void btnMostrarContrasena_MouseLeave(
+            object sender,
+            EventArgs e)
+        {
+            OcultarContrasena();
+        }
+
+        private void OcultarContrasena()
+        {
+            txtContrasena.UseSystemPasswordChar =
+                true;
+
+            ActualizarIconoContrasena();
+        }
+
+        private void ActualizarIconoContrasena()
+        {
+            bool contrasenaOculta =
+                txtContrasena.UseSystemPasswordChar;
+
+            btnMostrarContrasena.Values.Text =
+                string.Empty;
+
+            btnMostrarContrasena.Values.Image =
+                contrasenaOculta
+                    ? Iconos.Acciones.Ojo(
+                        Iconos.RolVisual.Secundario)
+                    : Iconos.Acciones.OjoCerrado(
+                        Iconos.RolVisual.Secundario);
+
+            btnMostrarContrasena.AccessibleName =
+                contrasenaOculta
+                    ? "Mantener presionado para mostrar la contraseña"
+                    : "Suelta para ocultar la contraseña";
         }
 
         private void ConfigurarEstilos()
@@ -192,14 +262,84 @@ namespace ControlAutobuses.Presentacion.Formularios
             txtContrasena.StateCommon.Border.Color2 =
                 PaletaColores.Borde;
 
-            EstilosBotones.AplicarSecundario(
-                btnMostrarContrasena);
+            EstilosBotones.AplicarSoloIcono(
+                btnMostrarContrasena,
+                PaletaColores.Superficie);
+
+            btnMostrarContrasena.Visible =
+                false;
+
+            AjustarBotonMostrarContrasena();
+
+            ActualizarIconoContrasena();
 
             EstilosBotones.AplicarPrincipal(
                 btnIniciarSesion);
 
             lblError.Visible =
                 false;
+        }
+
+        protected override void OnShown(
+            EventArgs e)
+        {
+            base.OnShown(e);
+
+            AjustarBotonMostrarContrasena();
+        }
+
+        private void AjustarBotonMostrarContrasena()
+        {
+            if (txtContrasena == null
+                ||
+                btnMostrarContrasena == null)
+            {
+                return;
+            }
+
+            int margenVertical =
+                Math.Max(
+                    1,
+                    txtContrasena.Height / 24);
+
+            int margenDerecho =
+                Math.Max(
+                    5,
+                    (int)Math.Round(
+                        txtContrasena.Height *
+                        0.12F));
+
+            int ladoBoton =
+                Math.Max(
+                    24,
+                    txtContrasena.Height -
+                    (margenVertical * 2));
+
+            btnMostrarContrasena.Width =
+                ladoBoton;
+
+            btnMostrarContrasena.Height =
+                ladoBoton;
+
+            btnMostrarContrasena.Left =
+                txtContrasena.Right -
+                ladoBoton -
+                margenDerecho;
+
+            btnMostrarContrasena.Top =
+                txtContrasena.Top +
+                margenVertical;
+
+            txtContrasena.StateCommon.Content.Padding =
+                new Padding(
+                    0,
+                    0,
+                    ladoBoton +
+                    margenDerecho +
+                    6,
+                    0);
+
+            btnMostrarContrasena.BringToFront();
         }
 
         private void MostrarError(string mensaje)

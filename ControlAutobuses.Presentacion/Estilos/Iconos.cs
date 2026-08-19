@@ -310,6 +310,24 @@ namespace ControlAutobuses.Presentacion.Estilos
                     Properties.Resources.IconoRestablecerContrasena,
                     rol);
             }
+
+            internal static Image Ojo(
+                RolVisual rol)
+            {
+                return ObtenerIconoAccion(
+                    "Ojo",
+                    Properties.Resources.IconoOjo,
+                    rol);
+            }
+
+            internal static Image OjoCerrado(
+                RolVisual rol)
+            {
+                return ObtenerIconoAccion(
+                    "OjoCerrado",
+                    Properties.Resources.IconoOjoCerrado,
+                    rol);
+            }
         }
 
         private static Image ObtenerIconoNavegacion(

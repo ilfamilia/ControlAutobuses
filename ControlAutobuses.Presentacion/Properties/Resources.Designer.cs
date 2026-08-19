@@ -243,6 +243,26 @@ namespace ControlAutobuses.Presentacion.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap IconoOjo {
+            get {
+                object obj = ResourceManager.GetObject("IconoOjo", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap IconoOjoCerrado {
+            get {
+                object obj = ResourceManager.GetObject("IconoOjoCerrado", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap IconoRestablecerContrasena {
             get {
                 object obj = ResourceManager.GetObject("IconoRestablecerContrasena", resourceCulture);

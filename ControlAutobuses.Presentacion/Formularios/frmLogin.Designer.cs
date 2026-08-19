@@ -392,7 +392,7 @@
                 "txtContrasena";
 
             this.txtContrasena.Size =
-                new System.Drawing.Size(270, 39);
+                new System.Drawing.Size(380, 39);
 
             this.txtContrasena.StateCommon.Border.Color1 =
                 System.Drawing.Color.FromArgb(
@@ -416,27 +416,42 @@
             this.txtContrasena.UseSystemPasswordChar =
                 true;
 
+            this.txtContrasena.TextChanged +=
+                new System.EventHandler(
+                    this.txtContrasena_TextChanged);
+
             // btnMostrarContrasena
             this.btnMostrarContrasena.Cursor =
                 System.Windows.Forms.Cursors.Hand;
 
             this.btnMostrarContrasena.Location =
-                new System.Drawing.Point(320, 258);
+                new System.Drawing.Point(382, 259);
 
             this.btnMostrarContrasena.Name =
                 "btnMostrarContrasena";
 
             this.btnMostrarContrasena.Size =
-                new System.Drawing.Size(100, 39);
+                new System.Drawing.Size(37, 37);
 
             this.btnMostrarContrasena.TabIndex = 2;
 
             this.btnMostrarContrasena.Values.Text =
-                "Mostrar";
+                "";
 
-            this.btnMostrarContrasena.Click +=
+            this.btnMostrarContrasena.Visible =
+                false;
+
+            this.btnMostrarContrasena.MouseDown +=
+                new System.Windows.Forms.MouseEventHandler(
+                    this.btnMostrarContrasena_MouseDown);
+
+            this.btnMostrarContrasena.MouseUp +=
+                new System.Windows.Forms.MouseEventHandler(
+                    this.btnMostrarContrasena_MouseUp);
+
+            this.btnMostrarContrasena.MouseLeave +=
                 new System.EventHandler(
-                    this.btnMostrarContrasena_Click);
+                    this.btnMostrarContrasena_MouseLeave);
 
             // lblError
             this.lblError.Font =

@@ -86,7 +86,7 @@
             this.pnlEncabezado.Name =
                 "pnlEncabezado";
             this.pnlEncabezado.Size =
-                new System.Drawing.Size(620, 92);
+                new System.Drawing.Size(620, 88);
             this.pnlEncabezado.TabIndex = 0;
 
             // lblTitulo
@@ -99,7 +99,7 @@
             this.lblTitulo.ForeColor =
                 System.Drawing.Color.White;
             this.lblTitulo.Location =
-                new System.Drawing.Point(28, 18);
+                new System.Drawing.Point(32, 16);
             this.lblTitulo.Name =
                 "lblTitulo";
             this.lblTitulo.Size =
@@ -120,7 +120,7 @@
                     208,
                     217);
             this.lblDescripcion.Location =
-                new System.Drawing.Point(31, 58);
+                new System.Drawing.Point(32, 54);
             this.lblDescripcion.Name =
                 "lblDescripcion";
             this.lblDescripcion.Size =
@@ -142,11 +142,11 @@
             this.pnlContenido.Dock =
                 System.Windows.Forms.DockStyle.Fill;
             this.pnlContenido.Location =
-                new System.Drawing.Point(0, 92);
+                new System.Drawing.Point(0, 88);
             this.pnlContenido.Name =
                 "pnlContenido";
             this.pnlContenido.Size =
-                new System.Drawing.Size(620, 384);
+                new System.Drawing.Size(620, 390);
             this.pnlContenido.TabIndex = 1;
 
             // pnlTarjeta
@@ -171,11 +171,11 @@
             this.pnlTarjeta.Controls.Add(
                 this.lblAutobus);
             this.pnlTarjeta.Location =
-                new System.Drawing.Point(28, 28);
+                new System.Drawing.Point(32, 20);
             this.pnlTarjeta.Name =
                 "pnlTarjeta";
             this.pnlTarjeta.Size =
-                new System.Drawing.Size(564, 274);
+                new System.Drawing.Size(556, 246);
             this.pnlTarjeta.TabIndex = 0;
 
             // lblAutobus
@@ -191,7 +191,7 @@
                     91,
                     115);
             this.lblAutobus.Location =
-                new System.Drawing.Point(22, 20);
+                new System.Drawing.Point(20, 18);
             this.lblAutobus.Name =
                 "lblAutobus";
             this.lblAutobus.Size =
@@ -212,7 +212,7 @@
                     13,
                     13);
             this.lblValorAutobus.Location =
-                new System.Drawing.Point(22, 42);
+                new System.Drawing.Point(20, 40);
             this.lblValorAutobus.Name =
                 "lblValorAutobus";
             this.lblValorAutobus.Size =
@@ -234,7 +234,7 @@
                     91,
                     115);
             this.lblPlaca.Location =
-                new System.Drawing.Point(302, 20);
+                new System.Drawing.Point(296, 18);
             this.lblPlaca.Name =
                 "lblPlaca";
             this.lblPlaca.Size =
@@ -255,7 +255,7 @@
                     13,
                     13);
             this.lblValorPlaca.Location =
-                new System.Drawing.Point(302, 42);
+                new System.Drawing.Point(296, 40);
             this.lblValorPlaca.Name =
                 "lblValorPlaca";
             this.lblValorPlaca.Size =
@@ -277,7 +277,7 @@
                     91,
                     115);
             this.lblEstadoActual.Location =
-                new System.Drawing.Point(22, 88);
+                new System.Drawing.Point(20, 78);
             this.lblEstadoActual.Name =
                 "lblEstadoActual";
             this.lblEstadoActual.Size =
@@ -299,7 +299,7 @@
                     13,
                     13);
             this.lblValorEstadoActual.Location =
-                new System.Drawing.Point(22, 111);
+                new System.Drawing.Point(20, 101);
             this.lblValorEstadoActual.Name =
                 "lblValorEstadoActual";
             this.lblValorEstadoActual.Size =
@@ -321,7 +321,7 @@
                     33,
                     61);
             this.lblNuevoEstado.Location =
-                new System.Drawing.Point(22, 156);
+                new System.Drawing.Point(20, 142);
             this.lblNuevoEstado.Name =
                 "lblNuevoEstado";
             this.lblNuevoEstado.Size =
@@ -340,11 +340,11 @@
             this.cmbEstado.FormattingEnabled =
                 true;
             this.cmbEstado.Location =
-                new System.Drawing.Point(26, 181);
+                new System.Drawing.Point(20, 168);
             this.cmbEstado.Name =
                 "cmbEstado";
             this.cmbEstado.Size =
-                new System.Drawing.Size(512, 31);
+                new System.Drawing.Size(516, 31);
             this.cmbEstado.TabIndex = 0;
             this.cmbEstado.SelectedIndexChanged +=
                 new System.EventHandler(
@@ -361,11 +361,11 @@
                     146,
                     166);
             this.lblAyudaEstado.Location =
-                new System.Drawing.Point(23, 220);
+                new System.Drawing.Point(20, 207);
             this.lblAyudaEstado.Name =
                 "lblAyudaEstado";
             this.lblAyudaEstado.Size =
-                new System.Drawing.Size(515, 42);
+                new System.Drawing.Size(516, 34);
             this.lblAyudaEstado.TabIndex = 8;
             this.lblAyudaEstado.Text =
                 "Selecciona el nuevo estado operativo.";
@@ -381,17 +381,17 @@
                     40,
                     40);
             this.lblError.Location =
-                new System.Drawing.Point(32, 316);
+                new System.Drawing.Point(32, 282);
             this.lblError.Name =
                 "lblError";
             this.lblError.Padding =
                 new System.Windows.Forms.Padding(
+                    12,
                     8,
-                    6,
-                    8,
-                    6);
+                    12,
+                    8);
             this.lblError.Size =
-                new System.Drawing.Size(556, 54);
+                new System.Drawing.Size(556, 44);
             this.lblError.TabIndex = 1;
             this.lblError.Text =
                 "Error";
@@ -408,20 +408,20 @@
             this.pnlAcciones.Dock =
                 System.Windows.Forms.DockStyle.Bottom;
             this.pnlAcciones.Location =
-                new System.Drawing.Point(0, 476);
+                new System.Drawing.Point(0, 478);
             this.pnlAcciones.Name =
                 "pnlAcciones";
             this.pnlAcciones.Size =
-                new System.Drawing.Size(620, 74);
+                new System.Drawing.Size(620, 72);
             this.pnlAcciones.TabIndex = 2;
 
             // btnCancelar
             this.btnCancelar.Location =
-                new System.Drawing.Point(318, 17);
+                new System.Drawing.Point(306, 16);
             this.btnCancelar.Name =
                 "btnCancelar";
             this.btnCancelar.Size =
-                new System.Drawing.Size(130, 40);
+                new System.Drawing.Size(120, 40);
             this.btnCancelar.TabIndex = 0;
             this.btnCancelar.Values.Text =
                 "Cancelar";
@@ -431,11 +431,11 @@
 
             // btnGuardar
             this.btnGuardar.Location =
-                new System.Drawing.Point(460, 17);
+                new System.Drawing.Point(438, 16);
             this.btnGuardar.Name =
                 "btnGuardar";
             this.btnGuardar.Size =
-                new System.Drawing.Size(132, 40);
+                new System.Drawing.Size(150, 40);
             this.btnGuardar.TabIndex = 1;
             this.btnGuardar.Values.Text =
                 "Guardar";

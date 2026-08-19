@@ -2,10 +2,10 @@
 using ControlAutobuses.Entidades.Entidades;
 using ControlAutobuses.Entidades.Enumeraciones;
 using ControlAutobuses.LogicaNegocio.Excepciones;
+using ControlAutobuses.Presentacion.Estilos;
 using Krypton.Toolkit;
 using System;
 using System.Data.SqlClient;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace ControlAutobuses.Presentacion.Dialogos
@@ -337,10 +337,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     "El autobús podrá utilizarse en nuevas asignaciones si cumple las demás condiciones de disponibilidad.";
 
                 lblAyudaEstado.ForeColor =
-                    Color.FromArgb(
-                        46,
-                        125,
-                        50);
+                    PaletaColores.Exito;
             }
             else if (cmbEstado.SelectedIndex == 1)
             {
@@ -348,10 +345,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     "Indica que el autobús se encuentra temporalmente en mantenimiento.";
 
                 lblAyudaEstado.ForeColor =
-                    Color.FromArgb(
-                        183,
-                        110,
-                        0);
+                    PaletaColores.Advertencia;
             }
             else if (cmbEstado.SelectedIndex == 2)
             {
@@ -359,10 +353,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     "Indica que el autobús está fuera de servicio y no está disponible para asignaciones.";
 
                 lblAyudaEstado.ForeColor =
-                    Color.FromArgb(
-                        198,
-                        40,
-                        40);
+                    PaletaColores.Error;
             }
             else
             {
@@ -370,10 +361,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     "Selecciona el nuevo estado operativo.";
 
                 lblAyudaEstado.ForeColor =
-                    Color.FromArgb(
-                        123,
-                        146,
-                        166);
+                    PaletaColores.TextoDeshabilitado;
             }
         }
 
@@ -382,10 +370,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
             if (_autobusActual == null)
             {
                 lblValorEstadoActual.ForeColor =
-                    Color.FromArgb(
-                        13,
-                        13,
-                        13);
+                    PaletaColores.TextoPrincipal;
 
                 return;
             }
@@ -396,10 +381,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     StringComparison.OrdinalIgnoreCase))
             {
                 lblValorEstadoActual.ForeColor =
-                    Color.FromArgb(
-                        46,
-                        125,
-                        50);
+                    PaletaColores.Exito;
             }
             else if (string.Equals(
                     _autobusActual.Estado,
@@ -407,18 +389,12 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     StringComparison.OrdinalIgnoreCase))
             {
                 lblValorEstadoActual.ForeColor =
-                    Color.FromArgb(
-                        183,
-                        110,
-                        0);
+                    PaletaColores.Advertencia;
             }
             else
             {
                 lblValorEstadoActual.ForeColor =
-                    Color.FromArgb(
-                        198,
-                        40,
-                        40);
+                    PaletaColores.Error;
             }
         }
 
@@ -469,26 +445,47 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
         private void ConfigurarEstilos()
         {
-            ConfigurarBotonPrincipal(
-                btnGuardar);
+            BackColor =
+                PaletaColores.FondoAplicacion;
 
-            ConfigurarBotonSecundario(
-                btnCancelar);
+            pnlEncabezado.BackColor =
+                PaletaColores.Navy;
 
             pnlContenido.BackColor =
-                Color.FromArgb(
-                    242,
-                    242,
-                    242);
+                PaletaColores.FondoAplicacion;
 
             pnlTarjeta.BackColor =
-                Color.White;
+                PaletaColores.Superficie;
+
+            pnlAcciones.BackColor =
+                PaletaColores.Superficie;
+
+            lblTitulo.ForeColor =
+                PaletaColores.TextoSobreOscuro;
+
+            lblDescripcion.ForeColor =
+                PaletaColores.Borde;
+
+            lblNuevoEstado.ForeColor =
+                PaletaColores.Navy;
 
             lblAyudaEstado.ForeColor =
-                Color.FromArgb(
-                    123,
-                    146,
-                    166);
+                PaletaColores.TextoDeshabilitado;
+
+            lblError.BackColor =
+                PaletaColores.FondoError;
+
+            lblError.ForeColor =
+                PaletaColores.Error;
+
+            EstilosBotones.AplicarPrincipal(
+                btnGuardar);
+
+            EstilosBotones.AplicarSecundario(
+                btnCancelar);
+
+            lblError.Visible =
+                false;
         }
 
         private static string FormatearAutobus(
@@ -520,108 +517,6 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 estado)
                     ? "—"
                     : estado;
-        }
-
-        private static void ConfigurarBotonPrincipal(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            boton.StateCommon.Back.Color2 =
-                Color.FromArgb(
-                    252,
-                    163,
-                    17);
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                0;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    13,
-                    13,
-                    13);
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    232,
-                    146,
-                    0);
-
-            boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    232,
-                    146,
-                    0);
-        }
-
-        private static void ConfigurarBotonSecundario(
-            KryptonButton boton)
-        {
-            boton.Cursor =
-                Cursors.Hand;
-
-            boton.StateCommon.Back.Color1 =
-                Color.White;
-
-            boton.StateCommon.Back.Color2 =
-                Color.White;
-
-            boton.StateCommon.Border.Color1 =
-                Color.FromArgb(
-                    197,
-                    208,
-                    217);
-
-            boton.StateCommon.Border.Rounding =
-                8F;
-
-            boton.StateCommon.Border.Width =
-                1;
-
-            boton.StateCommon.Content
-                .ShortText.Color1 =
-                Color.FromArgb(
-                    20,
-                    33,
-                    61);
-
-            boton.StateCommon.Content
-                .ShortText.Font =
-                new Font(
-                    "Segoe UI Semibold",
-                    9F,
-                    FontStyle.Bold);
-
-            boton.StateTracking.Back.Color1 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
-
-            boton.StateTracking.Back.Color2 =
-                Color.FromArgb(
-                    229,
-                    229,
-                    229);
         }
 
         private void MostrarError(

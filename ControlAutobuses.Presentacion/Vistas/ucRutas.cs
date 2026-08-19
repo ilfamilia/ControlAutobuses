@@ -826,7 +826,11 @@ namespace ControlAutobuses.Presentacion.Vistas
             dgvRutas.ColumnHeadersBorderStyle =
                 DataGridViewHeaderBorderStyle.None;
 
-            dgvRutas.ColumnHeadersHeight = 44;
+            dgvRutas.ColumnHeadersHeightSizeMode =
+                DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+
+            dgvRutas.ColumnHeadersHeight =
+                44;
             dgvRutas.EnableHeadersVisualStyles = false;
 
             dgvRutas.GridColor =

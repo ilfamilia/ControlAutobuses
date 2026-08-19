@@ -1221,7 +1221,11 @@ namespace ControlAutobuses.Presentacion.Vistas
             dgvUsuarios.ColumnHeadersBorderStyle =
                 DataGridViewHeaderBorderStyle.None;
 
-            dgvUsuarios.ColumnHeadersHeight = 44;
+            dgvUsuarios.ColumnHeadersHeightSizeMode =
+                DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+
+            dgvUsuarios.ColumnHeadersHeight =
+                44;
             dgvUsuarios.EnableHeadersVisualStyles = false;
 
             dgvUsuarios.GridColor =

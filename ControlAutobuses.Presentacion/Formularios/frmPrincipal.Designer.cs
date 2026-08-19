@@ -813,7 +813,7 @@
                 "pnlContenido";
 
             this.pnlContenido.Padding =
-                new System.Windows.Forms.Padding(24);
+                new System.Windows.Forms.Padding(0);
 
             this.pnlContenido.Size =
                 new System.Drawing.Size(1040, 590);

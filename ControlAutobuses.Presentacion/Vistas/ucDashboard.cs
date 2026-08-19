@@ -300,42 +300,42 @@ namespace ControlAutobuses.Presentacion.Vistas
                 CrearColumna(
                     "Chofer",
                     "Chofer",
-                    18F,
+                    17F,
                     DataGridViewContentAlignment.MiddleLeft));
 
             dgvAsignaciones.Columns.Add(
                 CrearColumna(
-                    "Autobus",
-                    "Autobús",
-                    13F,
-                    DataGridViewContentAlignment.MiddleLeft));
-
-            dgvAsignaciones.Columns.Add(
-                CrearColumna(
-                    "Ruta",
-                    "Ruta",
-                    21F,
-                    DataGridViewContentAlignment.MiddleLeft));
-
-            dgvAsignaciones.Columns.Add(
-                CrearColumna(
-                    "Estado",
-                    "Estado",
+                    "Placa",
+                    "Placa",
                     12F,
+                    DataGridViewContentAlignment.MiddleLeft));
+
+            dgvAsignaciones.Columns.Add(
+                CrearColumna(
+                    "Ruta",
+                    "Ruta",
+                    25F,
+                    DataGridViewContentAlignment.MiddleLeft));
+
+            dgvAsignaciones.Columns.Add(
+                CrearColumna(
+                    "Estado",
+                    "Estado",
+                    11F,
                     DataGridViewContentAlignment.MiddleCenter));
 
             dgvAsignaciones.Columns.Add(
                 CrearColumna(
                     "Inicio",
                     "Inicio",
-                    18F,
+                    17.5F,
                     DataGridViewContentAlignment.MiddleCenter));
 
             dgvAsignaciones.Columns.Add(
                 CrearColumna(
                     "Fin",
                     "Fin",
-                    18F,
+                    17.5F,
                     DataGridViewContentAlignment.MiddleCenter));
 
             dgvAutobuses.Columns.Clear();
@@ -344,28 +344,28 @@ namespace ControlAutobuses.Presentacion.Vistas
                 CrearColumna(
                     "Autobus",
                     "Autobús",
-                    29F,
+                    26F,
                     DataGridViewContentAlignment.MiddleLeft));
 
             dgvAutobuses.Columns.Add(
                 CrearColumna(
                     "Placa",
                     "Placa",
-                    18F,
+                    16F,
                     DataGridViewContentAlignment.MiddleCenter));
 
             dgvAutobuses.Columns.Add(
                 CrearColumna(
                     "Estado",
                     "Estado",
-                    25F,
+                    22F,
                     DataGridViewContentAlignment.MiddleCenter));
 
             dgvAutobuses.Columns.Add(
                 CrearColumna(
                     "Motivo",
                     "Motivo",
-                    28F,
+                    36F,
                     DataGridViewContentAlignment.MiddleLeft));
 
             dgvAsignaciones.CellFormatting +=
@@ -396,7 +396,17 @@ namespace ControlAutobuses.Presentacion.Vistas
             tabla.ColumnHeadersBorderStyle =
                 DataGridViewHeaderBorderStyle.None;
 
-            tabla.ColumnHeadersHeight = 42;
+            tabla.ColumnHeadersHeightSizeMode =
+
+
+                DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+
+
+
+            tabla.ColumnHeadersHeight =
+
+
+                44;
 
             tabla.EnableHeadersVisualStyles = false;
 
@@ -406,7 +416,7 @@ namespace ControlAutobuses.Presentacion.Vistas
             tabla.MultiSelect = false;
             tabla.ReadOnly = true;
             tabla.RowHeadersVisible = false;
-            tabla.RowTemplate.Height = 44;
+            tabla.RowTemplate.Height = 46;
 
             tabla.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;
@@ -566,6 +576,17 @@ namespace ControlAutobuses.Presentacion.Vistas
             }
             else if (string.Equals(
                     estado,
+                    "Finalizada",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                estilo.BackColor =
+                    PaletaColores.FondoInformativo;
+
+                estilo.ForeColor =
+                    PaletaColores.TextoSecundario;
+            }
+            else if (string.Equals(
+                    estado,
                     "Mantenimiento",
                     StringComparison.OrdinalIgnoreCase))
             {
@@ -721,12 +742,12 @@ namespace ControlAutobuses.Presentacion.Vistas
             tlpSecciones.ColumnStyles.Add(
                 new ColumnStyle(
                     SizeType.Percent,
-                    60F));
+                    62F));
 
             tlpSecciones.ColumnStyles.Add(
                 new ColumnStyle(
                     SizeType.Percent,
-                    40F));
+                    38F));
 
             tlpSecciones.RowStyles.Add(
                 new RowStyle(

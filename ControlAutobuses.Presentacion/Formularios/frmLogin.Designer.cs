@@ -17,6 +17,7 @@
         private void InitializeComponent()
         {
             this.pnlMarca = new System.Windows.Forms.Panel();
+            this.picLogo = new System.Windows.Forms.PictureBox();
             this.lblMarcaSubtitulo = new System.Windows.Forms.Label();
             this.lblMarcaTitulo = new System.Windows.Forms.Label();
             this.lblMarcaSistema = new System.Windows.Forms.Label();
@@ -52,6 +53,7 @@
                 new System.Windows.Forms.Label();
 
             this.pnlMarca.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.pnlContenido.SuspendLayout();
             this.pnlTarjeta.SuspendLayout();
             this.SuspendLayout();
@@ -62,6 +64,9 @@
                     20,
                     33,
                     61);
+
+            this.pnlMarca.Controls.Add(
+                this.picLogo);
 
             this.pnlMarca.Controls.Add(
                 this.lblMarcaSubtitulo);
@@ -85,6 +90,25 @@
 
             this.pnlMarca.TabIndex = 0;
 
+            // picLogo
+            this.picLogo.BackColor =
+                System.Drawing.Color.Transparent;
+
+            this.picLogo.Location =
+                new System.Drawing.Point(122, 96);
+
+            this.picLogo.Name =
+                "picLogo";
+
+            this.picLogo.Size =
+                new System.Drawing.Size(96, 96);
+
+            this.picLogo.SizeMode =
+                System.Windows.Forms.PictureBoxSizeMode.Zoom;
+
+            this.picLogo.TabIndex = 0;
+            this.picLogo.TabStop = false;
+
             // lblMarcaSistema
             this.lblMarcaSistema.AutoSize = true;
 
@@ -101,7 +125,7 @@
                     17);
 
             this.lblMarcaSistema.Location =
-                new System.Drawing.Point(42, 198);
+                new System.Drawing.Point(42, 210);
 
             this.lblMarcaSistema.Name =
                 "lblMarcaSistema";
@@ -123,7 +147,7 @@
                 System.Drawing.Color.White;
 
             this.lblMarcaTitulo.Location =
-                new System.Drawing.Point(38, 228);
+                new System.Drawing.Point(38, 242);
 
             this.lblMarcaTitulo.Name =
                 "lblMarcaTitulo";
@@ -147,7 +171,7 @@
                     217);
 
             this.lblMarcaSubtitulo.Location =
-                new System.Drawing.Point(42, 340);
+                new System.Drawing.Point(42, 354);
 
             this.lblMarcaSubtitulo.Name =
                 "lblMarcaSubtitulo";
@@ -525,6 +549,7 @@
 
             this.pnlMarca.ResumeLayout(false);
             this.pnlMarca.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
 
             this.pnlContenido.ResumeLayout(false);
 
@@ -535,6 +560,7 @@
         }
 
         private System.Windows.Forms.Panel pnlMarca;
+        private System.Windows.Forms.PictureBox picLogo;
         private System.Windows.Forms.Label lblMarcaSistema;
         private System.Windows.Forms.Label lblMarcaTitulo;
         private System.Windows.Forms.Label lblMarcaSubtitulo;

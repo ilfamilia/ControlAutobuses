@@ -40,6 +40,9 @@
             this.pnlSidebar =
                 new System.Windows.Forms.Panel();
 
+            this.picLogo =
+                new System.Windows.Forms.PictureBox();
+
             this.lblMarca =
                 new System.Windows.Forms.Label();
 
@@ -90,6 +93,7 @@
 
             this.pnlBarraTitulo.SuspendLayout();
             this.pnlSidebar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.pnlPrincipal.SuspendLayout();
             this.pnlEncabezadoVista.SuspendLayout();
             this.pnlContenido.SuspendLayout();
@@ -410,6 +414,9 @@
                     61);
 
             this.pnlSidebar.Controls.Add(
+                this.picLogo);
+
+            this.pnlSidebar.Controls.Add(
                 this.lblMarca);
 
             this.pnlSidebar.Controls.Add(
@@ -450,6 +457,28 @@
 
             this.pnlSidebar.TabIndex = 1;
 
+            // picLogo
+            this.picLogo.BackColor =
+                System.Drawing.Color.Transparent;
+
+            this.picLogo.Location =
+                new System.Drawing.Point(20, 24);
+
+            this.picLogo.Name =
+                "picLogo";
+
+            this.picLogo.Size =
+                new System.Drawing.Size(32, 32);
+
+            this.picLogo.SizeMode =
+                System.Windows.Forms.PictureBoxSizeMode.Zoom;
+
+            this.picLogo.TabIndex =
+                0;
+
+            this.picLogo.TabStop =
+                false;
+
             // lblMarca
             this.lblMarca.Font =
                 new System.Drawing.Font(
@@ -464,13 +493,13 @@
                     17);
 
             this.lblMarca.Location =
-                new System.Drawing.Point(20, 24);
+                new System.Drawing.Point(60, 24);
 
             this.lblMarca.Name =
                 "lblMarca";
 
             this.lblMarca.Size =
-                new System.Drawing.Size(195, 38);
+                new System.Drawing.Size(155, 38);
 
             this.lblMarca.Text =
                 "AUTOBUSES";
@@ -865,6 +894,7 @@
 
             this.pnlSidebar.ResumeLayout(false);
             this.pnlSidebar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
 
             this.pnlPrincipal.ResumeLayout(false);
 
@@ -886,6 +916,7 @@
         private Krypton.Toolkit.KryptonButton btnCerrar;
 
         private System.Windows.Forms.Panel pnlSidebar;
+        private System.Windows.Forms.PictureBox picLogo;
         private System.Windows.Forms.Label lblMarca;
 
         private Krypton.Toolkit.KryptonButton btnDashboard;

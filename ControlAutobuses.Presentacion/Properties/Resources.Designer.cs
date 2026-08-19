@@ -71,6 +71,16 @@ namespace ControlAutobuses.Presentacion.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
+        /// </summary>
+        internal static System.Drawing.Icon IconoAplicacion {
+            get {
+                object obj = ResourceManager.GetObject("IconoAplicacion", resourceCulture);
+                return ((System.Drawing.Icon)(obj));
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap IconoAsignaciones {
@@ -266,6 +276,16 @@ namespace ControlAutobuses.Presentacion.Properties {
         internal static System.Drawing.Bitmap IconoUsuarios {
             get {
                 object obj = ResourceManager.GetObject("IconoUsuarios", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap LogoAplicacion {
+            get {
+                object obj = ResourceManager.GetObject("LogoAplicacion", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

@@ -63,6 +63,12 @@ namespace ControlAutobuses.Presentacion.Formularios
 
         private void ConfigurarEstilos()
         {
+            Icon =
+                Properties.Resources.IconoAplicacion;
+
+            picLogo.Image =
+                Properties.Resources.LogoAplicacion;
+
             BackColor =
                 PaletaColores.FondoAplicacion;
 

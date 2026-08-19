@@ -87,6 +87,7 @@ namespace ControlAutobuses.Presentacion.Formularios
         public frmPrincipal()
         {
             InitializeComponent();
+            ConfigurarBranding();
             ConfigurarBarraTitulo();
             ConfigurarBotonesNavegacion();
             ConfigurarBotonesVentana();
@@ -322,37 +323,41 @@ namespace ControlAutobuses.Presentacion.Formularios
 
         private void ActualizarMarcaSidebar()
         {
+            picLogo.Visible =
+                true;
+
             if (_sidebarCompacto)
             {
-                lblMarca.Text =
-                    "CA";
-
-                lblMarca.Location =
+                picLogo.Location =
                     new Point(
-                        0,
+                        (AnchoSidebarCompacto -
+                         picLogo.Width) / 2,
                         24);
 
-                lblMarca.Size =
-                    new Size(
-                        AnchoSidebarCompacto,
-                        38);
-
-                lblMarca.TextAlign =
-                    ContentAlignment.MiddleCenter;
+                lblMarca.Visible =
+                    false;
             }
             else
             {
+                picLogo.Location =
+                    new Point(
+                        20,
+                        24);
+
+                lblMarca.Visible =
+                    true;
+
                 lblMarca.Text =
                     "AUTOBUSES";
 
                 lblMarca.Location =
                     new Point(
-                        20,
+                        60,
                         24);
 
                 lblMarca.Size =
                     new Size(
-                        195,
+                        155,
                         38);
 
                 lblMarca.TextAlign =
@@ -1112,6 +1117,15 @@ namespace ControlAutobuses.Presentacion.Formularios
                         Cursors.SizeNESW;
                     break;
             }
+        }
+
+        private void ConfigurarBranding()
+        {
+            Icon =
+                Properties.Resources.IconoAplicacion;
+
+            picLogo.Image =
+                Properties.Resources.LogoAplicacion;
         }
 
         private void ConfigurarBarraTitulo()

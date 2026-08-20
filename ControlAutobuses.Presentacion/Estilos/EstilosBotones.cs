@@ -78,7 +78,7 @@ namespace ControlAutobuses.Presentacion.Estilos
                 0;
 
             boton.StateTracking.Border.DrawBorders =
-                PaletteDrawBorders.None;
+                PaletteDrawBorders.All;
 
             boton.StateTracking.Content
                 .ShortText.Color1 =
@@ -107,7 +107,7 @@ namespace ControlAutobuses.Presentacion.Estilos
                 0;
 
             boton.StatePressed.Border.DrawBorders =
-                PaletteDrawBorders.None;
+                PaletteDrawBorders.All;
 
             boton.StatePressed.Content
                 .ShortText.Color1 =

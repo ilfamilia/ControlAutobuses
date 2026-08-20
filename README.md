@@ -149,33 +149,33 @@ Dashboard
 ```
 
 
-# Capturas de pantalla
+## Capturas de pantalla
 
-## Inicio de sesión
+### Inicio de sesión
 
 <img src="imagenes/login.png" alt="Inicio de sesión" width="800">
 
-## Dashboard
+### Dashboard
 
 <img src="imagenes/dashboard.png" alt="Dashboard" width="800">
 
-## Choferes
+### Choferes
 
 <img src="imagenes/choferes.png" alt="Gestión de choferes" width="800">
 
-## Autobuses
+### Autobuses
 
 <img src="imagenes/autobuses.png" alt="Gestión de autobuses" width="800">
 
-## Rutas
+### Rutas
 
 <img src="imagenes/rutas.png" alt="Gestión de rutas" width="800">
 
-## Asignaciones
+### Asignaciones
 
 <img src="imagenes/asignaciones.png" alt="Gestión de asignaciones" width="800">
 
-## Usuarios
+### Usuarios
 
 <img src="imagenes/usuarios.png" alt="Gestión de usuarios" width="800">
 

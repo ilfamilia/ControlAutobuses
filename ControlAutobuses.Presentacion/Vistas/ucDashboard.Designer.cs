@@ -31,6 +31,9 @@
             this.pnlCardChoferes =
                 new System.Windows.Forms.Panel();
 
+            this.picIconoChoferes =
+                new System.Windows.Forms.PictureBox();
+
             this.lblTituloChoferes =
                 new System.Windows.Forms.Label();
 
@@ -42,6 +45,9 @@
 
             this.pnlCardAutobuses =
                 new System.Windows.Forms.Panel();
+
+            this.picIconoAutobuses =
+                new System.Windows.Forms.PictureBox();
 
             this.lblTituloAutobuses =
                 new System.Windows.Forms.Label();
@@ -55,6 +61,9 @@
             this.pnlCardRutas =
                 new System.Windows.Forms.Panel();
 
+            this.picIconoRutas =
+                new System.Windows.Forms.PictureBox();
+
             this.lblTituloRutas =
                 new System.Windows.Forms.Label();
 
@@ -66,6 +75,9 @@
 
             this.pnlCardAsignaciones =
                 new System.Windows.Forms.Panel();
+
+            this.picIconoAsignaciones =
+                new System.Windows.Forms.PictureBox();
 
             this.lblTituloAsignacionesActivas =
                 new System.Windows.Forms.Label();
@@ -108,9 +120,20 @@
             this.tlpIndicadores.SuspendLayout();
 
             this.pnlCardChoferes.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)
+                (this.picIconoChoferes)).BeginInit();
+
             this.pnlCardAutobuses.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)
+                (this.picIconoAutobuses)).BeginInit();
+
             this.pnlCardRutas.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)
+                (this.picIconoRutas)).BeginInit();
+
             this.pnlCardAsignaciones.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)
+                (this.picIconoAsignaciones)).BeginInit();
 
             this.tlpSecciones.SuspendLayout();
 
@@ -263,6 +286,9 @@
 
             // pnlCardChoferes
             this.pnlCardChoferes.Controls.Add(
+                this.picIconoChoferes);
+
+            this.pnlCardChoferes.Controls.Add(
                 this.lblTituloChoferes);
 
             this.pnlCardChoferes.Controls.Add(
@@ -284,7 +310,39 @@
             this.pnlCardChoferes.Name =
                 "pnlCardChoferes";
 
+            this.pnlCardChoferes.Size =
+                new System.Drawing.Size(
+                    229,
+                    142);
+
             this.pnlCardChoferes.TabIndex = 0;
+
+            // picIconoChoferes
+            this.picIconoChoferes.Anchor =
+                System.Windows.Forms.AnchorStyles.Top |
+                System.Windows.Forms.AnchorStyles.Right;
+
+            this.picIconoChoferes.Location =
+                new System.Drawing.Point(
+                    183,
+                    18);
+
+            this.picIconoChoferes.Name =
+                "picIconoChoferes";
+
+            this.picIconoChoferes.Size =
+                new System.Drawing.Size(
+                    28,
+                    28);
+
+            this.picIconoChoferes.SizeMode =
+                System.Windows.Forms.PictureBoxSizeMode.Zoom;
+
+            this.picIconoChoferes.TabIndex =
+                3;
+
+            this.picIconoChoferes.TabStop =
+                false;
 
             // lblTituloChoferes
             this.lblTituloChoferes.AutoSize = true;
@@ -332,7 +390,7 @@
                 "lblValorChoferes";
 
             this.lblValorChoferes.Text =
-                "0 / 0";
+                "0 de 0";
 
             // lblDetalleChoferes
             this.lblDetalleChoferes.AutoSize = true;
@@ -359,6 +417,9 @@
 
             // pnlCardAutobuses
             this.pnlCardAutobuses.Controls.Add(
+                this.picIconoAutobuses);
+
+            this.pnlCardAutobuses.Controls.Add(
                 this.lblTituloAutobuses);
 
             this.pnlCardAutobuses.Controls.Add(
@@ -380,7 +441,39 @@
             this.pnlCardAutobuses.Name =
                 "pnlCardAutobuses";
 
+            this.pnlCardAutobuses.Size =
+                new System.Drawing.Size(
+                    229,
+                    142);
+
             this.pnlCardAutobuses.TabIndex = 1;
+
+            // picIconoAutobuses
+            this.picIconoAutobuses.Anchor =
+                System.Windows.Forms.AnchorStyles.Top |
+                System.Windows.Forms.AnchorStyles.Right;
+
+            this.picIconoAutobuses.Location =
+                new System.Drawing.Point(
+                    183,
+                    18);
+
+            this.picIconoAutobuses.Name =
+                "picIconoAutobuses";
+
+            this.picIconoAutobuses.Size =
+                new System.Drawing.Size(
+                    28,
+                    28);
+
+            this.picIconoAutobuses.SizeMode =
+                System.Windows.Forms.PictureBoxSizeMode.Zoom;
+
+            this.picIconoAutobuses.TabIndex =
+                3;
+
+            this.picIconoAutobuses.TabStop =
+                false;
 
             // lblTituloAutobuses
             this.lblTituloAutobuses.AutoSize = true;
@@ -428,7 +521,7 @@
                 "lblValorAutobuses";
 
             this.lblValorAutobuses.Text =
-                "0 / 0";
+                "0 de 0";
 
             // lblDetalleAutobuses
             this.lblDetalleAutobuses.AutoSize = true;
@@ -455,6 +548,9 @@
 
             // pnlCardRutas
             this.pnlCardRutas.Controls.Add(
+                this.picIconoRutas);
+
+            this.pnlCardRutas.Controls.Add(
                 this.lblTituloRutas);
 
             this.pnlCardRutas.Controls.Add(
@@ -476,7 +572,39 @@
             this.pnlCardRutas.Name =
                 "pnlCardRutas";
 
+            this.pnlCardRutas.Size =
+                new System.Drawing.Size(
+                    229,
+                    142);
+
             this.pnlCardRutas.TabIndex = 2;
+
+            // picIconoRutas
+            this.picIconoRutas.Anchor =
+                System.Windows.Forms.AnchorStyles.Top |
+                System.Windows.Forms.AnchorStyles.Right;
+
+            this.picIconoRutas.Location =
+                new System.Drawing.Point(
+                    183,
+                    18);
+
+            this.picIconoRutas.Name =
+                "picIconoRutas";
+
+            this.picIconoRutas.Size =
+                new System.Drawing.Size(
+                    28,
+                    28);
+
+            this.picIconoRutas.SizeMode =
+                System.Windows.Forms.PictureBoxSizeMode.Zoom;
+
+            this.picIconoRutas.TabIndex =
+                3;
+
+            this.picIconoRutas.TabStop =
+                false;
 
             // lblTituloRutas
             this.lblTituloRutas.AutoSize = true;
@@ -524,7 +652,7 @@
                 "lblValorRutas";
 
             this.lblValorRutas.Text =
-                "0 / 0";
+                "0 de 0";
 
             // lblDetalleRutas
             this.lblDetalleRutas.AutoSize = true;
@@ -551,6 +679,9 @@
 
             // pnlCardAsignaciones
             this.pnlCardAsignaciones.Controls.Add(
+                this.picIconoAsignaciones);
+
+            this.pnlCardAsignaciones.Controls.Add(
                 this.lblTituloAsignacionesActivas);
 
             this.pnlCardAsignaciones.Controls.Add(
@@ -572,7 +703,39 @@
             this.pnlCardAsignaciones.Name =
                 "pnlCardAsignaciones";
 
+            this.pnlCardAsignaciones.Size =
+                new System.Drawing.Size(
+                    229,
+                    142);
+
             this.pnlCardAsignaciones.TabIndex = 3;
+
+            // picIconoAsignaciones
+            this.picIconoAsignaciones.Anchor =
+                System.Windows.Forms.AnchorStyles.Top |
+                System.Windows.Forms.AnchorStyles.Right;
+
+            this.picIconoAsignaciones.Location =
+                new System.Drawing.Point(
+                    183,
+                    18);
+
+            this.picIconoAsignaciones.Name =
+                "picIconoAsignaciones";
+
+            this.picIconoAsignaciones.Size =
+                new System.Drawing.Size(
+                    28,
+                    28);
+
+            this.picIconoAsignaciones.SizeMode =
+                System.Windows.Forms.PictureBoxSizeMode.Zoom;
+
+            this.picIconoAsignaciones.TabIndex =
+                3;
+
+            this.picIconoAsignaciones.TabStop =
+                false;
 
             // lblTituloAsignacionesActivas
             this.lblTituloAsignacionesActivas.AutoSize = true;
@@ -934,14 +1097,26 @@
 
             this.tlpIndicadores.ResumeLayout(false);
 
+            ((System.ComponentModel.ISupportInitialize)
+                (this.picIconoChoferes)).EndInit();
+
             this.pnlCardChoferes.ResumeLayout(false);
             this.pnlCardChoferes.PerformLayout();
+
+            ((System.ComponentModel.ISupportInitialize)
+                (this.picIconoAutobuses)).EndInit();
 
             this.pnlCardAutobuses.ResumeLayout(false);
             this.pnlCardAutobuses.PerformLayout();
 
+            ((System.ComponentModel.ISupportInitialize)
+                (this.picIconoRutas)).EndInit();
+
             this.pnlCardRutas.ResumeLayout(false);
             this.pnlCardRutas.PerformLayout();
+
+            ((System.ComponentModel.ISupportInitialize)
+                (this.picIconoAsignaciones)).EndInit();
 
             this.pnlCardAsignaciones.ResumeLayout(false);
             this.pnlCardAsignaciones.PerformLayout();
@@ -969,21 +1144,25 @@
         private System.Windows.Forms.TableLayoutPanel tlpIndicadores;
 
         private System.Windows.Forms.Panel pnlCardChoferes;
+        private System.Windows.Forms.PictureBox picIconoChoferes;
         private System.Windows.Forms.Label lblTituloChoferes;
         private System.Windows.Forms.Label lblValorChoferes;
         private System.Windows.Forms.Label lblDetalleChoferes;
 
         private System.Windows.Forms.Panel pnlCardAutobuses;
+        private System.Windows.Forms.PictureBox picIconoAutobuses;
         private System.Windows.Forms.Label lblTituloAutobuses;
         private System.Windows.Forms.Label lblValorAutobuses;
         private System.Windows.Forms.Label lblDetalleAutobuses;
 
         private System.Windows.Forms.Panel pnlCardRutas;
+        private System.Windows.Forms.PictureBox picIconoRutas;
         private System.Windows.Forms.Label lblTituloRutas;
         private System.Windows.Forms.Label lblValorRutas;
         private System.Windows.Forms.Label lblDetalleRutas;
 
         private System.Windows.Forms.Panel pnlCardAsignaciones;
+        private System.Windows.Forms.PictureBox picIconoAsignaciones;
         private System.Windows.Forms.Label lblTituloAsignacionesActivas;
         private System.Windows.Forms.Label lblValorAsignaciones;
         private System.Windows.Forms.Label lblDetalleAsignaciones;

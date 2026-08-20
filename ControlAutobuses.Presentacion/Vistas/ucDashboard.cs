@@ -307,6 +307,18 @@ namespace ControlAutobuses.Presentacion.Vistas
                 Iconos.Acciones.Actualizar(
                     Iconos.RolVisual.Secundario);
 
+            picIconoChoferes.Image =
+                Iconos.Dashboard.Choferes;
+
+            picIconoAutobuses.Image =
+                Iconos.Dashboard.Autobuses;
+
+            picIconoRutas.Image =
+                Iconos.Dashboard.Rutas;
+
+            picIconoAsignaciones.Image =
+                Iconos.Dashboard.Asignaciones;
+
             pnlCardChoferes.BackColor = PaletaColores.Superficie;
             pnlCardAutobuses.BackColor = PaletaColores.Superficie;
             pnlCardRutas.BackColor = PaletaColores.Superficie;
@@ -834,7 +846,7 @@ namespace ControlAutobuses.Presentacion.Vistas
             int total)
         {
             return string.Format(
-                "{0} / {1}",
+                "{0} de {1}",
                 disponibles,
                 total);
         }

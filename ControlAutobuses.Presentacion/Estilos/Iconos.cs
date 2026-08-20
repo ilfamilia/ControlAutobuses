@@ -19,6 +19,10 @@ namespace ControlAutobuses.Presentacion.Estilos
             _cacheVentana =
                 new Dictionary<string, Image>();
 
+        private static readonly Dictionary<string, Image>
+            _cacheDashboard =
+                new Dictionary<string, Image>();
+
         private static readonly object
             _bloqueoCacheAcciones =
                 new object();
@@ -29,6 +33,10 @@ namespace ControlAutobuses.Presentacion.Estilos
 
         private static readonly object
             _bloqueoCacheVentana =
+                new object();
+
+        private static readonly object
+            _bloqueoCacheDashboard =
                 new object();
 
         private enum EstadoIconoNavegacion
@@ -197,6 +205,49 @@ namespace ControlAutobuses.Presentacion.Estilos
                         "CerrarSesion",
                         Properties.Resources.IconoCerrarSesion,
                         EstadoIconoNavegacion.Normal);
+                }
+            }
+        }
+
+        internal static class Dashboard
+        {
+            internal static Image Choferes
+            {
+                get
+                {
+                    return ObtenerIconoDashboard(
+                        "Choferes",
+                        Properties.Resources.IconoChoferes);
+                }
+            }
+
+            internal static Image Autobuses
+            {
+                get
+                {
+                    return ObtenerIconoDashboard(
+                        "Autobuses",
+                        Properties.Resources.IconoAutobuses);
+                }
+            }
+
+            internal static Image Rutas
+            {
+                get
+                {
+                    return ObtenerIconoDashboard(
+                        "Rutas",
+                        Properties.Resources.IconoRutas);
+                }
+            }
+
+            internal static Image Asignaciones
+            {
+                get
+                {
+                    return ObtenerIconoDashboard(
+                        "Asignaciones",
+                        Properties.Resources.IconoAsignaciones);
                 }
             }
         }
@@ -384,6 +435,34 @@ namespace ControlAutobuses.Presentacion.Estilos
 
                 _cacheNavegacion.Add(
                     clave,
+                    icono);
+
+                return icono;
+            }
+        }
+
+        private static Image ObtenerIconoDashboard(
+            string nombre,
+            Image iconoMaestro)
+        {
+            lock (_bloqueoCacheDashboard)
+            {
+                Image iconoCacheado;
+
+                if (_cacheDashboard.TryGetValue(
+                        nombre,
+                        out iconoCacheado))
+                {
+                    return iconoCacheado;
+                }
+
+                Image icono =
+                    Recolorear(
+                        iconoMaestro,
+                        PaletaColores.TextoSecundario);
+
+                _cacheDashboard.Add(
+                    nombre,
                     icono);
 
                 return icono;

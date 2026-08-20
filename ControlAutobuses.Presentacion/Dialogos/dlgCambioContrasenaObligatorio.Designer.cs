@@ -40,9 +40,6 @@
             this.txtConfirmarContrasena =
                 new Krypton.Toolkit.KryptonTextBox();
 
-            this.btnMostrarContrasenas =
-                new Krypton.Toolkit.KryptonButton();
-
             this.lblAyuda = new System.Windows.Forms.Label();
             this.lblError = new System.Windows.Forms.Label();
 
@@ -217,9 +214,6 @@
                 this.txtConfirmarContrasena);
 
             this.pnlContenido.Controls.Add(
-                this.btnMostrarContrasenas);
-
-            this.pnlContenido.Controls.Add(
                 this.lblAyuda);
 
             this.pnlContenido.Controls.Add(
@@ -388,7 +382,7 @@
                 "txtConfirmarContrasena";
 
             this.txtConfirmarContrasena.Size =
-                new System.Drawing.Size(330, 39);
+                new System.Drawing.Size(440, 39);
 
             this.txtConfirmarContrasena.StateCommon.Border.Color1 =
                 System.Drawing.Color.FromArgb(
@@ -411,28 +405,6 @@
 
             this.txtConfirmarContrasena.UseSystemPasswordChar =
                 true;
-
-            // btnMostrarContrasenas
-            this.btnMostrarContrasenas.Cursor =
-                System.Windows.Forms.Cursors.Hand;
-
-            this.btnMostrarContrasenas.Location =
-                new System.Drawing.Point(380, 254);
-
-            this.btnMostrarContrasenas.Name =
-                "btnMostrarContrasenas";
-
-            this.btnMostrarContrasenas.Size =
-                new System.Drawing.Size(100, 39);
-
-            this.btnMostrarContrasenas.TabIndex = 2;
-
-            this.btnMostrarContrasenas.Values.Text =
-                "Mostrar";
-
-            this.btnMostrarContrasenas.Click +=
-                new System.EventHandler(
-                    this.btnMostrarContrasenas_Click);
 
             // lblAyuda
             this.lblAyuda.Font =
@@ -501,7 +473,7 @@
             this.btnCambiarContrasena.Size =
                 new System.Drawing.Size(440, 44);
 
-            this.btnCambiarContrasena.TabIndex = 3;
+            this.btnCambiarContrasena.TabIndex = 2;
 
             this.btnCambiarContrasena.Values.Text =
                 "Establecer nueva contraseña";
@@ -580,8 +552,6 @@
 
         private System.Windows.Forms.Label lblConfirmarContrasena;
         private Krypton.Toolkit.KryptonTextBox txtConfirmarContrasena;
-
-        private Krypton.Toolkit.KryptonButton btnMostrarContrasenas;
 
         private System.Windows.Forms.Label lblAyuda;
         private System.Windows.Forms.Label lblError;

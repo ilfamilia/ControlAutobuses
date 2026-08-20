@@ -103,25 +103,6 @@ namespace ControlAutobuses.Presentacion.Dialogos
             }
         }
 
-        private void btnMostrarContrasenas_Click(
-            object sender,
-            EventArgs e)
-        {
-            bool ocultar =
-                !txtNuevaContrasena.UseSystemPasswordChar;
-
-            txtNuevaContrasena.UseSystemPasswordChar =
-                ocultar;
-
-            txtConfirmarContrasena.UseSystemPasswordChar =
-                ocultar;
-
-            btnMostrarContrasenas.Values.Text =
-                ocultar
-                    ? "Mostrar"
-                    : "Ocultar";
-        }
-
         private void ConfigurarEstilos()
         {
             BackColor =
@@ -174,9 +155,6 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
             txtConfirmarContrasena.StateCommon.Border.Color2 =
                 PaletaColores.Borde;
-
-            EstilosBotones.AplicarSecundario(
-                btnMostrarContrasenas);
 
             EstilosBotones.AplicarPrincipal(
                 btnCambiarContrasena);

@@ -18,6 +18,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
         {
             InitializeComponent();
             ConfigurarEstilos();
+            ConfigurarBarraTitulo();
         }
 
         public dlgCambioContrasenaObligatorio(
@@ -27,6 +28,34 @@ namespace ControlAutobuses.Presentacion.Dialogos
             _usuarioControlador = usuarioControlador
                 ?? throw new ArgumentNullException(
                     nameof(usuarioControlador));
+        }
+
+        private void btnCerrarVentana_Click(
+            object sender,
+            EventArgs e)
+        {
+            Close();
+        }
+
+        private void ConfigurarBarraTitulo()
+        {
+            ComportamientoVentanaDialogo.AplicarFijo(
+                this,
+                pnlBarraTitulo,
+                lblNombreAplicacion);
+
+            EstilosBotones.AplicarCerrarVentana(
+                btnCerrarVentana);
+
+            btnCerrarVentana.Values.Text =
+                string.Empty;
+
+            btnCerrarVentana.Values.Image =
+                Iconos.Ventana.Cerrar;
+
+            btnCerrarVentana.StateCommon
+                .Content.Image.ImageH =
+                PaletteRelativeAlign.Center;
         }
 
         private void btnCambiarContrasena_Click(
@@ -96,7 +125,13 @@ namespace ControlAutobuses.Presentacion.Dialogos
         private void ConfigurarEstilos()
         {
             BackColor =
-                PaletaColores.Superficie;
+                PaletaColores.TextoDeshabilitado;
+
+            pnlBarraTitulo.BackColor =
+                PaletaColores.BarraSuperior;
+
+            lblNombreAplicacion.ForeColor =
+                PaletaColores.Navy;
 
             pnlEncabezado.BackColor =
                 PaletaColores.Navy;

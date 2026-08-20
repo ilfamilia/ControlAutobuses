@@ -138,7 +138,7 @@
                 "pnlHerramientas";
 
             this.pnlHerramientas.Size =
-                new System.Drawing.Size(952, 44);
+                new System.Drawing.Size(952, 56);
 
             this.pnlHerramientas.TabIndex = 0;
 

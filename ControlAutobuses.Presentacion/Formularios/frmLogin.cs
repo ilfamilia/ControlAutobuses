@@ -24,6 +24,7 @@ namespace ControlAutobuses.Presentacion.Formularios
         {
             InitializeComponent();
             ConfigurarEstilos();
+            ConfigurarBarraTitulo();
         }
 
         public frmLogin(
@@ -200,6 +201,35 @@ namespace ControlAutobuses.Presentacion.Formularios
                     : "Suelta para ocultar la contraseña";
         }
 
+        private void btnCerrarVentana_Click(
+            object sender,
+            EventArgs e)
+        {
+            Close();
+        }
+
+        private void ConfigurarBarraTitulo()
+        {
+            ComportamientoVentanaDialogo
+                .AplicarSinElevacion(
+                    this,
+                    pnlBarraTitulo,
+                    lblNombreAplicacion);
+
+            EstilosBotones.AplicarCerrarVentana(
+                btnCerrarVentana);
+
+            btnCerrarVentana.Values.Text =
+                string.Empty;
+
+            btnCerrarVentana.Values.Image =
+                Iconos.Ventana.Cerrar;
+
+            btnCerrarVentana.StateCommon
+                .Content.Image.ImageH =
+                PaletteRelativeAlign.Center;
+        }
+
         private void ConfigurarEstilos()
         {
             Icon =
@@ -210,6 +240,12 @@ namespace ControlAutobuses.Presentacion.Formularios
 
             BackColor =
                 PaletaColores.FondoAplicacion;
+
+            pnlBarraTitulo.BackColor =
+                PaletaColores.BarraSuperior;
+
+            lblNombreAplicacion.ForeColor =
+                PaletaColores.Navy;
 
             pnlMarca.BackColor =
                 PaletaColores.Navy;

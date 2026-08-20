@@ -18,6 +18,21 @@
 
         private void InitializeComponent()
         {
+            this.pnlBarraTitulo =
+                new System.Windows.Forms.Panel();
+
+            this.lblNombreAplicacion =
+                new System.Windows.Forms.Label();
+
+            this.btnMinimizarVentana =
+                new Krypton.Toolkit.KryptonButton();
+
+            this.btnMaximizarVentana =
+                new Krypton.Toolkit.KryptonButton();
+
+            this.btnCerrarVentana =
+                new Krypton.Toolkit.KryptonButton();
+
             this.pnlEncabezado =
                 new System.Windows.Forms.Panel();
 
@@ -72,6 +87,7 @@
             this.btnCerrar =
                 new Krypton.Toolkit.KryptonButton();
 
+            this.pnlBarraTitulo.SuspendLayout();
             this.pnlEncabezado.SuspendLayout();
             this.pnlHerramientas.SuspendLayout();
             this.pnlTabla.SuspendLayout();
@@ -84,6 +100,164 @@
             this.pnlAcciones.SuspendLayout();
 
             this.SuspendLayout();
+
+            // pnlBarraTitulo
+            this.pnlBarraTitulo.BackColor =
+                System.Drawing.Color.FromArgb(
+                    248,
+                    250,
+                    252);
+
+            this.pnlBarraTitulo.Controls.Add(
+                this.lblNombreAplicacion);
+
+            this.pnlBarraTitulo.Controls.Add(
+                this.btnMinimizarVentana);
+
+            this.pnlBarraTitulo.Controls.Add(
+                this.btnMaximizarVentana);
+
+            this.pnlBarraTitulo.Controls.Add(
+                this.btnCerrarVentana);
+
+            this.pnlBarraTitulo.Dock =
+                System.Windows.Forms.DockStyle.Top;
+
+            this.pnlBarraTitulo.Location =
+                new System.Drawing.Point(
+                    2,
+                    2);
+
+            this.pnlBarraTitulo.Name =
+                "pnlBarraTitulo";
+
+            this.pnlBarraTitulo.Size =
+                new System.Drawing.Size(
+                    1080,
+                    48);
+
+            this.pnlBarraTitulo.TabIndex =
+                0;
+
+            // lblNombreAplicacion
+            this.lblNombreAplicacion.AutoSize =
+                true;
+
+            this.lblNombreAplicacion.Font =
+                new System.Drawing.Font(
+                    "Segoe UI Semibold",
+                    10F,
+                    System.Drawing.FontStyle.Bold);
+
+            this.lblNombreAplicacion.ForeColor =
+                System.Drawing.Color.FromArgb(
+                    20,
+                    33,
+                    61);
+
+            this.lblNombreAplicacion.Location =
+                new System.Drawing.Point(
+                    18,
+                    14);
+
+            this.lblNombreAplicacion.Name =
+                "lblNombreAplicacion";
+
+            this.lblNombreAplicacion.Text =
+                "Control de Autobuses";
+
+            // btnMinimizarVentana
+            this.btnMinimizarVentana.Anchor =
+                System.Windows.Forms.AnchorStyles.Top |
+                System.Windows.Forms.AnchorStyles.Right;
+
+            this.btnMinimizarVentana.Location =
+                new System.Drawing.Point(
+                    882,
+                    0);
+
+            this.btnMinimizarVentana.Name =
+                "btnMinimizarVentana";
+
+            this.btnMinimizarVentana.Size =
+                new System.Drawing.Size(
+                    66,
+                    48);
+
+            this.btnMinimizarVentana.TabIndex =
+                1;
+
+            this.btnMinimizarVentana.TabStop =
+                false;
+
+            this.btnMinimizarVentana.Values.Text =
+                "";
+
+            this.btnMinimizarVentana.Click +=
+                new System.EventHandler(
+                    this.btnMinimizarVentana_Click);
+
+            // btnMaximizarVentana
+            this.btnMaximizarVentana.Anchor =
+                System.Windows.Forms.AnchorStyles.Top |
+                System.Windows.Forms.AnchorStyles.Right;
+
+            this.btnMaximizarVentana.Location =
+                new System.Drawing.Point(
+                    948,
+                    0);
+
+            this.btnMaximizarVentana.Name =
+                "btnMaximizarVentana";
+
+            this.btnMaximizarVentana.Size =
+                new System.Drawing.Size(
+                    66,
+                    48);
+
+            this.btnMaximizarVentana.TabIndex =
+                2;
+
+            this.btnMaximizarVentana.TabStop =
+                false;
+
+            this.btnMaximizarVentana.Values.Text =
+                "";
+
+            this.btnMaximizarVentana.Click +=
+                new System.EventHandler(
+                    this.btnMaximizarVentana_Click);
+
+            // btnCerrarVentana
+            this.btnCerrarVentana.Anchor =
+                System.Windows.Forms.AnchorStyles.Top |
+                System.Windows.Forms.AnchorStyles.Right;
+
+            this.btnCerrarVentana.Location =
+                new System.Drawing.Point(
+                    1014,
+                    0);
+
+            this.btnCerrarVentana.Name =
+                "btnCerrarVentana";
+
+            this.btnCerrarVentana.Size =
+                new System.Drawing.Size(
+                    66,
+                    48);
+
+            this.btnCerrarVentana.TabIndex =
+                3;
+
+            this.btnCerrarVentana.TabStop =
+                false;
+
+            this.btnCerrarVentana.Values.Text =
+                "";
+
+            this.btnCerrarVentana.Click +=
+                new System.EventHandler(
+                    this.btnCerrarVentana_Click);
 
             // pnlEncabezado
             this.pnlEncabezado.BackColor =
@@ -103,8 +277,8 @@
 
             this.pnlEncabezado.Location =
                 new System.Drawing.Point(
-                    0,
-                    0);
+                    2,
+                    50);
 
             this.pnlEncabezado.Name =
                 "pnlEncabezado";
@@ -216,8 +390,8 @@
 
             this.pnlHerramientas.Location =
                 new System.Drawing.Point(
-                    0,
-                    88);
+                    2,
+                    138);
 
             this.pnlHerramientas.Name =
                 "pnlHerramientas";
@@ -471,8 +645,8 @@
 
             this.pnlTabla.Location =
                 new System.Drawing.Point(
-                    0,
-                    218);
+                    2,
+                    268);
 
             this.pnlTabla.Name =
                 "pnlTabla";
@@ -487,7 +661,7 @@
             this.pnlTabla.Size =
                 new System.Drawing.Size(
                     1080,
-                    350);
+                    338);
 
             this.pnlTabla.TabIndex =
                 2;
@@ -512,7 +686,7 @@
             this.dgvHistorial.Size =
                 new System.Drawing.Size(
                     1016,
-                    322);
+                    310);
 
             this.dgvHistorial.TabIndex =
                 0;
@@ -538,7 +712,7 @@
             this.pnlEstadoVacio.Size =
                 new System.Drawing.Size(
                     1016,
-                    322);
+                    310);
 
             this.pnlEstadoVacio.TabIndex =
                 1;
@@ -633,8 +807,8 @@
 
             this.pnlAcciones.Location =
                 new System.Drawing.Point(
-                    0,
-                    568);
+                    2,
+                    606);
 
             this.pnlAcciones.Name =
                 "pnlAcciones";
@@ -681,17 +855,17 @@
 
             this.BackColor =
                 System.Drawing.Color.FromArgb(
-                    242,
-                    242,
-                    242);
+                    123,
+                    146,
+                    166);
 
             this.CancelButton =
                 this.btnCerrar;
 
             this.ClientSize =
                 new System.Drawing.Size(
-                    1080,
-                    640);
+                    1084,
+                    680);
 
             this.Controls.Add(
                 this.pnlTabla);
@@ -705,8 +879,11 @@
             this.Controls.Add(
                 this.pnlEncabezado);
 
+            this.Controls.Add(
+                this.pnlBarraTitulo);
+
             this.FormBorderStyle =
-                System.Windows.Forms.FormBorderStyle.Sizable;
+                System.Windows.Forms.FormBorderStyle.None;
 
             this.MinimumSize =
                 new System.Drawing.Size(
@@ -715,6 +892,10 @@
 
             this.Name =
                 "dlgHistorialAsignaciones";
+
+            this.Padding =
+                new System.Windows.Forms.Padding(
+                    2);
 
             this.ShowInTaskbar =
                 false;
@@ -728,6 +909,9 @@
             this.Load +=
                 new System.EventHandler(
                     this.dlgHistorialAsignaciones_Load);
+
+            this.pnlBarraTitulo.ResumeLayout(false);
+            this.pnlBarraTitulo.PerformLayout();
 
             this.pnlEncabezado.ResumeLayout(false);
             this.pnlEncabezado.PerformLayout();
@@ -746,6 +930,18 @@
 
             this.ResumeLayout(false);
         }
+
+        private System.Windows.Forms.Panel pnlBarraTitulo;
+        private System.Windows.Forms.Label lblNombreAplicacion;
+
+        private Krypton.Toolkit.KryptonButton
+            btnMinimizarVentana;
+
+        private Krypton.Toolkit.KryptonButton
+            btnMaximizarVentana;
+
+        private Krypton.Toolkit.KryptonButton
+            btnCerrarVentana;
 
         private System.Windows.Forms.Panel pnlEncabezado;
         private System.Windows.Forms.Label lblTitulo;

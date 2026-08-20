@@ -22,11 +22,9 @@ namespace ControlAutobuses.Presentacion.Dialogos
         {
             InitializeComponent();
 
-            Height =
-                680;
-
             ConfigurarFormulario();
             ConfigurarEstilos();
+            ConfigurarBarraTitulo();
         }
 
         public dlgAutobus(
@@ -46,7 +44,8 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     nameof(idAutobus));
             }
 
-            _idAutobus = idAutobus;
+            _idAutobus =
+                idAutobus;
 
             ConfigurarModo();
         }
@@ -89,38 +88,92 @@ namespace ControlAutobuses.Presentacion.Dialogos
             object sender,
             EventArgs e)
         {
-            DialogResult = DialogResult.Cancel;
+            DialogResult =
+                DialogResult.Cancel;
+
             Close();
+        }
+
+        private void btnCerrarVentana_Click(
+            object sender,
+            EventArgs e)
+        {
+            DialogResult =
+                DialogResult.Cancel;
+
+            Close();
+        }
+
+        private void ConfigurarBarraTitulo()
+        {
+            ComportamientoVentanaDialogo.AplicarFijo(
+                this,
+                pnlBarraTitulo,
+                lblNombreAplicacion);
+
+            EstilosBotones.AplicarCerrarVentana(
+                btnCerrarVentana);
+
+            btnCerrarVentana.Values.Text =
+                string.Empty;
+
+            btnCerrarVentana.Values.Image =
+                Iconos.Ventana.Cerrar;
+
+            btnCerrarVentana.StateCommon
+                .Content.Image.ImageH =
+                PaletteRelativeAlign.Center;
         }
 
         private void ConfigurarFormulario()
         {
-            nudAnio.Minimum = 1900;
+            nudAnio.Minimum =
+                1900;
+
             nudAnio.Maximum =
                 DateTime.Today.Year + 1;
+
             nudAnio.Value =
                 DateTime.Today.Year;
 
-            nudCapacidad.Minimum = 1;
+            nudCapacidad.Minimum =
+                1;
+
             nudCapacidad.Maximum =
                 short.MaxValue;
-            nudCapacidad.Value = 30;
 
-            nudKilometraje.Minimum = 0;
+            nudCapacidad.Value =
+                30;
+
+            nudKilometraje.Minimum =
+                0;
+
             nudKilometraje.Maximum =
                 999999999.9M;
-            nudKilometraje.DecimalPlaces = 1;
-            nudKilometraje.Increment = 100M;
-            nudKilometraje.ThousandsSeparator = true;
 
-            dtpFechaAdquisicion.ShowCheckBox = true;
+            nudKilometraje.DecimalPlaces =
+                1;
+
+            nudKilometraje.Increment =
+                100M;
+
+            nudKilometraje.ThousandsSeparator =
+                true;
+
+            dtpFechaAdquisicion.ShowCheckBox =
+                true;
+
             dtpFechaAdquisicion.MaxDate =
                 DateTime.Today;
-            dtpFechaAdquisicion.Checked = false;
+
+            dtpFechaAdquisicion.Checked =
+                false;
+
             dtpFechaAdquisicion.Value =
                 DateTime.Today;
 
-            lblError.Visible = false;
+            lblError.Visible =
+                false;
         }
 
         private void ConfigurarModo()
@@ -161,7 +214,8 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
             try
             {
-                EstablecerCargando(true);
+                EstablecerCargando(
+                    true);
 
                 _autobusOriginal =
                     _autobusControlador.ObtenerPorId(
@@ -172,7 +226,9 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     MostrarError(
                         "No fue posible encontrar el autobús seleccionado.");
 
-                    btnGuardar.Enabled = false;
+                    btnGuardar.Enabled =
+                        false;
+
                     return;
                 }
 
@@ -181,24 +237,32 @@ namespace ControlAutobuses.Presentacion.Dialogos
             }
             catch (ExcepcionNegocio ex)
             {
-                MostrarError(ex.Message);
-                btnGuardar.Enabled = false;
+                MostrarError(
+                    ex.Message);
+
+                btnGuardar.Enabled =
+                    false;
             }
             catch (UnauthorizedAccessException ex)
             {
-                MostrarError(ex.Message);
-                btnGuardar.Enabled = false;
+                MostrarError(
+                    ex.Message);
+
+                btnGuardar.Enabled =
+                    false;
             }
             catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cargar la información del autobús.");
 
-                btnGuardar.Enabled = false;
+                btnGuardar.Enabled =
+                    false;
             }
             finally
             {
-                EstablecerCargando(false);
+                EstablecerCargando(
+                    false);
             }
         }
 
@@ -234,13 +298,17 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
             if (autobus.FechaAdquisicion.HasValue)
             {
-                dtpFechaAdquisicion.Checked = true;
+                dtpFechaAdquisicion.Checked =
+                    true;
+
                 dtpFechaAdquisicion.Value =
                     autobus.FechaAdquisicion.Value;
             }
             else
             {
-                dtpFechaAdquisicion.Checked = false;
+                dtpFechaAdquisicion.Checked =
+                    false;
+
                 dtpFechaAdquisicion.Value =
                     DateTime.Today;
             }
@@ -271,8 +339,11 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
             try
             {
-                _guardando = true;
-                EstablecerCargando(true);
+                _guardando =
+                    true;
+
+                EstablecerCargando(
+                    true);
 
                 if (EsEdicion)
                 {
@@ -306,11 +377,13 @@ namespace ControlAutobuses.Presentacion.Dialogos
             }
             catch (ExcepcionNegocio ex)
             {
-                MostrarError(ex.Message);
+                MostrarError(
+                    ex.Message);
             }
             catch (UnauthorizedAccessException ex)
             {
-                MostrarError(ex.Message);
+                MostrarError(
+                    ex.Message);
             }
             catch (SqlException)
             {
@@ -321,12 +394,14 @@ namespace ControlAutobuses.Presentacion.Dialogos
             }
             finally
             {
-                _guardando = false;
+                _guardando =
+                    false;
 
                 if (DialogResult !=
                     DialogResult.OK)
                 {
-                    EstablecerCargando(false);
+                    EstablecerCargando(
+                        false);
                 }
             }
         }
@@ -340,6 +415,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     "Debes indicar la marca del autobús.");
 
                 txtMarca.Focus();
+
                 return false;
             }
 
@@ -350,6 +426,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     "Debes indicar el modelo del autobús.");
 
                 txtModelo.Focus();
+
                 return false;
             }
 
@@ -360,6 +437,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     "Debes indicar la placa del autobús.");
 
                 txtPlaca.Focus();
+
                 return false;
             }
 
@@ -370,6 +448,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     "Debes indicar el color del autobús.");
 
                 txtColor.Focus();
+
                 return false;
             }
 
@@ -380,6 +459,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     "Debes indicar el número de chasis.");
 
                 txtNumeroChasis.Focus();
+
                 return false;
             }
 
@@ -389,6 +469,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     "La capacidad de pasajeros debe ser mayor que cero.");
 
                 nudCapacidad.Focus();
+
                 return false;
             }
 
@@ -398,16 +479,19 @@ namespace ControlAutobuses.Presentacion.Dialogos
                     "El kilometraje no puede ser negativo.");
 
                 nudKilometraje.Focus();
+
                 return false;
             }
 
             if (dtpFechaAdquisicion.Checked &&
-                dtpFechaAdquisicion.Value.Date > DateTime.Today)
+                dtpFechaAdquisicion.Value.Date >
+                DateTime.Today)
             {
                 MostrarError(
                     "La fecha de adquisición del autobús no puede ser futura.");
 
                 dtpFechaAdquisicion.Focus();
+
                 return false;
             }
 
@@ -441,7 +525,8 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 autobus.Estado =
                     EstadoAutobus.Disponible.ToString();
 
-                autobus.EstaActivo = true;
+                autobus.EstaActivo =
+                    true;
             }
 
             autobus.Marca =
@@ -519,7 +604,8 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
             if (cargando)
             {
-                btnGuardar.Enabled = false;
+                btnGuardar.Enabled =
+                    false;
             }
             else
             {
@@ -531,6 +617,24 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
         private void ConfigurarEstilos()
         {
+            BackColor =
+                PaletaColores.TextoDeshabilitado;
+
+            pnlBarraTitulo.BackColor =
+                PaletaColores.BarraSuperior;
+
+            lblNombreAplicacion.ForeColor =
+                PaletaColores.Navy;
+
+            pnlEncabezado.BackColor =
+                PaletaColores.Navy;
+
+            lblTitulo.ForeColor =
+                PaletaColores.TextoSobreOscuro;
+
+            lblDescripcion.ForeColor =
+                PaletaColores.Borde;
+
             EstilosBotones.AplicarPrincipal(
                 btnGuardar);
 

@@ -20,10 +20,8 @@ namespace ControlAutobuses.Presentacion.Dialogos
         {
             InitializeComponent();
 
-            Height =
-                680;
-
             ConfigurarEstilos();
+            ConfigurarBarraTitulo();
             ConfigurarControlesOpcionales();
         }
 
@@ -96,11 +94,42 @@ namespace ControlAutobuses.Presentacion.Dialogos
             Close();
         }
 
+        private void btnCerrarVentana_Click(
+            object sender,
+            EventArgs e)
+        {
+            DialogResult =
+                DialogResult.Cancel;
+
+            Close();
+        }
+
         private void btnGuardar_Click(
             object sender,
             EventArgs e)
         {
             Guardar();
+        }
+
+        private void ConfigurarBarraTitulo()
+        {
+            ComportamientoVentanaDialogo.AplicarFijo(
+                this,
+                pnlBarraTitulo,
+                lblNombreAplicacion);
+
+            EstilosBotones.AplicarCerrarVentana(
+                btnCerrarVentana);
+
+            btnCerrarVentana.Values.Text =
+                string.Empty;
+
+            btnCerrarVentana.Values.Image =
+                Iconos.Ventana.Cerrar;
+
+            btnCerrarVentana.StateCommon
+                .Content.Image.ImageH =
+                PaletteRelativeAlign.Center;
         }
 
         private void ConfigurarModo()
@@ -389,7 +418,13 @@ namespace ControlAutobuses.Presentacion.Dialogos
         private void ConfigurarEstilos()
         {
             BackColor =
-                PaletaColores.FondoAplicacion;
+                PaletaColores.Borde;
+
+            pnlBarraTitulo.BackColor =
+                PaletaColores.BarraSuperior;
+
+            lblNombreAplicacion.ForeColor =
+                PaletaColores.Navy;
 
             pnlEncabezado.BackColor =
                 PaletaColores.Navy;

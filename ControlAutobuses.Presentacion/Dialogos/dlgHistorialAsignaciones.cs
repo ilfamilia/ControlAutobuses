@@ -20,6 +20,10 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
         private bool _mostrandoAsignacion;
 
+        private ComportamientoVentanaDialogo
+            .VentanaRedimensionable
+            _comportamientoVentana;
+
         public dlgHistorialAsignaciones()
         {
             InitializeComponent();
@@ -28,6 +32,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 680;
 
             ConfigurarEstilos();
+            ConfigurarBarraTitulo();
             ConfigurarTabla();
         }
 
@@ -106,8 +111,112 @@ namespace ControlAutobuses.Presentacion.Dialogos
             object sender,
             EventArgs e)
         {
-            DialogResult = DialogResult.Cancel;
+            DialogResult =
+                DialogResult.Cancel;
+
             Close();
+        }
+
+        private void btnMinimizarVentana_Click(
+            object sender,
+            EventArgs e)
+        {
+            _comportamientoVentana
+                ?.Minimizar();
+        }
+
+        private void btnMaximizarVentana_Click(
+            object sender,
+            EventArgs e)
+        {
+            _comportamientoVentana
+                ?.AlternarMaximizado();
+
+            ActualizarBotonMaximizar();
+        }
+
+        private void btnCerrarVentana_Click(
+            object sender,
+            EventArgs e)
+        {
+            DialogResult =
+                DialogResult.Cancel;
+
+            Close();
+        }
+
+        private void ConfigurarBarraTitulo()
+        {
+            _comportamientoVentana =
+                ComportamientoVentanaDialogo
+                    .AplicarRedimensionable(
+                        this,
+                        pnlBarraTitulo,
+                        lblNombreAplicacion);
+
+            _comportamientoVentana
+                .EstadoMaximizadoCambiado +=
+                comportamientoVentana_EstadoMaximizadoCambiado;
+
+            EstilosBotones.AplicarControlVentana(
+                btnMinimizarVentana);
+
+            EstilosBotones.AplicarControlVentana(
+                btnMaximizarVentana);
+
+            EstilosBotones.AplicarCerrarVentana(
+                btnCerrarVentana);
+
+            btnMinimizarVentana.Values.Text =
+                string.Empty;
+
+            btnMaximizarVentana.Values.Text =
+                string.Empty;
+
+            btnCerrarVentana.Values.Text =
+                string.Empty;
+
+            btnMinimizarVentana.Values.Image =
+                Iconos.Ventana.Minimizar;
+
+            btnCerrarVentana.Values.Image =
+                Iconos.Ventana.Cerrar;
+
+            btnMinimizarVentana.StateCommon
+                .Content.Image.ImageH =
+                PaletteRelativeAlign.Center;
+
+            btnMaximizarVentana.StateCommon
+                .Content.Image.ImageH =
+                PaletteRelativeAlign.Center;
+
+            btnCerrarVentana.StateCommon
+                .Content.Image.ImageH =
+                PaletteRelativeAlign.Center;
+
+            ActualizarBotonMaximizar();
+        }
+
+        private void comportamientoVentana_EstadoMaximizadoCambiado(
+            object sender,
+            EventArgs e)
+        {
+            ActualizarBotonMaximizar();
+        }
+
+        private void ActualizarBotonMaximizar()
+        {
+            if (btnMaximizarVentana == null ||
+                btnMaximizarVentana.IsDisposed)
+            {
+                return;
+            }
+
+            btnMaximizarVentana.Values.Image =
+                _comportamientoVentana != null &&
+                _comportamientoVentana.EstaMaximizado
+                    ? Iconos.Ventana.Restaurar
+                    : Iconos.Ventana.Maximizar;
         }
 
         private void MostrarHistorialAsignacion()
@@ -532,7 +641,13 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 Properties.Resources.IconoAplicacion;
 
             BackColor =
-                PaletaColores.FondoAplicacion;
+                PaletaColores.TextoDeshabilitado;
+
+            pnlBarraTitulo.BackColor =
+                PaletaColores.BarraSuperior;
+
+            lblNombreAplicacion.ForeColor =
+                PaletaColores.Navy;
 
             pnlEncabezado.BackColor =
                 PaletaColores.Navy;
@@ -701,5 +816,25 @@ namespace ControlAutobuses.Presentacion.Dialogos
             lblError.Visible =
                 false;
         }
+
+        protected override void OnFormClosed(
+            FormClosedEventArgs e)
+        {
+            if (_comportamientoVentana != null)
+            {
+                _comportamientoVentana
+                    .EstadoMaximizadoCambiado -=
+                    comportamientoVentana_EstadoMaximizadoCambiado;
+
+                _comportamientoVentana.Dispose();
+
+                _comportamientoVentana =
+                    null;
+            }
+
+            base.OnFormClosed(
+                e);
+        }
+
     }
 }

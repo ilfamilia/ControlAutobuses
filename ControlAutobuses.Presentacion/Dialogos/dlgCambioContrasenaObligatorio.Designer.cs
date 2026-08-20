@@ -16,6 +16,10 @@
 
         private void InitializeComponent()
         {
+            this.pnlBarraTitulo = new System.Windows.Forms.Panel();
+            this.lblNombreAplicacion = new System.Windows.Forms.Label();
+            this.btnCerrarVentana = new Krypton.Toolkit.KryptonButton();
+
             this.pnlEncabezado = new System.Windows.Forms.Panel();
             this.lblEncabezado = new System.Windows.Forms.Label();
 
@@ -45,9 +49,100 @@
             this.btnCambiarContrasena =
                 new Krypton.Toolkit.KryptonButton();
 
+            this.pnlBarraTitulo.SuspendLayout();
             this.pnlEncabezado.SuspendLayout();
             this.pnlContenido.SuspendLayout();
             this.SuspendLayout();
+
+            // pnlBarraTitulo
+            this.pnlBarraTitulo.BackColor =
+                System.Drawing.Color.FromArgb(
+                    248,
+                    250,
+                    252);
+
+            this.pnlBarraTitulo.Controls.Add(
+                this.lblNombreAplicacion);
+
+            this.pnlBarraTitulo.Controls.Add(
+                this.btnCerrarVentana);
+
+            this.pnlBarraTitulo.Dock =
+                System.Windows.Forms.DockStyle.Top;
+
+            this.pnlBarraTitulo.Location =
+                new System.Drawing.Point(
+                    2,
+                    2);
+
+            this.pnlBarraTitulo.Name =
+                "pnlBarraTitulo";
+
+            this.pnlBarraTitulo.Size =
+                new System.Drawing.Size(
+                    520,
+                    48);
+
+            this.pnlBarraTitulo.TabIndex =
+                0;
+
+            // lblNombreAplicacion
+            this.lblNombreAplicacion.AutoSize =
+                true;
+
+            this.lblNombreAplicacion.Font =
+                new System.Drawing.Font(
+                    "Segoe UI Semibold",
+                    10F,
+                    System.Drawing.FontStyle.Bold);
+
+            this.lblNombreAplicacion.ForeColor =
+                System.Drawing.Color.FromArgb(
+                    20,
+                    33,
+                    61);
+
+            this.lblNombreAplicacion.Location =
+                new System.Drawing.Point(
+                    18,
+                    14);
+
+            this.lblNombreAplicacion.Name =
+                "lblNombreAplicacion";
+
+            this.lblNombreAplicacion.Text =
+                "Control de Autobuses";
+
+            // btnCerrarVentana
+            this.btnCerrarVentana.Anchor =
+                System.Windows.Forms.AnchorStyles.Top |
+                System.Windows.Forms.AnchorStyles.Right;
+
+            this.btnCerrarVentana.Location =
+                new System.Drawing.Point(
+                    454,
+                    0);
+
+            this.btnCerrarVentana.Name =
+                "btnCerrarVentana";
+
+            this.btnCerrarVentana.Size =
+                new System.Drawing.Size(
+                    66,
+                    48);
+
+            this.btnCerrarVentana.TabIndex =
+                1;
+
+            this.btnCerrarVentana.TabStop =
+                false;
+
+            this.btnCerrarVentana.Values.Text =
+                "";
+
+            this.btnCerrarVentana.Click +=
+                new System.EventHandler(
+                    this.btnCerrarVentana_Click);
 
             // pnlEncabezado
             this.pnlEncabezado.BackColor =
@@ -60,7 +155,9 @@
                 System.Windows.Forms.DockStyle.Top;
 
             this.pnlEncabezado.Location =
-                new System.Drawing.Point(0, 0);
+                new System.Drawing.Point(
+                    2,
+                    50);
 
             this.pnlEncabezado.Name =
                 "pnlEncabezado";
@@ -135,7 +232,9 @@
                 System.Windows.Forms.DockStyle.Fill;
 
             this.pnlContenido.Location =
-                new System.Drawing.Point(0, 68);
+                new System.Drawing.Point(
+                    2,
+                    118);
 
             this.pnlContenido.Name =
                 "pnlContenido";
@@ -418,14 +517,23 @@
             this.AutoScaleMode =
                 System.Windows.Forms.AutoScaleMode.Dpi;
 
+            this.BackColor =
+                System.Drawing.Color.FromArgb(
+                    123,
+                    146,
+                    166);
+
             this.ClientSize =
-                new System.Drawing.Size(520, 520);
+                new System.Drawing.Size(
+                    524,
+                    572);
 
             this.Controls.Add(this.pnlContenido);
             this.Controls.Add(this.pnlEncabezado);
+            this.Controls.Add(this.pnlBarraTitulo);
 
             this.FormBorderStyle =
-                System.Windows.Forms.FormBorderStyle.FixedDialog;
+                System.Windows.Forms.FormBorderStyle.None;
 
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -433,11 +541,18 @@
             this.Name =
                 "dlgCambioContrasenaObligatorio";
 
+            this.Padding =
+                new System.Windows.Forms.Padding(
+                    2);
+
             this.StartPosition =
                 System.Windows.Forms.FormStartPosition.CenterParent;
 
             this.Text =
                 "Cambio obligatorio de contraseña";
+
+            this.pnlBarraTitulo.ResumeLayout(false);
+            this.pnlBarraTitulo.PerformLayout();
 
             this.pnlEncabezado.ResumeLayout(false);
             this.pnlEncabezado.PerformLayout();
@@ -447,6 +562,10 @@
 
             this.ResumeLayout(false);
         }
+
+        private System.Windows.Forms.Panel pnlBarraTitulo;
+        private System.Windows.Forms.Label lblNombreAplicacion;
+        private Krypton.Toolkit.KryptonButton btnCerrarVentana;
 
         private System.Windows.Forms.Panel pnlEncabezado;
         private System.Windows.Forms.Label lblEncabezado;

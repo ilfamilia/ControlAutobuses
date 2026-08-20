@@ -16,6 +16,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
         {
             InitializeComponent();
             ConfigurarEstilos();
+            ConfigurarBarraTitulo();
         }
 
         public dlgCambiarContrasena(
@@ -32,7 +33,19 @@ namespace ControlAutobuses.Presentacion.Dialogos
             object sender,
             EventArgs e)
         {
-            DialogResult = DialogResult.Cancel;
+            DialogResult =
+                DialogResult.Cancel;
+
+            Close();
+        }
+
+        private void btnCerrarVentana_Click(
+            object sender,
+            EventArgs e)
+        {
+            DialogResult =
+                DialogResult.Cancel;
+
             Close();
         }
 
@@ -43,37 +56,76 @@ namespace ControlAutobuses.Presentacion.Dialogos
             CambiarContrasena();
         }
 
+        private void ConfigurarBarraTitulo()
+        {
+            ComportamientoVentanaDialogo.AplicarFijo(
+                this,
+                pnlBarraTitulo,
+                lblNombreAplicacion);
+
+            EstilosBotones.AplicarCerrarVentana(
+                btnCerrarVentana);
+
+            btnCerrarVentana.Values.Text =
+                string.Empty;
+
+            btnCerrarVentana.Values.Image =
+                Iconos.Ventana.Cerrar;
+
+            btnCerrarVentana.StateCommon
+                .Content.Image.ImageH =
+                PaletteRelativeAlign.Center;
+        }
+
         private void CambiarContrasena()
         {
             if (_usuarioControlador == null)
             {
                 MostrarError(
                     "No se pudo inicializar el controlador de usuarios.");
+
                 return;
             }
 
-            string contrasenaActual = txtContrasenaActual.Text;
-            string nuevaContrasena = txtNuevaContrasena.Text;
-            string confirmacion = txtConfirmarContrasena.Text;
+            string contrasenaActual =
+                txtContrasenaActual.Text;
 
-            if (string.IsNullOrWhiteSpace(contrasenaActual))
+            string nuevaContrasena =
+                txtNuevaContrasena.Text;
+
+            string confirmacion =
+                txtConfirmarContrasena.Text;
+
+            if (string.IsNullOrWhiteSpace(
+                    contrasenaActual))
             {
-                MostrarError("Debes ingresar tu contraseña actual.");
+                MostrarError(
+                    "Debes ingresar tu contraseña actual.");
+
                 txtContrasenaActual.Focus();
+
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(nuevaContrasena))
+            if (string.IsNullOrWhiteSpace(
+                    nuevaContrasena))
             {
-                MostrarError("Debes ingresar la nueva contraseña.");
+                MostrarError(
+                    "Debes ingresar la nueva contraseña.");
+
                 txtNuevaContrasena.Focus();
+
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(confirmacion))
+            if (string.IsNullOrWhiteSpace(
+                    confirmacion))
             {
-                MostrarError("Debes confirmar la nueva contraseña.");
+                MostrarError(
+                    "Debes confirmar la nueva contraseña.");
+
                 txtConfirmarContrasena.Focus();
+
                 return;
             }
 
@@ -87,6 +139,7 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
                 txtConfirmarContrasena.SelectAll();
                 txtConfirmarContrasena.Focus();
+
                 return;
             }
 
@@ -94,43 +147,62 @@ namespace ControlAutobuses.Presentacion.Dialogos
 
             try
             {
-                Cursor = Cursors.WaitCursor;
-                btnCambiarContrasena.Enabled = false;
+                Cursor =
+                    Cursors.WaitCursor;
+
+                btnCambiarContrasena.Enabled =
+                    false;
 
                 _usuarioControlador.CambiarMiContrasena(
                     contrasenaActual,
                     nuevaContrasena);
 
-                DialogResult = DialogResult.OK;
+                DialogResult =
+                    DialogResult.OK;
+
                 Close();
             }
             catch (ExcepcionNegocio ex)
             {
-                MostrarError(ex.Message);
-                btnCambiarContrasena.Enabled = true;
+                MostrarError(
+                    ex.Message);
+
+                btnCambiarContrasena.Enabled =
+                    true;
             }
             catch (UnauthorizedAccessException ex)
             {
-                MostrarError(ex.Message);
-                btnCambiarContrasena.Enabled = true;
+                MostrarError(
+                    ex.Message);
+
+                btnCambiarContrasena.Enabled =
+                    true;
             }
             catch (SqlException)
             {
                 MostrarError(
                     "No fue posible cambiar la contraseña.");
 
-                btnCambiarContrasena.Enabled = true;
+                btnCambiarContrasena.Enabled =
+                    true;
             }
             finally
             {
-                Cursor = Cursors.Default;
+                Cursor =
+                    Cursors.Default;
             }
         }
 
         private void ConfigurarEstilos()
         {
             BackColor =
-                PaletaColores.Superficie;
+                PaletaColores.TextoDeshabilitado;
+
+            pnlBarraTitulo.BackColor =
+                PaletaColores.BarraSuperior;
+
+            lblNombreAplicacion.ForeColor =
+                PaletaColores.Navy;
 
             pnlEncabezado.BackColor =
                 PaletaColores.Navy;
@@ -175,15 +247,20 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 false;
         }
 
-        private void MostrarError(string mensaje)
+        private void MostrarError(
+            string mensaje)
         {
-            lblError.Text = mensaje;
-            lblError.Visible = true;
+            lblError.Text =
+                mensaje;
+
+            lblError.Visible =
+                true;
         }
 
         private void OcultarError()
         {
-            lblError.Visible = false;
+            lblError.Visible =
+                false;
         }
     }
 }

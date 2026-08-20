@@ -16,6 +16,15 @@
 
         private void InitializeComponent()
         {
+            this.pnlBarraTitulo =
+                new System.Windows.Forms.Panel();
+
+            this.lblNombreAplicacion =
+                new System.Windows.Forms.Label();
+
+            this.btnCerrarVentana =
+                new Krypton.Toolkit.KryptonButton();
+
             this.pnlMarca = new System.Windows.Forms.Panel();
             this.picLogo = new System.Windows.Forms.PictureBox();
             this.lblMarcaSubtitulo = new System.Windows.Forms.Label();
@@ -52,11 +61,102 @@
             this.lblPie =
                 new System.Windows.Forms.Label();
 
+            this.pnlBarraTitulo.SuspendLayout();
             this.pnlMarca.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.pnlContenido.SuspendLayout();
             this.pnlTarjeta.SuspendLayout();
             this.SuspendLayout();
+
+            // pnlBarraTitulo
+            this.pnlBarraTitulo.BackColor =
+                System.Drawing.Color.FromArgb(
+                    248,
+                    250,
+                    252);
+
+            this.pnlBarraTitulo.Controls.Add(
+                this.lblNombreAplicacion);
+
+            this.pnlBarraTitulo.Controls.Add(
+                this.btnCerrarVentana);
+
+            this.pnlBarraTitulo.Dock =
+                System.Windows.Forms.DockStyle.Top;
+
+            this.pnlBarraTitulo.Location =
+                new System.Drawing.Point(
+                    0,
+                    0);
+
+            this.pnlBarraTitulo.Name =
+                "pnlBarraTitulo";
+
+            this.pnlBarraTitulo.Size =
+                new System.Drawing.Size(
+                    580,
+                    48);
+
+            this.pnlBarraTitulo.TabIndex =
+                0;
+
+            // lblNombreAplicacion
+            this.lblNombreAplicacion.AutoSize =
+                true;
+
+            this.lblNombreAplicacion.Font =
+                new System.Drawing.Font(
+                    "Segoe UI Semibold",
+                    10F,
+                    System.Drawing.FontStyle.Bold);
+
+            this.lblNombreAplicacion.ForeColor =
+                System.Drawing.Color.FromArgb(
+                    20,
+                    33,
+                    61);
+
+            this.lblNombreAplicacion.Location =
+                new System.Drawing.Point(
+                    18,
+                    14);
+
+            this.lblNombreAplicacion.Name =
+                "lblNombreAplicacion";
+
+            this.lblNombreAplicacion.Text =
+                "Control de Autobuses";
+
+            // btnCerrarVentana
+            this.btnCerrarVentana.Anchor =
+                System.Windows.Forms.AnchorStyles.Top |
+                System.Windows.Forms.AnchorStyles.Right;
+
+            this.btnCerrarVentana.Location =
+                new System.Drawing.Point(
+                    514,
+                    0);
+
+            this.btnCerrarVentana.Name =
+                "btnCerrarVentana";
+
+            this.btnCerrarVentana.Size =
+                new System.Drawing.Size(
+                    66,
+                    48);
+
+            this.btnCerrarVentana.TabIndex =
+                1;
+
+            this.btnCerrarVentana.TabStop =
+                false;
+
+            this.btnCerrarVentana.Values.Text =
+                "";
+
+            this.btnCerrarVentana.Click +=
+                new System.EventHandler(
+                    this.btnCerrarVentana_Click);
 
             // pnlMarca
             this.pnlMarca.BackColor =
@@ -192,6 +292,9 @@
             this.pnlContenido.Controls.Add(
                 this.pnlTarjeta);
 
+            this.pnlContenido.Controls.Add(
+                this.pnlBarraTitulo);
+
             this.pnlContenido.Dock =
                 System.Windows.Forms.DockStyle.Fill;
 
@@ -241,7 +344,7 @@
                 this.lblPie);
 
             this.pnlTarjeta.Location =
-                new System.Drawing.Point(60, 52);
+                new System.Drawing.Point(60, 76);
 
             this.pnlTarjeta.Name =
                 "pnlTarjeta";
@@ -549,7 +652,7 @@
                 this.pnlMarca);
 
             this.FormBorderStyle =
-                System.Windows.Forms.FormBorderStyle.FixedSingle;
+                System.Windows.Forms.FormBorderStyle.None;
 
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -562,6 +665,9 @@
             this.Text =
                 "Iniciar sesión - Control de Autobuses";
 
+            this.pnlBarraTitulo.ResumeLayout(false);
+            this.pnlBarraTitulo.PerformLayout();
+
             this.pnlMarca.ResumeLayout(false);
             this.pnlMarca.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
@@ -573,6 +679,10 @@
 
             this.ResumeLayout(false);
         }
+
+        private System.Windows.Forms.Panel pnlBarraTitulo;
+        private System.Windows.Forms.Label lblNombreAplicacion;
+        private Krypton.Toolkit.KryptonButton btnCerrarVentana;
 
         private System.Windows.Forms.Panel pnlMarca;
         private System.Windows.Forms.PictureBox picLogo;

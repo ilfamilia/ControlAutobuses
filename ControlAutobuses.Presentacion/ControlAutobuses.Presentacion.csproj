@@ -156,6 +156,7 @@
     <Compile Include="Dialogos\dlgUsuario.Designer.cs">
       <DependentUpon>dlgUsuario.cs</DependentUpon>
     </Compile>
+    <Compile Include="Estilos\ComportamientoVentanaDialogo.cs" />
     <Compile Include="Estilos\EstilosBotones.cs" />
     <Compile Include="Estilos\Iconos.cs" />
     <Compile Include="Estilos\PaletaColores.cs" />

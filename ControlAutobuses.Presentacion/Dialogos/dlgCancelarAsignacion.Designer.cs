@@ -18,6 +18,15 @@
 
         private void InitializeComponent()
         {
+            this.pnlBarraTitulo =
+                new System.Windows.Forms.Panel();
+
+            this.lblNombreAplicacion =
+                new System.Windows.Forms.Label();
+
+            this.btnCerrarVentana =
+                new Krypton.Toolkit.KryptonButton();
+
             this.pnlEncabezado =
                 new System.Windows.Forms.Panel();
 
@@ -90,12 +99,103 @@
             this.btnCancelarAsignacion =
                 new Krypton.Toolkit.KryptonButton();
 
+            this.pnlBarraTitulo.SuspendLayout();
             this.pnlEncabezado.SuspendLayout();
             this.pnlContenido.SuspendLayout();
             this.pnlResumen.SuspendLayout();
             this.pnlAcciones.SuspendLayout();
 
             this.SuspendLayout();
+
+            // pnlBarraTitulo
+            this.pnlBarraTitulo.BackColor =
+                System.Drawing.Color.FromArgb(
+                    248,
+                    250,
+                    252);
+
+            this.pnlBarraTitulo.Controls.Add(
+                this.lblNombreAplicacion);
+
+            this.pnlBarraTitulo.Controls.Add(
+                this.btnCerrarVentana);
+
+            this.pnlBarraTitulo.Dock =
+                System.Windows.Forms.DockStyle.Top;
+
+            this.pnlBarraTitulo.Location =
+                new System.Drawing.Point(
+                    2,
+                    2);
+
+            this.pnlBarraTitulo.Name =
+                "pnlBarraTitulo";
+
+            this.pnlBarraTitulo.Size =
+                new System.Drawing.Size(
+                    660,
+                    48);
+
+            this.pnlBarraTitulo.TabIndex =
+                0;
+
+            // lblNombreAplicacion
+            this.lblNombreAplicacion.AutoSize =
+                true;
+
+            this.lblNombreAplicacion.Font =
+                new System.Drawing.Font(
+                    "Segoe UI Semibold",
+                    10F,
+                    System.Drawing.FontStyle.Bold);
+
+            this.lblNombreAplicacion.ForeColor =
+                System.Drawing.Color.FromArgb(
+                    20,
+                    33,
+                    61);
+
+            this.lblNombreAplicacion.Location =
+                new System.Drawing.Point(
+                    18,
+                    14);
+
+            this.lblNombreAplicacion.Name =
+                "lblNombreAplicacion";
+
+            this.lblNombreAplicacion.Text =
+                "Control de Autobuses";
+
+            // btnCerrarVentana
+            this.btnCerrarVentana.Anchor =
+                System.Windows.Forms.AnchorStyles.Top |
+                System.Windows.Forms.AnchorStyles.Right;
+
+            this.btnCerrarVentana.Location =
+                new System.Drawing.Point(
+                    594,
+                    0);
+
+            this.btnCerrarVentana.Name =
+                "btnCerrarVentana";
+
+            this.btnCerrarVentana.Size =
+                new System.Drawing.Size(
+                    66,
+                    48);
+
+            this.btnCerrarVentana.TabIndex =
+                1;
+
+            this.btnCerrarVentana.TabStop =
+                false;
+
+            this.btnCerrarVentana.Values.Text =
+                "";
+
+            this.btnCerrarVentana.Click +=
+                new System.EventHandler(
+                    this.btnCerrarVentana_Click);
 
             // pnlEncabezado
             this.pnlEncabezado.BackColor =
@@ -115,8 +215,8 @@
 
             this.pnlEncabezado.Location =
                 new System.Drawing.Point(
-                    0,
-                    0);
+                    2,
+                    50);
 
             this.pnlEncabezado.Name =
                 "pnlEncabezado";
@@ -225,8 +325,8 @@
 
             this.pnlContenido.Location =
                 new System.Drawing.Point(
-                    0,
-                    88);
+                    2,
+                    138);
 
             this.pnlContenido.Name =
                 "pnlContenido";
@@ -738,8 +838,8 @@
 
             this.pnlAcciones.Location =
                 new System.Drawing.Point(
-                    0,
-                    568);
+                    2,
+                    618);
 
             this.pnlAcciones.Name =
                 "pnlAcciones";
@@ -820,17 +920,17 @@
 
             this.BackColor =
                 System.Drawing.Color.FromArgb(
-                    242,
-                    242,
-                    242);
+                    123,
+                    146,
+                    166);
 
             this.CancelButton =
                 this.btnVolver;
 
             this.ClientSize =
                 new System.Drawing.Size(
-                    660,
-                    640);
+                    664,
+                    692);
 
             this.Controls.Add(
                 this.pnlContenido);
@@ -841,8 +941,11 @@
             this.Controls.Add(
                 this.pnlEncabezado);
 
+            this.Controls.Add(
+                this.pnlBarraTitulo);
+
             this.FormBorderStyle =
-                System.Windows.Forms.FormBorderStyle.FixedDialog;
+                System.Windows.Forms.FormBorderStyle.None;
 
             this.MaximizeBox =
                 false;
@@ -852,6 +955,10 @@
 
             this.Name =
                 "dlgCancelarAsignacion";
+
+            this.Padding =
+                new System.Windows.Forms.Padding(
+                    2);
 
             this.ShowInTaskbar =
                 false;
@@ -866,6 +973,9 @@
                 new System.EventHandler(
                     this.dlgCancelarAsignacion_Load);
 
+            this.pnlBarraTitulo.ResumeLayout(false);
+            this.pnlBarraTitulo.PerformLayout();
+
             this.pnlEncabezado.ResumeLayout(false);
             this.pnlEncabezado.PerformLayout();
 
@@ -879,6 +989,10 @@
 
             this.ResumeLayout(false);
         }
+
+        private System.Windows.Forms.Panel pnlBarraTitulo;
+        private System.Windows.Forms.Label lblNombreAplicacion;
+        private Krypton.Toolkit.KryptonButton btnCerrarVentana;
 
         private System.Windows.Forms.Panel pnlEncabezado;
         private System.Windows.Forms.Label lblTitulo;

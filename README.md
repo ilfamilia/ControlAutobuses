@@ -148,7 +148,6 @@ HistorialAsignacion
 Dashboard
 ```
 
----
 
 # Capturas de pantalla
 

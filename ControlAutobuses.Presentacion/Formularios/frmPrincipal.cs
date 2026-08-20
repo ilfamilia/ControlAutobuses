@@ -1121,11 +1121,30 @@ namespace ControlAutobuses.Presentacion.Formularios
 
         private void ConfigurarBranding()
         {
-            Icon =
-                Properties.Resources.IconoAplicacion;
+            AplicarIconoVentana();
 
             picLogo.Image =
                 Properties.Resources.LogoAplicacion;
+        }
+
+        private void AplicarIconoVentana()
+        {
+            ShowIcon =
+                true;
+
+            ShowInTaskbar =
+                true;
+
+            Icon =
+                Properties.Resources.IconoAplicacion;
+        }
+
+        protected override void OnShown(
+            EventArgs e)
+        {
+            base.OnShown(e);
+
+            AplicarIconoVentana();
         }
 
         private void ConfigurarBarraTitulo()

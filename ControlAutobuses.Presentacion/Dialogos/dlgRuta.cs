@@ -311,11 +311,25 @@ namespace ControlAutobuses.Presentacion.Dialogos
                 {
                     _rutaControlador.Actualizar(
                         ruta);
+
+                    MessageBox.Show(
+                        this,
+                        "Los datos de la ruta fueron actualizados correctamente.",
+                        "Ruta actualizada",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
                 }
                 else
                 {
                     _rutaControlador.Insertar(
                         ruta);
+
+                    MessageBox.Show(
+                        this,
+                        "La ruta fue registrada correctamente.",
+                        "Ruta registrada",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
                 }
 
                 DialogResult =

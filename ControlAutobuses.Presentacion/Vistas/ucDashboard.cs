@@ -590,6 +590,9 @@ namespace ControlAutobuses.Presentacion.Vistas
             DataGridViewCellStyle estilo,
             string estado)
         {
+            estilo.BackColor =
+                PaletaColores.Superficie;
+
             if (string.Equals(
                     estado,
                     "Activa",
@@ -600,9 +603,6 @@ namespace ControlAutobuses.Presentacion.Vistas
                     "Disponible",
                     StringComparison.OrdinalIgnoreCase))
             {
-                estilo.BackColor =
-                    PaletaColores.FondoExito;
-
                 estilo.ForeColor =
                     PaletaColores.Exito;
             }
@@ -611,9 +611,6 @@ namespace ControlAutobuses.Presentacion.Vistas
                     "Finalizada",
                     StringComparison.OrdinalIgnoreCase))
             {
-                estilo.BackColor =
-                    PaletaColores.FondoInformativo;
-
                 estilo.ForeColor =
                     PaletaColores.TextoSecundario;
             }
@@ -622,23 +619,17 @@ namespace ControlAutobuses.Presentacion.Vistas
                     "Mantenimiento",
                     StringComparison.OrdinalIgnoreCase))
             {
-                estilo.BackColor =
-                    PaletaColores.FondoAdvertencia;
-
                 estilo.ForeColor =
                     PaletaColores.Advertencia;
             }
             else
             {
-                estilo.BackColor =
-                    PaletaColores.FondoError;
-
                 estilo.ForeColor =
                     PaletaColores.Error;
             }
 
             estilo.SelectionBackColor =
-                estilo.BackColor;
+                PaletaColores.Superficie;
 
             estilo.SelectionForeColor =
                 estilo.ForeColor;

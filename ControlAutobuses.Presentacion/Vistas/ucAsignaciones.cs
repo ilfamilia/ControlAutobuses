@@ -1224,37 +1224,25 @@ namespace ControlAutobuses.Presentacion.Vistas
                     "Activa",
                     StringComparison.OrdinalIgnoreCase))
             {
-                e.CellStyle.BackColor =
-                    PaletaColores.FondoExito;
-
-                e.CellStyle.ForeColor =
-                    PaletaColores.Exito;
+                EstilosTablas.AplicarEstado(
+                    e.CellStyle,
+                    PaletaColores.Exito);
             }
             else if (string.Equals(
                     estado,
                     "Finalizada",
                     StringComparison.OrdinalIgnoreCase))
             {
-                e.CellStyle.BackColor =
-                    PaletaColores.FondoInformativo;
-
-                e.CellStyle.ForeColor =
-                    PaletaColores.TextoSecundario;
+                EstilosTablas.AplicarEstado(
+                    e.CellStyle,
+                    PaletaColores.TextoSecundario);
             }
             else
             {
-                e.CellStyle.BackColor =
-                    PaletaColores.FondoError;
-
-                e.CellStyle.ForeColor =
-                    PaletaColores.Error;
+                EstilosTablas.AplicarEstado(
+                    e.CellStyle,
+                    PaletaColores.Error);
             }
-
-            e.CellStyle.SelectionBackColor =
-                e.CellStyle.BackColor;
-
-            e.CellStyle.SelectionForeColor =
-                e.CellStyle.ForeColor;
         }
 
         private void AjustarDetalle()

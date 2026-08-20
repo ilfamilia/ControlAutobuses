@@ -1472,26 +1472,16 @@ namespace ControlAutobuses.Presentacion.Vistas
                     "Activo",
                     StringComparison.OrdinalIgnoreCase))
             {
-                e.CellStyle.BackColor =
-                    PaletaColores.FondoExito;
-
-                e.CellStyle.ForeColor =
-                    PaletaColores.Exito;
+                EstilosTablas.AplicarEstado(
+                    e.CellStyle,
+                    PaletaColores.Exito);
             }
             else
             {
-                e.CellStyle.BackColor =
-                    PaletaColores.FondoError;
-
-                e.CellStyle.ForeColor =
-                    PaletaColores.Error;
+                EstilosTablas.AplicarEstado(
+                    e.CellStyle,
+                    PaletaColores.Error);
             }
-
-            e.CellStyle.SelectionBackColor =
-                e.CellStyle.BackColor;
-
-            e.CellStyle.SelectionForeColor =
-                e.CellStyle.ForeColor;
         }
 
         private void AjustarDistribucion()

@@ -1237,37 +1237,25 @@ namespace ControlAutobuses.Presentacion.Vistas
                         "Disponible",
                         StringComparison.OrdinalIgnoreCase))
                 {
-                    e.CellStyle.BackColor =
-                        PaletaColores.FondoExito;
-
-                    e.CellStyle.ForeColor =
-                        PaletaColores.Exito;
+                    EstilosTablas.AplicarEstado(
+                        e.CellStyle,
+                        PaletaColores.Exito);
                 }
                 else if (string.Equals(
                         valor,
                         "Mantenimiento",
                         StringComparison.OrdinalIgnoreCase))
                 {
-                    e.CellStyle.BackColor =
-                        PaletaColores.FondoAdvertencia;
-
-                    e.CellStyle.ForeColor =
-                        PaletaColores.Advertencia;
+                    EstilosTablas.AplicarEstado(
+                        e.CellStyle,
+                        PaletaColores.Advertencia);
                 }
                 else
                 {
-                    e.CellStyle.BackColor =
-                        PaletaColores.FondoError;
-
-                    e.CellStyle.ForeColor =
-                        PaletaColores.Error;
+                    EstilosTablas.AplicarEstado(
+                        e.CellStyle,
+                        PaletaColores.Error);
                 }
-
-                e.CellStyle.SelectionBackColor =
-                    e.CellStyle.BackColor;
-
-                e.CellStyle.SelectionForeColor =
-                    e.CellStyle.ForeColor;
             }
             else if (nombreColumna ==
                 "EstadoAdministrativo")
@@ -1277,26 +1265,16 @@ namespace ControlAutobuses.Presentacion.Vistas
                         "Activo",
                         StringComparison.OrdinalIgnoreCase))
                 {
-                    e.CellStyle.BackColor =
-                        PaletaColores.FondoExito;
-
-                    e.CellStyle.ForeColor =
-                        PaletaColores.Exito;
+                    EstilosTablas.AplicarEstado(
+                        e.CellStyle,
+                        PaletaColores.Exito);
                 }
                 else
                 {
-                    e.CellStyle.BackColor =
-                        PaletaColores.FondoError;
-
-                    e.CellStyle.ForeColor =
-                        PaletaColores.Error;
+                    EstilosTablas.AplicarEstado(
+                        e.CellStyle,
+                        PaletaColores.Error);
                 }
-
-                e.CellStyle.SelectionBackColor =
-                    e.CellStyle.BackColor;
-
-                e.CellStyle.SelectionForeColor =
-                    e.CellStyle.ForeColor;
             }
         }
 

@@ -158,6 +158,7 @@
     </Compile>
     <Compile Include="Estilos\ComportamientoVentanaDialogo.cs" />
     <Compile Include="Estilos\EstilosBotones.cs" />
+    <Compile Include="Estilos\EstilosTablas.cs" />
     <Compile Include="Estilos\Iconos.cs" />
     <Compile Include="Estilos\PaletaColores.cs" />
     <Compile Include="Estilos\TemaAplicacion.cs" />
